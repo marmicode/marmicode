@@ -5,20 +5,21 @@ import {
   resourceSearchRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
-import { Button, PageComponent } from '@marmicode/shared/ui';
+import { Button, PageComponent, SadPot } from '@marmicode/shared/ui';
 
 /**
- * Dark not found page: gradient "404", three tiles back to the sections
- * and a link back home.
+ * Dark not found page: the sad Marmicode pot, gradient "404", three tiles
+ * back to the sections and a link back home.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-not-found-page',
-  imports: [Button, PageComponent, RouterLink],
+  imports: [Button, PageComponent, RouterLink, SadPot],
   template: `
     <mc-page>
       <main class="wrap">
         <div>
+          <mc-sad-pot class="pot" />
           <span class="code mc-gradient-text">404</span>
           <h1>Oups! The page pot is empty.</h1>
           <p>
@@ -96,10 +97,15 @@ import { Button, PageComponent } from '@marmicode/shared/ui';
       stroke-linejoin: round;
     }
 
+    .pot {
+      width: min(360px, 80%);
+      margin: 0 auto 8px;
+    }
+
     .code {
       display: block;
       font-family: var(--mc-font-mono);
-      font-size: clamp(64px, 14vw, 120px);
+      font-size: clamp(48px, 9vw, 80px);
       font-weight: 700;
       letter-spacing: -0.06em;
       line-height: 0.9;

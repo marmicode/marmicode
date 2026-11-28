@@ -7,15 +7,16 @@ import { provideSiteConfig } from '@marmicode/shared/core';
 import { NotFoundPage } from './not-found-page.ng';
 
 describe(NotFoundPage.name, () => {
-  it('not found links back to the sections', async () => {
-    const { getHeading, getLinkHref, hasImage } = await mountNotFoundPage();
+  it('not found shows the sad pot and links back to the sections', async () => {
+    const { getHeading, getImageLabel, getLinkHref } =
+      await mountNotFoundPage();
 
     expect(getHeading()).toBe('Oups! The page pot is empty.');
     expect(getLinkHref('Library')).toBe('/library');
     expect(getLinkHref('Training')).toBe('/trainings');
     expect(getLinkHref('Coaching')).toBe('/coaching');
     expect(getLinkHref('Back to the kitchen')).toBe('/');
-    expect(hasImage()).toBe(false);
+    expect(getImageLabel()).toBe('Sad Marmicode pot');
   });
 });
 
@@ -43,8 +44,8 @@ async function mountNotFoundPage() {
         .find((anchor) => getTextContent(anchor)?.startsWith(name))
         ?.getAttribute('href');
     },
-    hasImage() {
-      return host.querySelector('img') != null;
+    getImageLabel() {
+      return host.querySelector('[role="img"]')?.getAttribute('aria-label');
     },
   };
 }

@@ -23,6 +23,7 @@ export {
   PageInfo,
 } from './lib/page.component';
 export { PageHeader } from './lib/page-header.ng';
+export { SadPot } from './lib/sad-pot.ng';
 export {
   SegmentedControl,
   SegmentedControlOption,
