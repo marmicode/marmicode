@@ -1,0 +1,43 @@
+name: 🌙 Daily Deploy
+
+# Prerendered pages compute upcoming workshop sessions at build time,
+# so we rebuild and redeploy main every day to drop past sessions.
+#
+# Sessions end at midnight in their own timezone (Paris or Los Angeles),
+# so we deploy right after midnight in each:
+# - 23:05 UTC: 00:05 in Paris in winter, 01:05 in summer,
+# - 08:05 UTC: 00:05 in Los Angeles in winter, 01:05 in summer.
+
+concurrency: daily-deploy
+
+on:
+  schedule:
+    - cron: '5 23 * * *'
+    - cron: '5 8 * * *'
+  # Allow manual trigger.
+  workflow_dispatch: {}
+
+env:
+  NX_CLOUD_DISTRIBUTED_EXECUTION: false
+
+jobs:
+  deploy:
+    name: 🚀 Marmicode
+    # Scheduled runs use the default branch; this also keeps manual runs on main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: Marmicode
+      url: https://marmicode.io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - name: Install
+        run: pnpm install
+      - name: Deploy
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: pnpm nx deploy marmicode -c production --skip-nx-cache --no-agents

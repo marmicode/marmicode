@@ -1,0 +1,31 @@
+# DO NOT EDIT: This file was generated.
+
+name: 🌙 Daily Deploy
+concurrency: daily-deploy
+'on':
+  schedule:
+    - cron: 5 23 * * *
+    - cron: 5 8 * * *
+  workflow_dispatch: {}
+env:
+  NX_CLOUD_DISTRIBUTED_EXECUTION: false
+jobs:
+  deploy:
+    name: 🚀 Marmicode
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: Marmicode
+      url: https://marmicode.io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - name: Install
+        run: pnpm install
+      - name: Deploy
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: pnpm nx deploy marmicode -c production --skip-nx-cache --no-agents
