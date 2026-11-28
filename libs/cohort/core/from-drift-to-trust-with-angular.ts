@@ -11,7 +11,7 @@ export const FROM_DRIFT_TO_TRUST_WITH_ANGULAR = createCohort({
   /* @todo replace with the cohort's own picture: this is the Charted Coding one. */
   pictureUri,
   pictureAltText:
-    'Visual metaphor for charted AI-assisted development: a clear path or map guiding collaboration between a developer and an AI assistant.',
+    'The instructor in a kitchen apron, holding a cooking pot with a compass on it, filled with icons for code, passing tests and an AI agent.',
   offer: {
     type: 'early-bird',
     price: 1570,
@@ -32,7 +32,7 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
 
 **The format: a course, a live session every week, and a community.**
 
-- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm Central European Time, which is 9 am to noon US Eastern. You leave each one with something to apply to your own code.
+- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm Paris time, usually 9 am to noon US Eastern. You leave each one with something to apply to your own code.
 - **The video course**: [Pragmatic Angular Testing](https://courses.marmicode.io) is included: 53 lessons, 4.5 hours, with exercises, a tutor and solutions. You watch the testing fundamentals before week 1, so live time goes to building the whole workflow around your agent: tests, harness, evals and team rollout.
 - **A private Discord**: ask between sessions and compare notes with the rest of the cohort.
 
@@ -146,7 +146,8 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
     },
     {
       question: 'What time are the sessions?',
-      answer: '3 pm to 6 pm Central European Time, 9 am to noon US Eastern.',
+      answer:
+        '3 pm to 6 pm Paris time, which is usually 9 am to noon US Eastern. In March, the US changes clocks two weeks before Europe, so sessions in between start at 10 am US Eastern.',
     },
     {
       question: 'How much time does it take each week?',
