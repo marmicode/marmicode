@@ -11,7 +11,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 
 /**
  * Agenda as a timeline; first 8 items, then a native `<details>` "Show the full program".
- * The "👨🏻‍🏫" / "💻" title prefixes become a "Talk" / "Hands-on" marker.
+ * The "👨🏻‍🏫" / "💻" title prefixes become a "Lecture" / "Hands-on" marker.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,7 +22,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 
     <div class="legend">
       <div>
-        <b>{{ talkCount() }}</b> {{ labels.programTalkCount }}
+        <b>{{ lectureCount() }}</b> {{ labels.programLectureCount }}
       </div>
       <div>
         <b>{{ handsOnCount() }}</b> {{ labels.programHandsOnCount }}
@@ -57,7 +57,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
               step.handsOn ? '💻' : ''
             }}</span>
             <span class="kind">{{
-              step.handsOn ? labels.programHandsOn : labels.programTalk
+              step.handsOn ? labels.programHandsOn : labels.programLecture
             }}</span>
             <h3>{{ step.title }}</h3>
             @if (step.items.length > 0) {
@@ -234,7 +234,7 @@ export class WorkshopProgram {
   protected handsOnCount = computed(
     () => this._steps().filter((step) => step.handsOn).length,
   );
-  protected talkCount = computed(
+  protected lectureCount = computed(
     () => this._steps().filter((step) => !step.handsOn).length,
   );
 }
@@ -243,7 +243,7 @@ const VISIBLE_STEP_COUNT = 8;
 
 /**
  * "💻 Hands-on Exercises: First Tests" → hands-on "First Tests".
- * "👨🏻‍🏫 Vitest" → talk "Vitest".
+ * "👨🏻‍🏫 Vitest" → lecture "Vitest".
  */
 function toStep(section: AgendaSection) {
   const handsOn = section.title.startsWith('💻');
