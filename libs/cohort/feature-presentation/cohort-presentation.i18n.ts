@@ -2,7 +2,6 @@ export const COHORT_LABELS = {
   breadcrumbCohort: '👥 Cohort',
   breadcrumbTraining: 'Training',
   earlyBird: '🐣 Early bird',
-  faqEyebrow: 'faq',
   formatEyebrow: 'the format',
   liveSessionEmoji: '🧑‍🍳',
   seeTheProgram: 'See the program',

@@ -31,7 +31,6 @@ const WORKSHOP_DETAIL_LABELS_EN = {
   noneOfTheseDatesWork:
     'None of these dates work? Bring the workshop to your team.',
   online: 'Online',
-  onTheStove: 'on the stove',
   opcoNote: '',
   orRequestACustomSession: 'or request a custom session for your team →',
   overview: 'overview',
@@ -82,7 +81,6 @@ const WORKSHOP_DETAIL_LABELS_FR: typeof WORKSHOP_DETAIL_LABELS_EN = {
   noneOfTheseDatesWork:
     'Aucune date ne vous convient ? Organisez la formation pour votre équipe.',
   online: 'En ligne',
-  onTheStove: 'aux fourneaux',
   opcoNote: "🇫🇷 Formation finançable jusqu'à 100% via OPCO.",
   orRequestACustomSession:
     'ou demandez une session sur mesure pour votre équipe →',

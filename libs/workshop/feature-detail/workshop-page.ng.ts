@@ -10,7 +10,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { LowerCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MarkdownBlockComponent } from '@marmicode/block/ui';
 import {
@@ -63,7 +62,6 @@ import {
     Button,
     ClosingSection,
     CookCard,
-    LowerCasePipe,
     MarkdownBlockComponent,
     NewsletterBand,
     PageComponent,
@@ -231,7 +229,6 @@ import {
         </section>
 
         <section id="sessions" class="wrap">
-          <span class="mc-eyebrow">// {{ labels.onTheStove }}</span>
           <h2>{{ labels.upcomingSessions }}</h2>
           <mc-workshop-session-list
             [otherSessions]="otherSessions()"
@@ -242,9 +239,6 @@ import {
         </section>
 
         <section id="learn" class="wrap">
-          <span class="mc-eyebrow"
-            >// {{ labels.whatYouWillLearn | lowercase }}</span
-          >
           <h2>{{ labels.whatYouWillLearn }}</h2>
           <mc-training-benefit-grid
             class="section-content"
@@ -254,9 +248,6 @@ import {
 
         @if (workshop.testimonials?.length) {
           <section id="testimonials" class="wrap">
-            <span class="mc-eyebrow"
-              >// {{ labels.testimonials | lowercase }}</span
-            >
             <h2>{{ labels.testimonials }}</h2>
             <mc-training-quote-grid
               class="section-content"
@@ -266,7 +257,6 @@ import {
         }
 
         <section id="program" class="wrap">
-          <span class="mc-eyebrow">// {{ labels.program | lowercase }}</span>
           <h2>{{ labels.program }}</h2>
           <mc-workshop-program
             [agenda]="workshop.agenda"
@@ -279,7 +269,6 @@ import {
         </section>
 
         <section id="faq" class="wrap">
-          <span class="mc-eyebrow">// {{ labels.faqTab | lowercase }}</span>
           <h2>{{ labels.faq }}</h2>
           <mc-accordion class="section-content" [items]="faqItems()" />
         </section>

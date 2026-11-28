@@ -1,4 +1,3 @@
-import { LowerCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MarkdownBlockComponent } from '@marmicode/block/ui';
@@ -48,7 +47,6 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
     CohortRoute,
     CohortRouteDiagram,
     CookCard,
-    LowerCasePipe,
     MarkdownBlockComponent,
     NewsletterBand,
     PageComponent,
@@ -142,9 +140,6 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
       </section>
 
       <section id="learn" class="wrap">
-        <span class="mc-eyebrow"
-          >// {{ trainingLabels.whatYouWillLearn | lowercase }}</span
-        >
         <h2>{{ trainingLabels.whatYouWillLearn }}</h2>
         <mc-training-benefit-grid
           class="section-content"
@@ -162,9 +157,6 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
 
       @if (cohort.testimonials?.length) {
         <section id="testimonials" class="wrap">
-          <span class="mc-eyebrow"
-            >// {{ trainingLabels.testimonials | lowercase }}</span
-          >
           <h2>{{ trainingLabels.testimonials }}</h2>
           <mc-training-quote-grid
             class="section-content"
@@ -174,7 +166,6 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
       }
 
       <section id="faq" class="wrap">
-        <span class="mc-eyebrow">// {{ labels.faqEyebrow }}</span>
         <h2>{{ trainingLabels.faq }}</h2>
         <mc-accordion class="section-content" [items]="faqItems" />
       </section>

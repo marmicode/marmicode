@@ -42,7 +42,6 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       </section>
 
       <section class="wrap">
-        <span class="mc-eyebrow">// on the stove</span>
         <h2>Upcoming events</h2>
         <mc-upcoming-session-list [sessions]="upcomingSessions" />
       </section>
