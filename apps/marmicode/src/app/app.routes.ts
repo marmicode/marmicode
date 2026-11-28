@@ -82,6 +82,7 @@ export const routes: Routes = [
   /* Cohorts. */
   {
     path: cohortRouterHelper.COHORT_LIST_PATH,
+    providers: [provideChatWidget()],
     children: [
       /* There is a single cohort for now, so the list redirects to it. */
       {
