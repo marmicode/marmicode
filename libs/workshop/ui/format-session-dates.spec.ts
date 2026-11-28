@@ -1,6 +1,6 @@
 import { IsoDate, Session } from '@marmicode/workshop/core';
 import { describe, expect, it } from 'vitest';
-import { formatSessionDates } from './format-session-dates';
+import { formatSessionDates, formatSessionTimes } from './format-session-dates';
 
 describe(formatSessionDates.name, () => {
   it('formats dates in both languages', () => {
@@ -45,19 +45,55 @@ describe(formatSessionDates.name, () => {
   });
 });
 
+describe(formatSessionTimes.name, () => {
+  it('labels Paris time CET in winter and CEST in summer', () => {
+    expect(formatSessionTimes(createSession({ startDate: '2027-01-12' }))).toBe(
+      '9:30–18:00 CET',
+    );
+    expect(formatSessionTimes(createSession({ startDate: '2027-06-15' }))).toBe(
+      '9:30–18:00 CEST',
+    );
+  });
+
+  it('switches on the European daylight saving date, not the US one', () => {
+    /* In 2027, the US switches on March 14 and Europe on March 28. */
+    expect(formatSessionTimes(createSession({ startDate: '2027-03-16' }))).toBe(
+      '9:30–18:00 CET',
+    );
+    expect(formatSessionTimes(createSession({ startDate: '2027-03-29' }))).toBe(
+      '9:30–18:00 CEST',
+    );
+  });
+
+  it('labels Pacific time PST in winter and PDT in summer', () => {
+    expect(
+      formatSessionTimes(
+        createSession({ startDate: '2027-01-12', timezone: 'PT' }),
+      ),
+    ).toBe('9:30–18:00 PST');
+    expect(
+      formatSessionTimes(
+        createSession({ startDate: '2027-03-16', timezone: 'PT' }),
+      ),
+    ).toBe('9:30–18:00 PDT');
+  });
+});
+
 function createSession({
   startDate,
   endDate,
+  timezone = 'CET',
 }: {
   startDate: IsoDate;
   endDate?: IsoDate;
+  timezone?: Session['timezone'];
 }): Session {
   return {
     startDate,
     endDate,
     startTime: '09:30',
     endTime: '18:00',
-    timezone: 'CET',
+    timezone,
     url: `https://luma.com/${startDate}`,
   };
 }

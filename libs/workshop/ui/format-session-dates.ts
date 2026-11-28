@@ -1,4 +1,9 @@
-import { IsoDate, Session, WorkshopLanguage } from '@marmicode/workshop/core';
+import {
+  IsoDate,
+  Session,
+  SESSION_IANA_TIMEZONES,
+  WorkshopLanguage,
+} from '@marmicode/workshop/core';
 
 /**
  * en: "Jan 12–14, 2027" (or "Dec 30, 2026 – Jan 1, 2027"); fr: "12–14 janv. 2027".
@@ -39,10 +44,66 @@ function toUtcDate(isoDate: IsoDate): Date {
 }
 
 /**
- * "9:30–18:00 CET"
+ * "9:30–18:00 CET", or "9:30–18:00 CEST" when the session starts during daylight saving time
+ * (PT sessions: PST / PDT).
  */
 export function formatSessionTimes(session: Session): string {
-  return `${formatTime(session.startTime)}–${formatTime(session.endTime)} ${session.timezone}`;
+  return `${formatTime(session.startTime)}–${formatTime(session.endTime)} ${getTimezoneAbbreviation(session)}`;
+}
+
+const TIMEZONE_ABBREVIATIONS: Record<
+  Session['timezone'],
+  { standard: string; daylightSaving: string }
+> = {
+  CET: { standard: 'CET', daylightSaving: 'CEST' },
+  PT: { standard: 'PST', daylightSaving: 'PDT' },
+};
+
+/**
+ * Both timezones are in the northern hemisphere:
+ * daylight saving time is on when the UTC offset is ahead of January's.
+ */
+function getTimezoneAbbreviation(session: Session): string {
+  const timeZone = SESSION_IANA_TIMEZONES[session.timezone];
+  const { standard, daylightSaving } = TIMEZONE_ABBREVIATIONS[session.timezone];
+  /* Noon UTC is the same calendar day in both timezones and far from the 1–3 am switch. */
+  const sessionDay = new Date(`${session.startDate}T12:00:00Z`);
+  const january = new Date(`${session.startDate.slice(0, 4)}-01-15T12:00:00Z`);
+  return getUtcOffsetInMinutes({ date: sessionDay, timeZone }) >
+    getUtcOffsetInMinutes({ date: january, timeZone })
+    ? daylightSaving
+    : standard;
+}
+
+/**
+ * e.g. 120 for Paris in summer, -480 for Los Angeles in winter.
+ */
+function getUtcOffsetInMinutes({
+  date,
+  timeZone,
+}: {
+  date: Date;
+  timeZone: string;
+}): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)?.value);
+  const localTimeAsUtc = Date.UTC(
+    part('year'),
+    part('month') - 1,
+    part('day'),
+    part('hour'),
+    part('minute'),
+  );
+  return Math.round((localTimeAsUtc - date.getTime()) / 60_000);
 }
 
 /**

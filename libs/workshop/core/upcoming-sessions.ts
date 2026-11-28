@@ -28,7 +28,10 @@ export function getUpcomingSessions({
     .sort((a, b) => a.session.startDate.localeCompare(b.session.startDate));
 }
 
-const IANA_TIMEZONES: Record<Session['timezone'], string> = {
+/**
+ * The IANA timezone behind each session timezone, daylight saving time included.
+ */
+export const SESSION_IANA_TIMEZONES: Record<Session['timezone'], string> = {
   CET: 'Europe/Paris',
   PT: 'America/Los_Angeles',
 };
@@ -38,7 +41,7 @@ const IANA_TIMEZONES: Record<Session['timezone'], string> = {
  */
 function toIsoDate(date: Date, timezone: Session['timezone']): IsoDate {
   const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: IANA_TIMEZONES[timezone],
+    timeZone: SESSION_IANA_TIMEZONES[timezone],
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
