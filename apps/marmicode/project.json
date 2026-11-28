@@ -19,6 +19,7 @@
           "apps/marmicode/src/favicon.ico",
           "apps/marmicode/src/assets",
           "apps/marmicode/src/manifest.webmanifest",
+          "apps/marmicode/src/ngsw-worker.js",
           "apps/marmicode/src/robots.txt"
         ],
         "styles": ["apps/marmicode/src/styles.scss"],
@@ -62,8 +63,7 @@
               "maximumWarning": "3kb",
               "maximumError": "4kb"
             }
-          ],
-          "serviceWorker": "apps/marmicode/ngsw-config.json"
+          ]
         },
         "next": {
           "fileReplacements": [
@@ -88,8 +88,7 @@
               "maximumWarning": "3kb",
               "maximumError": "4kb"
             }
-          ],
-          "serviceWorker": "apps/marmicode/ngsw-config.json"
+          ]
         }
       },
       "defaultConfiguration": "production",

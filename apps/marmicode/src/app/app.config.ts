@@ -28,7 +28,6 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
 } from '@angular/router';
-import { ServiceWorkerModule } from '@angular/service-worker';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
@@ -39,11 +38,6 @@ export const appConfig: ApplicationConfig = {
     /* HACK: This is a workaround to fix tracking.
      * Cf. https://github.com/angular/angularfire/issues/3633#issuecomment-2817498717 */
     importProvidersFrom(AnalyticsModule),
-    importProvidersFrom(
-      ServiceWorkerModule.register('ngsw-worker.js', {
-        enabled: environment.production,
-      }),
-    ),
 
     ScreenTrackingService,
     provideAppInitializer(() => registerLocaleData(localeFr)),
