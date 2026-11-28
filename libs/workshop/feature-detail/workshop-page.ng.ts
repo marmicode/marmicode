@@ -586,7 +586,7 @@ export class WorkshopPage {
         path: workshopRouterHelper.detailUrl(alternate.id),
         language: alternate.language,
       })),
-      description: w?.description,
+      description: w?.subheading.replaceAll('\n', ' '),
     });
   });
   protected workshop = computed(() =>

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { TODAY } from '@marmicode/shared/utils';
@@ -74,6 +75,29 @@ describe(WorkshopPage.name, () => {
     expect(getVisibleProgramSteps()).toHaveLength(sections.length);
   });
 
+  it('describes the page with the plain-text subheading', async () => {
+    const { getMetaContent } = await mountWorkshopPage({
+      workshopId: 'pragmatic-angular-testing',
+    });
+    const { subheading } = TestBed.inject(WorkshopRepository).findWorkshop(
+      'pragmatic-angular-testing',
+    )!;
+
+    expect(getMetaContent('name="description"')).toBe(
+      subheading.replaceAll('\n', ' '),
+    );
+  });
+
+  it('shares the workshop picture with an absolute URL', async () => {
+    const { getMetaContent } = await mountWorkshopPage({
+      workshopId: 'pragmatic-angular-testing',
+    });
+
+    expect(getMetaContent('property="og:image"')).toMatch(
+      /^https:\/\/marmicode\.io\/.+\.webp$/,
+    );
+  });
+
   it('french workshop in French', async () => {
     const { getHeroText, getSessionRows } = await mountWorkshopPage({
       workshopId: 'test-angular-pragmatique',
@@ -109,6 +133,9 @@ async function mountWorkshopPage({
   const host: HTMLElement = fixture.nativeElement;
 
   return {
+    getMetaContent(selector: string) {
+      return TestBed.inject(Meta).getTag(selector)?.content;
+    },
     getBreadcrumbLinks() {
       return Array.from(
         host.querySelectorAll<HTMLAnchorElement>(
