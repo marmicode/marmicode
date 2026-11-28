@@ -49,6 +49,52 @@ describe(WorkshopPage.name, () => {
     expect(getGlanceFacts()).not.toHaveProperty('Next session');
   });
 
+  it('waitlist: every call to action, including the booking bar, joins the waitlist', async () => {
+    const { getCallToActionLinks } = await mountWorkshopPage({
+      workshopId: 'pragmatic-react-testing',
+    });
+
+    const waitlistUrl = TestBed.inject(WorkshopRepository).findWorkshop(
+      'pragmatic-react-testing',
+    )!.waitlist!.url;
+
+    expect(getCallToActionLinks()).toEqual([
+      { text: 'Join Waitlist', href: waitlistUrl },
+      { text: 'Join Waitlist', href: waitlistUrl },
+      { text: 'Join Waitlist', href: waitlistUrl },
+      { text: 'Join Waitlist', href: waitlistUrl },
+    ]);
+  });
+
+  it('nothing left to book: every call to action requests a custom session', async () => {
+    const { getCallToActionLinks, getHeroText } = await mountWorkshopPage({
+      workshopId: 'pragmatic-angular-testing',
+      today: '2030-01-01',
+    });
+
+    const customSessionRequestUrl = TestBed.inject(
+      WorkshopRepository,
+    ).findWorkshop('pragmatic-angular-testing')!.customSessionRequestUrl;
+
+    expect(getCallToActionLinks()).toEqual([
+      { text: 'Request a custom session', href: customSessionRequestUrl },
+      { text: 'Request a custom session', href: customSessionRequestUrl },
+      { text: 'Request a custom session', href: customSessionRequestUrl },
+      { text: 'Request a custom session', href: customSessionRequestUrl },
+    ]);
+    expect(getHeroText()).not.toContain('Book a seat');
+  });
+
+  it('keeps the old #upcoming-sessions anchor inside the sessions section', async () => {
+    const { getElementById } = await mountWorkshopPage({
+      workshopId: 'pragmatic-angular-testing',
+    });
+
+    expect(getElementById('upcoming-sessions')?.closest('#sessions')).not.toBe(
+      null,
+    );
+  });
+
   it('hero and at a glance', async () => {
     const { getBreadcrumbLinks, getGlanceFacts, getHeroText } =
       await mountWorkshopPage({ workshopId: 'pragmatic-angular-testing' });
@@ -145,6 +191,25 @@ async function mountWorkshopPage({
         text: getTextContent(anchor),
         href: anchor.getAttribute('href'),
       }));
+    },
+    /* The main call to action of the hero, the glance card, the closing section and the booking bar. */
+    getCallToActionLinks() {
+      return Array.from(
+        host.querySelectorAll<HTMLAnchorElement>(
+          [
+            'mc-training-page-hero a[mcButton]:not([mcButton="ghost"])',
+            '.glance a[mcButton]',
+            'mc-closing-section a[mcButton]:not([mcButton="ghost"])',
+            'mc-workshop-book-bar a[mcButton]',
+          ].join(', '),
+        ),
+      ).map((anchor) => ({
+        text: getTextContent(anchor),
+        href: anchor.getAttribute('href'),
+      }));
+    },
+    getElementById(id: string) {
+      return host.querySelector(`#${id}`);
     },
     getHeroText() {
       return getTextContent(host.querySelector('mc-training-page-hero'));

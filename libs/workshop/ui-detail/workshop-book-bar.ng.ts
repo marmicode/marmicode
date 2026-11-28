@@ -8,10 +8,12 @@ import { RouterLink } from '@angular/router';
 import { Button } from '@marmicode/shared/ui';
 import { formatPrice } from '@marmicode/training/ui';
 import { Workshop } from '@marmicode/workshop/core';
+import { WorkshopCallToAction } from './workshop-call-to-action';
 import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 
 /**
- * Slim sticky bar at the bottom: short title, price, **Book a seat** → #sessions.
+ * Slim sticky bar at the bottom: short title, price and the page's `callToAction`
+ * (**Book a seat** → #sessions, **Join waitlist** or **Request a custom session**).
  * While not `visible`, it slides out of the viewport and is hidden from everyone (`visibility: hidden`).
  */
 @Component({
@@ -22,7 +24,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
     '[class.visible]': 'visible()',
   },
   template: `
-    @let labels = this.labels();
+    @let callToAction = this.callToAction();
 
     <div class="title">
       <b>{{ workshop().shortTitle }}</b>
@@ -33,9 +35,15 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
         }
       </small>
     </div>
-    <a mcButton [routerLink]="[]" fragment="sessions">
-      {{ labels.bookASession }}
-    </a>
+    @if (callToAction.type === 'book') {
+      <a mcButton [routerLink]="[]" fragment="sessions">
+        {{ callToAction.label }}
+      </a>
+    } @else {
+      <a mcButton [href]="callToAction.href" rel="noopener" target="_blank">
+        {{ callToAction.label }}
+      </a>
+    }
   `,
   styles: `
     :host {
@@ -110,6 +118,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 })
 export class WorkshopBookBar {
   workshop = input.required<Workshop>();
+  callToAction = input.required<WorkshopCallToAction>();
   visible = input.required<boolean>();
 
   protected labels = computed(

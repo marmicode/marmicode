@@ -71,6 +71,29 @@ describe(getUpcomingSessions.name, () => {
     ).toHaveLength(1);
   });
 
+  it('skips workshops with a waitlist', () => {
+    const workshops = [
+      createWorkshop({
+        id: 'workshop-a',
+        sessions: [createSession({ startDate: '2026-12-01' })],
+        waitlist: { url: 'https://example.com/waitlist' },
+      }),
+      createWorkshop({
+        id: 'workshop-b',
+        sessions: [createSession({ startDate: '2026-12-08' })],
+      }),
+    ];
+
+    const upcomingSessions = getUpcomingSessions({
+      workshops,
+      today: new Date('2026-11-27T12:00:00Z'),
+    });
+
+    expect(upcomingSessions.map(({ workshop }) => workshop.id)).toEqual([
+      'workshop-b',
+    ]);
+  });
+
   it("drops a session once its last day is over in the session's timezone", () => {
     const workshops = [
       createWorkshop({
@@ -92,11 +115,13 @@ describe(getUpcomingSessions.name, () => {
 function createWorkshop({
   id,
   sessions,
+  waitlist,
 }: {
   id: string;
   sessions: Session[];
+  waitlist?: Workshop['waitlist'];
 }): Workshop {
-  return { id, sessions } as Workshop;
+  return { id, sessions, waitlist } as Workshop;
 }
 
 function createSession({

@@ -8,6 +8,8 @@ export interface UpcomingSession {
 /**
  * Sessions whose last day (`endDate ?? startDate`) is today or later in the
  * session's timezone, soonest first.
+ *
+ * Workshops with a waitlist are skipped: the waitlist replaces their sessions.
  */
 export function getUpcomingSessions({
   workshops,
@@ -17,6 +19,7 @@ export function getUpcomingSessions({
   today: Date;
 }): UpcomingSession[] {
   return workshops
+    .filter((workshop) => workshop.waitlist == null)
     .flatMap((workshop) =>
       workshop.sessions.map((session) => ({ workshop, session })),
     )

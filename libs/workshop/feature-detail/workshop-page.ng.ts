@@ -42,6 +42,7 @@ import {
   workshopViewTransitionName,
 } from '@marmicode/workshop/ui';
 import {
+  getWorkshopCallToAction,
   WORKSHOP_DETAIL_LABELS,
   WorkshopBookBar,
   WorkshopProgram,
@@ -80,6 +81,7 @@ import {
       @if (workshop(); as workshop) {
         @let labels = this.labels();
         @let price = this.price();
+        @let callToAction = this.callToAction();
 
         <mc-training-page-hero
           class="wrap"
@@ -87,34 +89,36 @@ import {
           [training]="workshop"
           [viewTransitionName]="viewTransitionName()"
         >
-          @if (workshop.waitlist; as waitlist) {
-            <a
-              mcButton
-              slot="actions"
-              [href]="waitlist.url"
-              rel="noopener"
-              target="_blank"
-            >
-              {{ labels.joinWaitlist }}
-            </a>
-          } @else {
+          @if (callToAction.type === 'book') {
             <a mcButton slot="actions" [routerLink]="[]" fragment="sessions">
-              {{ labels.bookASession }}
+              {{ callToAction.label }}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
+          } @else {
+            <a
+              mcButton
+              slot="actions"
+              [href]="callToAction.href"
+              rel="noopener"
+              target="_blank"
+            >
+              {{ callToAction.label }}
+            </a>
           }
-          <a
-            mcButton="ghost"
-            slot="actions"
-            [href]="workshop.customSessionRequestUrl"
-            rel="noopener"
-            target="_blank"
-          >
-            {{ labels.requestACustomSession }}
-          </a>
+          @if (callToAction.type !== 'custom-session') {
+            <a
+              mcButton="ghost"
+              slot="actions"
+              [href]="workshop.customSessionRequestUrl"
+              rel="noopener"
+              target="_blank"
+            >
+              {{ labels.requestACustomSession }}
+            </a>
+          }
 
           @for (alternate of alternates(); track alternate.route) {
             <a
@@ -198,27 +202,29 @@ import {
                   </dd>
                 </div>
               </dl>
-              @if (workshop.waitlist; as waitlist) {
+              @if (callToAction.type === 'book') {
+                <a mcButton [routerLink]="[]" fragment="sessions">
+                  {{ callToAction.label }}
+                </a>
+              } @else {
                 <a
                   mcButton
-                  [href]="waitlist.url"
+                  [href]="callToAction.href"
                   rel="noopener"
                   target="_blank"
                 >
-                  {{ labels.joinWaitlist }}
-                </a>
-              } @else {
-                <a mcButton [routerLink]="[]" fragment="sessions">
-                  {{ labels.bookASession }}
+                  {{ callToAction.label }}
                 </a>
               }
-              <a
-                class="small"
-                [href]="workshop.customSessionRequestUrl"
-                rel="noopener"
-                target="_blank"
-                >{{ labels.orRequestACustomSession }}</a
-              >
+              @if (callToAction.type !== 'custom-session') {
+                <a
+                  class="small"
+                  [href]="workshop.customSessionRequestUrl"
+                  rel="noopener"
+                  target="_blank"
+                  >{{ labels.orRequestACustomSession }}</a
+                >
+              }
             </div>
 
             <mc-required-knowledge-card
@@ -229,6 +235,8 @@ import {
         </section>
 
         <section id="sessions" class="wrap">
+          <!-- Keeps old links to #upcoming-sessions (the previous page's section id) working. -->
+          <span id="upcoming-sessions"></span>
           <h2>{{ labels.upcomingSessions }}</h2>
           <mc-workshop-session-list
             [otherSessions]="otherSessions()"
@@ -284,43 +292,44 @@ import {
         </section>
 
         <section class="wrap closing">
-          <mc-closing-section
-            [description]="closing().description"
-          >
+          <mc-closing-section [description]="closing().description">
             {{ closing().titleStart }}
             <span class="mc-gradient-text">{{ closing().titleEnd }}</span>
-            @if (workshop.waitlist; as waitlist) {
-              <a
-                mcButton
-                slot="actions"
-                [href]="waitlist.url"
-                rel="noopener"
-                target="_blank"
-              >
-                {{ labels.joinWaitlist }}
-              </a>
-            } @else {
+            @if (callToAction.type === 'book') {
               <a mcButton slot="actions" [routerLink]="[]" fragment="sessions">
-                {{ labels.bookASession }}
+                {{ callToAction.label }}
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </a>
+            } @else {
+              <a
+                mcButton
+                slot="actions"
+                [href]="callToAction.href"
+                rel="noopener"
+                target="_blank"
+              >
+                {{ callToAction.label }}
+              </a>
             }
-            <a
-              mcButton="ghost"
-              slot="actions"
-              [href]="workshop.customSessionRequestUrl"
-              rel="noopener"
-              target="_blank"
-            >
-              {{ labels.requestACustomSession }}
-            </a>
+            @if (callToAction.type !== 'custom-session') {
+              <a
+                mcButton="ghost"
+                slot="actions"
+                [href]="workshop.customSessionRequestUrl"
+                rel="noopener"
+                target="_blank"
+              >
+                {{ labels.requestACustomSession }}
+              </a>
+            }
           </mc-closing-section>
         </section>
 
         <mc-workshop-book-bar
+          [callToAction]="callToAction"
           [visible]="bookBarVisible()"
           [workshop]="workshop"
         />
@@ -668,6 +677,13 @@ export class WorkshopPage {
         })
       : [];
   });
+  protected callToAction = computed(() =>
+    getWorkshopCallToAction({
+      workshop: this._requireWorkshop(),
+      hasSessions:
+        this.sessions().length > 0 || this.otherSessions().length > 0,
+    }),
+  );
   protected otherWorkshopLink = computed<Link | undefined>(() => {
     const otherWorkshop = this._otherWorkshop();
     return otherWorkshop
