@@ -189,7 +189,10 @@ export class PageComponent {
     }> = [
       { name: 'description', content: info.description },
       { property: 'og:description', content: info.description },
-      { property: 'og:image', content: info.pictureUri },
+      {
+        property: 'og:image',
+        content: info.pictureUri ? this._pathToUrl(info.pictureUri) : null,
+      },
       { property: 'twitter:card', content: 'summary_large_image' },
       { property: 'twitter:description', content: info.description },
       { property: 'twitter:title', content: this._infoToTitle(info) },

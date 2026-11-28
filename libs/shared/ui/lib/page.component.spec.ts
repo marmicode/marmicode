@@ -202,7 +202,7 @@ describe('PageComponent', () => {
           twitter: 'yjaaidi',
         },
         description: 'Description',
-        pictureUri: 'https://picture.url',
+        pictureUri: 'https://images.ctfassets.net/burger.webp',
         publishedAt: new Date(Date.UTC(2020, 0, 1)),
         title: 'Title',
       }),
@@ -213,7 +213,11 @@ describe('PageComponent', () => {
       .toEqual([
         { name: 'description', property: null, content: 'Description' },
         { name: '', property: 'og:description', content: 'Description' },
-        { name: '', property: 'og:image', content: 'https://picture.url' },
+        {
+          name: '',
+          property: 'og:image',
+          content: 'https://images.ctfassets.net/burger.webp',
+        },
         { name: '', property: 'twitter:card', content: 'summary_large_image' },
         { name: '', property: 'twitter:description', content: 'Description' },
         { name: '', property: 'twitter:title', content: 'Title | Marmicode' },
@@ -231,6 +235,16 @@ describe('PageComponent', () => {
         },
         { name: '', property: 'twitter:creator', content: '@yjaaidi' },
       ] satisfies MetaDefinition[]);
+  });
+
+  it('resolves a relative picture path to an absolute og:image URL', async () => {
+    const { setPageInfo, getMetaTags } = await renderComponent();
+
+    setPageInfo({ pictureUri: '/charted-coding.webp' });
+
+    await expect
+      .poll(() => getMetaTags().find((tag) => tag.property === 'og:image'))
+      .toMatchObject({ content: 'https://marmicode.io/charted-coding.webp' });
   });
 
   it('should reset meta when set to null', async () => {
@@ -284,7 +298,7 @@ describe('PageComponent', () => {
           twitter: 'yjaaidi',
         },
         description: 'Description',
-        pictureUri: 'https://picture.url',
+        pictureUri: 'https://images.ctfassets.net/burger.webp',
         publishedAt: new Date(Date.UTC(2020, 0, 1)),
         title: 'Title',
       }),
