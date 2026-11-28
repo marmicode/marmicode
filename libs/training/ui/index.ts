@@ -1,5 +1,4 @@
 export * from './format-offer';
-export * from './format-price';
 export * from './training-action.ng';
 export * from './training-agenda.ng';
 export * from './training-benefit-card.ng';

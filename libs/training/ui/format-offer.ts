@@ -1,5 +1,4 @@
-import { Offer, TrainingLanguage } from '@marmicode/training/core';
-import { formatPrice } from './format-price';
+import { formatPrice, Offer, TrainingLanguage } from '@marmicode/training/core';
 import { TRAINING_LABELS } from './training.i18n';
 
 /**

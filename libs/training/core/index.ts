@@ -1,3 +1,4 @@
+export * from './format-price';
 export type {
   Agenda,
   AgendaSection,

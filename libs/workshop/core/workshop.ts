@@ -10,6 +10,14 @@ export interface Workshop extends Training {
 
   type: 'tapas' | 'full';
 
+  waitlist?: NonNullable<Training['waitlist']> & {
+    /**
+     * Next session month in `YYYY-MM` format.
+     * Displayed in the hero when set.
+     */
+    nextSessionMonth?: `${number}-${number}`;
+  };
+
   /**
    * Tag used to show upcoming sessions.
    */

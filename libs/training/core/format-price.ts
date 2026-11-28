@@ -1,4 +1,4 @@
-import { TrainingLanguage } from '@marmicode/training/core';
+import { TrainingLanguage } from './training';
 
 export function formatPrice({
   price,
