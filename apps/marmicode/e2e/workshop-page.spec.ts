@@ -12,8 +12,12 @@ test.describe('workshop page', () => {
 
     await expect(glove.bookBar()).toBeHidden();
 
-    await glove.scrollToSessions();
-    await expect(glove.bookBar()).toBeVisible();
+    /* The router restores the scroll position to the top once the app boots,
+     * which can undo a scroll that happened before that. */
+    await expect(async () => {
+      await glove.scrollToSessions();
+      await expect(glove.bookBar()).toBeVisible({ timeout: 500 });
+    }).toPass();
 
     await glove.scrollToClosingSection();
     await expect(glove.bookBar()).toBeHidden();

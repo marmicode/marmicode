@@ -15,6 +15,8 @@ test.describe('workshop detail', () => {
     await glove.goto('pragmatic-angular-testing', { waitUntil: 'load' });
 
     await glove.sessionList().waitFor();
+    /* Nested markdown tokens are lazy-loaded, so the description can render after the rest of the page. */
+    await expect(glove.overviewDescription()).toHaveText(/\S/);
 
     await expect(page).toHaveScreenshot({
       fullPage: true,
@@ -82,6 +84,10 @@ class WorkshopDetailGlove {
     }: { waitUntil?: 'domcontentloaded' | 'load' } = {},
   ) {
     return this._page.goto(`/trainings/${workshopId}`, { waitUntil });
+  }
+
+  overviewDescription() {
+    return this._page.locator('#overview mc-markdown-block');
   }
 
   sessionList() {

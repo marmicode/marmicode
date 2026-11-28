@@ -36,10 +36,13 @@ test.describe('workshop list', () => {
   test('filters workshops by language', async ({ glove }) => {
     await glove.goto();
 
-    await glove.languageFilter('Français').click();
-    await expect(
-      glove.workshopCardTitle('Test Angular Pragmatique'),
-    ).toHaveCount(1);
+    /* A click that happens before the app is interactive can be lost. */
+    await expect(async () => {
+      await glove.languageFilter('Français').click();
+      await expect(
+        glove.workshopCardTitle('Test Angular Pragmatique'),
+      ).toHaveCount(1, { timeout: 500 });
+    }).toPass();
     await expect(
       glove.workshopCardTitle('Pragmatic Angular Testing'),
     ).toHaveCount(0);
