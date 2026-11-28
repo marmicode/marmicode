@@ -7,30 +7,23 @@ const test = base.extend<{ glove: RemovedPagesGlove }>({
 });
 
 test.describe('removed pages', () => {
-  test('removed pages redirect', async ({ glove }) => {
-    await glove.goto('/services');
-    await expect.poll(() => glove.pathname()).toBe('/coaching');
-
-    await glove.goto('/recipe/anything/step');
-    await expect.poll(() => glove.pathname()).toBe('/library');
-
-    await glove.goto('/tutorial/anything');
-    await expect.poll(() => glove.pathname()).toBe('/library');
-
-    await glove.goto('/learn/everything');
-    await expect.poll(() => glove.pathname()).toBe('/library');
-
-    await glove.goto('/learn/angular-signals');
-    await expect.poll(() => glove.pathname()).toBe('/library');
-
-    await glove.goto('/workshops');
-    await expect.poll(() => glove.pathname()).toBe('/trainings');
-
-    await glove.goto('/workshops/pragmatic-angular-testing');
-    await expect
-      .poll(() => glove.pathname())
-      .toBe('/trainings/pragmatic-angular-testing');
-  });
+  for (const { from, to } of [
+    { from: '/services', to: '/coaching' },
+    { from: '/recipe/anything/step', to: '/library' },
+    { from: '/tutorial/anything', to: '/library' },
+    { from: '/learn/everything', to: '/library' },
+    { from: '/learn/angular-signals', to: '/library' },
+    { from: '/workshops', to: '/trainings' },
+    {
+      from: '/workshops/pragmatic-angular-testing',
+      to: '/trainings/pragmatic-angular-testing',
+    },
+  ]) {
+    test(`${from} redirects to ${to}`, async ({ glove }) => {
+      await glove.goto(from);
+      await expect.poll(() => glove.pathname()).toBe(to);
+    });
+  }
 });
 
 class RemovedPagesGlove {
