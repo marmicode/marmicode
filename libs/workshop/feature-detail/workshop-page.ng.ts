@@ -286,7 +286,6 @@ import {
         <section class="wrap closing">
           <mc-closing-section
             [description]="closing().description"
-            [eyebrow]="closing().eyebrow"
           >
             {{ closing().titleStart }}
             <span class="mc-gradient-text">{{ closing().titleEnd }}</span>
@@ -691,7 +690,6 @@ export class WorkshopPage {
     return {
       description:
         callToAction?.description ?? subheading.replaceAll('\n', ' '),
-      eyebrow: `// ${labels.closingEyebrow}`,
       titleStart: title.slice(0, Math.max(lastSpaceIndex, 0)),
       titleEnd: title.slice(lastSpaceIndex + 1),
     };
