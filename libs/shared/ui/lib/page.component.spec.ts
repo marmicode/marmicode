@@ -232,6 +232,20 @@ describe('PageComponent', () => {
       ] satisfies MetaDefinition[]);
   });
 
+  it('resolves root-relative picture URI to an absolute og:image URL', async () => {
+    const { setPageInfo, getMetaTags } = await renderComponent();
+
+    setPageInfo({ pictureUri: '/media/picture.webp' });
+
+    await expect
+      .poll(() => getMetaTags().find((tag) => tag.property === 'og:image'))
+      .toEqual({
+        name: '',
+        property: 'og:image',
+        content: 'https://marmicode.io/media/picture.webp',
+      });
+  });
+
   it('should reset meta when set to null', async () => {
     const { setPageInfo, getMetaTags } = await renderComponent();
 
@@ -248,7 +262,7 @@ describe('PageComponent', () => {
 
     setPageInfo(
       createArticlePageInfo({
-        path: '/workshop/pragmatic-angular-testing'
+        path: '/workshop/pragmatic-angular-testing',
       }),
     );
 

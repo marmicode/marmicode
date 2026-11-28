@@ -148,7 +148,13 @@ export class PageComponent {
     }> = [
       { name: 'description', content: info.description },
       { property: 'og:description', content: info.description },
-      { property: 'og:image', content: info.pictureUri },
+      {
+        property: 'og:image',
+        /* Scrapers need an absolute URL, while local pictures have root-relative ones. */
+        content: info.pictureUri?.startsWith('/')
+          ? this._pathToUrl(info.pictureUri)
+          : info.pictureUri,
+      },
       { property: 'twitter:card', content: 'summary_large_image' },
       { property: 'twitter:description', content: info.description },
       { property: 'twitter:title', content: this._infoToTitle(info) },
