@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -23,7 +24,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-workshop-session-list',
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet, RouterLink],
   template: `
     @let labels = this.labels();
     @let workshop = this.workshop();
@@ -70,33 +71,57 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
         }
         @for (row of otherRows(); track row.key) {
           <li>
-            <a
-              class="session other"
-              [attr.href]="row.href ?? null"
-              [attr.lang]="row.language"
-              [attr.rel]="row.href ? 'noopener' : null"
-              [attr.target]="row.href ? '_blank' : null"
-              [routerLink]="row.route ?? null"
-            >
-              <span class="cal" aria-hidden="true">
-                <b>{{ row.calendar.day }}</b>
-                <span>{{ row.calendar.month }}</span>
-              </span>
-              <span class="info">
-                <h3>{{ row.dates }}</h3>
-                <small>{{ row.details }}</small>
-              </span>
-              <span class="book ghost">
-                {{ row.goLabel }}
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </span>
-            </a>
+            <!-- RouterLink manages href itself, so external links get a plain anchor. -->
+            @if (row.href) {
+              <a
+                class="session other"
+                [attr.lang]="row.language"
+                [href]="row.href"
+                rel="noopener"
+                target="_blank"
+              >
+                <ng-container
+                  *ngTemplateOutlet="
+                    otherRowContent;
+                    context: { $implicit: row }
+                  "
+                />
+              </a>
+            } @else {
+              <a
+                class="session other"
+                [attr.lang]="row.language"
+                [routerLink]="row.route"
+              >
+                <ng-container
+                  *ngTemplateOutlet="
+                    otherRowContent;
+                    context: { $implicit: row }
+                  "
+                />
+              </a>
+            }
           </li>
         }
       </ul>
+
+      <ng-template #otherRowContent let-row>
+        <span class="cal" aria-hidden="true">
+          <b>{{ row.calendar.day }}</b>
+          <span>{{ row.calendar.month }}</span>
+        </span>
+        <span class="info">
+          <h3>{{ row.dates }}</h3>
+          <small>{{ row.details }}</small>
+        </span>
+        <span class="book ghost">
+          {{ row.goLabel }}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </ng-template>
 
       <p class="after-sessions">
         <span>{{ labels.noneOfTheseDatesWork }}</span>
@@ -305,7 +330,7 @@ export class WorkshopSessionList {
       const { language } = workshop;
       const labels = WORKSHOP_DETAIL_LABELS[language];
       return {
-        key: session.startDate,
+        key: getSessionKey(session),
         bookLabel: labels.bookASession,
         calendar: formatCalendar({ session, language }),
         dates: formatSessionDates({ session, language }),
@@ -328,7 +353,7 @@ export class WorkshopSessionList {
       const { language } = workshop;
       const labels = WORKSHOP_DETAIL_LABELS[language];
       return {
-        key: `${workshop.id}-${session.startDate}`,
+        key: `${workshop.id}-${getSessionKey(session)}`,
         calendar: formatCalendar({ session, language }),
         dates: `${formatSessionDates({ session, language, month: 'long' })} · ${labels.languageName}`,
         details: `${labels.sameWorkshopInThisLanguage} · ${workshop.shortTitle}`,
@@ -339,6 +364,13 @@ export class WorkshopSessionList {
       };
     });
   });
+}
+
+/**
+ * A workshop can have several sessions on the same day (e.g. CET and PT).
+ */
+function getSessionKey(session: Session): string {
+  return `${session.startDate}-${session.timezone}-${session.startTime}`;
 }
 
 /**
