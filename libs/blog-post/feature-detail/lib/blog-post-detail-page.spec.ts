@@ -28,6 +28,33 @@ describe(BlogPostDetailPageComponent.name, () => {
     expect(getKeepCookingTitles()).toHaveLength(3);
     expect(getKeepCookingTitles()).not.toContain(CURRENT_POST.title);
   });
+
+  it('keep cooking skips resource types the site no longer renders', async () => {
+    const { getKeepCookingTitles } = await mountBlogPostDetailPage({
+      slug: CURRENT_POST.slug,
+      resources: [
+        DEC_2024_RECIPE,
+        NOV_2024_ARTICLE,
+        CURRENT_POST,
+        OCT_2022_VIDEO,
+        MAR_2019_ARTICLE,
+      ],
+    });
+
+    expect(getKeepCookingTitles()).toEqual([
+      NOV_2024_ARTICLE.title,
+      OCT_2022_VIDEO.title,
+      MAR_2019_ARTICLE.title,
+    ]);
+  });
+});
+
+const DEC_2024_RECIPE = aContentfulResource({
+  title: 'An Old Recipe',
+  slug: 'an-old-recipe',
+  releasedAt: '2024-12-01T00:00:00.000Z',
+  resourceType: 'recipe',
+  skillSlugs: [],
 });
 
 const NOV_2024_ARTICLE = aContentfulResource({
@@ -122,7 +149,9 @@ async function mountBlogPostDetailPage({
       provideApolloCacheWithResolvers({
         resourceCollection(_, { args }) {
           /* A slug lookup is the blog post itself, anything else lists the newest resources. */
-          const where = args?.['where'] as { slug?: string } | undefined;
+          const where = args?.['where'] as
+            | { slug?: string; resourceType_in?: string[] }
+            | undefined;
           if (where?.slug != null) {
             return {
               items: resources.filter(
@@ -130,8 +159,14 @@ async function mountBlogPostDetailPage({
               ),
             };
           }
+          const resourceTypes = where?.resourceType_in;
           return {
-            items: [...resources]
+            items: resources
+              .filter(
+                (resource) =>
+                  resourceTypes == null ||
+                  resourceTypes.includes(resource.resourceType),
+              )
               .sort((a, b) => b.releasedAt.localeCompare(a.releasedAt))
               .slice(0, args?.['limit'] as number),
           };

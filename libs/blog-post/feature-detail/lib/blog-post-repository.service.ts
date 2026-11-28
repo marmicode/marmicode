@@ -158,8 +158,12 @@ export class BlogPostRepository {
         variables: {
           /* One more, in case the excluded resource is among the newest. */
           limit: limit + 1,
-          /* Hide wip resources except if we are in wip mode, as the library does. */
-          filter: this._wip.isWip() ? {} : { isWip_not: true },
+          filter: {
+            /* Only the types the site renders, as the library does: recipes and tutorials are gone, for instance. */
+            resourceType_in: Object.values(ResourceType),
+            /* Hide wip resources except if we are in wip mode, as the library does. */
+            ...(this._wip.isWip() ? {} : { isWip_not: true }),
+          },
         },
       })
       .pipe(
