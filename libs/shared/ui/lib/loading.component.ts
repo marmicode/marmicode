@@ -3,7 +3,8 @@ import { potStyles } from './pot-styles';
 
 /**
  * The cooking Marmicode pot: the closed pot rattles, the lid tips open on its
- * right edge, steam curls out and the lid drops back.
+ * right edge, the logo's syntax steam (`{`, `)`, `[`) puffs out and the lid
+ * drops back.
  *
  * Inline SVG drawn with the dark theme tokens (see `mc-sad-pot`).
  * Animations stop when the user prefers reduced motion.
@@ -15,10 +16,17 @@ import { potStyles } from './pot-styles';
     <svg viewBox="0 0 600 360" role="img" aria-label="Loading">
       <ellipse class="glow" cx="300" cy="350" rx="190" ry="9" />
 
-      <g class="steam">
-        <path d="M190 222 c-14 -14 14 -26 0 -40 s14 -26 0 -40" />
-        <path d="M222 222 c-14 -14 14 -26 0 -40 s14 -26 0 -40" />
-        <path d="M254 222 c-14 -14 14 -26 0 -40 s14 -26 0 -40" />
+      <!-- Steam: the logo's syntax characters, smaller and fainter as they rise. -->
+      <g class="steam" aria-hidden="true">
+        <g transform="translate(178 186) rotate(-22)" opacity="0.6">
+          <text class="puff" font-size="104">&#123;</text>
+        </g>
+        <g transform="translate(150 118) rotate(25)" opacity="0.39">
+          <text class="puff" font-size="82">)</text>
+        </g>
+        <g transform="translate(166 60) rotate(4)" opacity="0.2">
+          <text class="puff" font-size="66">[</text>
+        </g>
       </g>
 
       <g class="pot">
@@ -86,21 +94,22 @@ import { potStyles } from './pot-styles';
         animation: lift 2.6s ease-in-out infinite;
       }
 
-      .steam path {
-        fill: none;
-        stroke: var(--mc-dark-text);
-        stroke-width: 5;
-        stroke-linecap: round;
+      .puff {
+        fill: var(--mc-dark-text);
+        font-family: var(--mc-font-mono);
+        font-weight: 500;
+        text-anchor: middle;
+        dominant-baseline: central;
         opacity: 0;
         animation: steam 2.6s ease-out infinite;
       }
 
-      .steam path:nth-child(2) {
-        animation-delay: 0.12s;
+      .steam g:nth-child(2) .puff {
+        animation-delay: 0.14s;
       }
 
-      .steam path:nth-child(3) {
-        animation-delay: 0.24s;
+      .steam g:nth-child(3) .puff {
+        animation-delay: 0.28s;
       }
 
       @keyframes rattle {
@@ -148,27 +157,28 @@ import { potStyles } from './pot-styles';
 
       @keyframes steam {
         0%,
-        38% {
+        36% {
           opacity: 0;
-          transform: translate(0, 10px);
+          transform: translate(14px, 28px) scale(0.6);
         }
-        52% {
-          opacity: 0.7;
-          transform: translate(-14px, -12px);
+        50%,
+        72% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
         }
-        82%,
+        86%,
         100% {
           opacity: 0;
-          transform: translate(-56px, -64px);
+          transform: translate(-8px, -20px) scale(1.05);
         }
       }
 
       @keyframes steam-fade {
         from {
-          opacity: 0.15;
+          opacity: 0.25;
         }
         to {
-          opacity: 0.7;
+          opacity: 1;
         }
       }
 
@@ -179,7 +189,7 @@ import { potStyles } from './pot-styles';
           animation: none;
         }
 
-        .steam path {
+        .puff {
           animation: steam-fade 1.3s ease-in-out infinite alternate;
         }
       }
