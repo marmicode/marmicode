@@ -17,7 +17,7 @@ const WEEKS = [
       'A test strategy for agent-written code: how wide each test goes, what to fake, and how a contract keeps the fake honest.',
     ],
     outcome:
-      'You leave with a contract-tested fake, and a test strategy for one feature of your own app.',
+      'You leave with a contract-tested fake, and a test strategy you can take back to your team.',
   },
   {
     emoji: '👀',
@@ -39,7 +39,7 @@ const WEEKS = [
       'Make the agent keep behavioral and structural changes apart, so you focus on what matters and a deterministic check finds the needle in the haystack.',
     ],
     outcome:
-      'You leave with a design doc and a first merged PR for a real feature.',
+      'You leave with a design doc and a feature shipped in small charted PRs.',
   },
   {
     emoji: '⚓',
@@ -57,7 +57,7 @@ const WEEKS = [
     title: 'Learn From the Drift',
     items: [
       'Detect when you steer the agent, and compound the learnings as you go.',
-      "Extract your team's agent sessions and analyze where the trajectories drifted.",
+      'Extract agent sessions and analyze where the trajectories drifted.',
       'Turn the patterns into skills, then evaluate them so the fix survives the next model update.',
     ],
     outcome:
@@ -121,7 +121,7 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
 
 **The format: a course, a live session every week, and a community.**
 
-- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm Paris time, usually 9 am to noon US Eastern. You leave each one with something to apply to your own code.
+- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm Paris time, usually 9 am to noon US Eastern. You leave each one with something working, ready to take back to your team.
 - **The video course**: [Pragmatic Angular Testing](${externalLinks.pragmaticAngularTestingCourseUrl}) is included: 53 lessons, 4.5 hours, with exercises, a tutor and solutions. You watch the testing fundamentals before week 1, so live time goes to building the whole workflow around your agent: tests, harness, evals and team rollout.
 - **A private Discord**: I'm there between sessions to answer your questions, and you compare notes with the rest of the cohort.
 `,
@@ -193,7 +193,7 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
     {
       question: 'How much time does it take each week?',
       answer:
-        'Three hours live, plus practice on your own code. Plan for the 4.5 hours of video course before week 1.',
+        'Three hours live, plus practice between sessions. Plan for the 4.5 hours of video course before week 1.',
     },
     {
       question: 'Can I join with my team?',
