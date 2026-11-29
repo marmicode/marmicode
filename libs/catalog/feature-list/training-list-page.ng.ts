@@ -234,8 +234,8 @@ import {
 })
 export class TrainingListPage {
   protected readonly externalLinks = externalLinks;
-  protected readonly description = `Learn in a group over a few weeks, in a live workshop, or at your own pace.
-In-house sessions can be OPCO-financed.`;
+  protected readonly description =
+    'Learn in a group over a few weeks, in a live workshop, or at your own pace.';
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Training',
     description:
