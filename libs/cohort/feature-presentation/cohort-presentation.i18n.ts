@@ -3,7 +3,7 @@ export const COHORT_LABELS = {
   breadcrumbTraining: 'Training',
   earlyBird: '🐣 Early bird',
   formatEyebrow: 'the format',
-  liveSessionEmoji: '🧑‍🍳',
+  formatTitle: 'Six weeks, one live session a week.',
   seeTheProgram: 'See the program',
   whyEyebrow: 'why this cohort',
   workflowEyebrow: 'the workflow',

@@ -30,11 +30,12 @@ import {
   TrainingQuoteGrid,
 } from '@marmicode/training/ui';
 import { COHORT_LABELS } from './cohort-presentation.i18n';
+import { CohortFormat } from './cohort-format.ng';
 import { CohortRoute } from './cohort-route.ng';
 import { CohortRouteDiagram } from './cohort-route-diagram.ng';
 
 /**
- * Dark cohort page: hero with the offer card, description and format, the weekly route,
+ * Dark cohort page: hero with the offer card, the format timeline, the description, the weekly route,
  * the workflow diagram, benefits, required knowledge with the cook, testimonials, FAQ and closing section.
  */
 @Component({
@@ -45,6 +46,7 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
     Badge,
     Button,
     ClosingSection,
+    CohortFormat,
     CohortRoute,
     CohortRouteDiagram,
     CookCard,
@@ -96,31 +98,22 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
         </div>
       </mc-training-page-hero>
 
-      <section id="overview" class="wrap overview">
-        <div class="prose">
-          <span class="mc-eyebrow">// {{ labels.whyEyebrow }}</span>
-          <h2>
-            {{ shortTitle.start }}
-            <span class="mc-gradient-text">{{ shortTitle.end }}</span>
-          </h2>
-          <mc-markdown-block [block]="cohort.description" />
-        </div>
+      <section id="format" class="wrap">
+        <span class="mc-eyebrow">// {{ labels.formatEyebrow }}</span>
+        <h2>{{ labels.formatTitle }}</h2>
+        <mc-cohort-format
+          class="section-content"
+          [schedule]="cohort.schedule"
+        />
+      </section>
 
-        <div class="format">
-          <span class="mc-eyebrow">// {{ labels.formatEyebrow }}</span>
-          @for (track of format; track track.label) {
-            <div class="track mc-surface">
-              <span class="emoji" aria-hidden="true">{{ track.emoji }}</span>
-              <div>
-                <span class="when">{{ track.when }}</span>
-                <h3>{{ track.label }}</h3>
-                @if (track.description) {
-                  <p>{{ track.description }}</p>
-                }
-              </div>
-            </div>
-          }
-        </div>
+      <section id="overview" class="wrap prose">
+        <span class="mc-eyebrow">// {{ labels.whyEyebrow }}</span>
+        <h2>
+          {{ shortTitle.start }}
+          <span class="mc-gradient-text">{{ shortTitle.end }}</span>
+        </h2>
+        <mc-markdown-block [block]="cohort.description" />
       </section>
 
       <section id="program" class="wrap">
@@ -234,78 +227,19 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
       margin-top: 36px;
     }
 
-    #overview {
+    #format {
       padding-top: 72px;
     }
 
-    h3 {
-      margin: 0;
-    }
-
-    /* Description next to the format. */
-    .overview {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .overview {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-      }
-    }
-
     .prose mc-markdown-block {
+      display: block;
+      max-width: 760px;
       margin: 12px 0 0;
       color: #d9cfdc;
       font-family: var(--mc-font-sans);
       font-size: 17px;
       line-height: 1.6;
       --mc-markdown-link-color: var(--mc-accent);
-    }
-
-    .format {
-      display: grid;
-      gap: 12px;
-    }
-
-    .track {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 18px 20px;
-    }
-
-    .track .emoji {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(var(--mc-accent-rgb), 0.25);
-      border-radius: 12px;
-      background: rgba(var(--mc-accent-rgb), 0.1);
-      font-size: 22px;
-    }
-
-    .track .when {
-      color: var(--mc-accent);
-      font-family: var(--mc-font-mono);
-      font-size: 12px;
-    }
-
-    .track h3 {
-      margin: 0 0 4px;
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .track p {
-      margin: 0;
-      color: var(--mc-dark-muted);
-      font-size: 14.5px;
     }
 
     /* The route diagram, on a dark surface instead of the old plum section. */
@@ -421,17 +355,6 @@ export class CohortLandingPage {
   protected trainingLabels = TRAINING_LABELS[this.cohort.language];
   /* "From Drift to" + gradient "Trust". */
   protected shortTitle = splitLastWord(this.cohort.shortTitle);
-  /* The video course first, then a live session every week, with the community in between. */
-  protected format = [
-    this.cohort.schedule.videoCourse,
-    {
-      emoji: this.labels.liveSessionEmoji,
-      when: `${this.cohort.schedule.liveSession.when} · ${this.cohort.schedule.liveSession.duration}`,
-      label: this.cohort.schedule.liveSession.label,
-      description: undefined,
-    },
-    this.cohort.schedule.community,
-  ];
   protected faqItems = this.cohort.faqs.map(({ question, answer }) => ({
     title: question,
     content: answer,

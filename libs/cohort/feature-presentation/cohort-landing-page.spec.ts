@@ -51,21 +51,31 @@ describe(CohortLandingPage.name, () => {
     );
   });
 
-  it('format shows the video course first, a live session every week, and the community', async () => {
-    const { getFormatTracks } = await mountCohortLandingPage();
+  it('format shows the video course before week 1, a live session every week, and the community', async () => {
+    const { getFormatCells } = await mountCohortLandingPage();
 
-    expect(getFormatTracks()).toEqual([
-      {
-        when: 'Before week 1',
-        label: 'Video course',
-        description: 'Pragmatic Angular Testing, at your own pace',
-      },
-      { when: 'Every week · 3 h', label: 'Live session', description: '' },
-      {
-        when: 'Between sessions',
-        label: 'Discord',
-        description: 'Private community, open all week',
-      },
+    expect(getFormatCells()).toEqual([
+      'Before week 1 Video course Pragmatic Angular Testing, at your own pace',
+      "Week 1 3 h live session Tests Agents Can't Cheat",
+      'Week 2 3 h live session Runtime Truth',
+      'Week 3 3 h live session The Charted Coding Cycle',
+      'Week 4 3 h live session The Harness',
+      'Week 5 3 h live session Learn From the Drift',
+      'Week 6 3 h live session The Charted Loop',
+      'Discord Private community, open all week Between sessions',
+    ]);
+  });
+
+  it('format weeks link to their program', async () => {
+    const { getFormatWeekLinks } = await mountCohortLandingPage();
+
+    expect(getFormatWeekLinks()).toEqual([
+      '/#week-1',
+      '/#week-2',
+      '/#week-3',
+      '/#week-4',
+      '/#week-5',
+      '/#week-6',
     ]);
   });
 
@@ -113,13 +123,20 @@ async function mountCohortLandingPage() {
         }),
       );
     },
-    /* The format tracks of the overview: when each one happens, its label and description. */
-    getFormatTracks() {
-      return Array.from(host.querySelectorAll('.format .track'), (track) => ({
-        when: getTextContent(track.querySelector('.when')),
-        label: getTextContent(track.querySelector('h3')),
-        description: getTextContent(track.querySelector('p')),
-      }));
+    /* The text of each format cell, in reading order. */
+    getFormatCells() {
+      return Array.from(host.querySelectorAll('mc-cohort-format li'), (cell) =>
+        Array.from(
+          cell.querySelectorAll('.when, .title, .description, .live-label'),
+          getTextContent,
+        ).join(' '),
+      );
+    },
+    getFormatWeekLinks() {
+      return Array.from(
+        host.querySelectorAll<HTMLAnchorElement>('mc-cohort-format a'),
+        (anchor) => anchor.getAttribute('href'),
+      );
     },
     getLinks(text: string) {
       return Array.from(host.querySelectorAll<HTMLAnchorElement>('a'))

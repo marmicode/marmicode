@@ -10,7 +10,7 @@ import pictureUri from './from-drift-to-trust-for-angular.webp';
  */
 const WEEKS = [
   {
-    emoji: '🧪',
+    emoji: '✅',
     title: "Tests Agents Can't Cheat",
     items: [
       'Why almost-right code erodes trust, and what a test must do to stop it.',
