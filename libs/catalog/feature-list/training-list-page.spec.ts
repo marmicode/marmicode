@@ -123,6 +123,17 @@ describe(TrainingListPage.name, () => {
     ]);
   });
 
+  it('French section tabs keep the language', async () => {
+    const { getSectionTabLinks } = await mountTrainingListPage({
+      url: '/trainings?lang=fr',
+    });
+
+    expect(getSectionTabLinks()).toEqual([
+      '/trainings?lang=fr#cohort',
+      '/trainings?lang=fr#workshops',
+    ]);
+  });
+
   it('explains what a cohort is in a bubble', async () => {
     const { getInfoBubble } = await mountTrainingListPage();
 
@@ -260,6 +271,10 @@ async function mountTrainingListPage({
           label: getTextContent(link),
           fragment: link.getAttribute('href')?.split('#')[1],
         }),
+      ),
+    getSectionTabLinks: () =>
+      Array.from(getHost().querySelectorAll('nav[aria-label="Formats"] a')).map(
+        (link) => link.getAttribute('href'),
       ),
     getText: () => getTextContent(getHost()),
     getGroup: (heading: string) =>

@@ -19,7 +19,12 @@ export interface SectionTab {
   template: `
     <nav [attr.aria-label]="ariaLabel()">
       @for (tab of tabs(); track tab.fragment) {
-        <a [routerLink]="[]" [fragment]="tab.fragment">{{ tab.label }}</a>
+        <a
+          queryParamsHandling="preserve"
+          [fragment]="tab.fragment"
+          [routerLink]="[]"
+          >{{ tab.label }}</a
+        >
       }
     </nav>
   `,
