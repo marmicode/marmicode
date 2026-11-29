@@ -146,9 +146,18 @@ import {
     }
 
     @media (max-width: 720px) {
+      .filters {
+        justify-content: center;
+      }
+
+      mc-segmented-control {
+        justify-content: center;
+      }
+
       .count {
         width: 100%;
         margin-left: 0;
+        text-align: center;
       }
     }
 
