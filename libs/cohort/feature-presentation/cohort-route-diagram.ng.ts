@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { PlatformLocation } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CohortRouteStack } from './cohort-route-stack.ng';
 
 /**
@@ -79,22 +80,22 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
         <path
           class="waypoint-link"
           d="M121 258L154 242"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M121 274L154 290"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M193 241L226 257"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M193 291L226 275"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <circle class="waypoint done" cx="104" cy="266" r="18" />
         <text class="waypoint-number" x="104" y="272" text-anchor="middle">
@@ -202,27 +203,23 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
         <path
           class="flow"
           d="M175 380C175 440 280 465 388 465"
-          marker-end="url(#cohort-arrow-mint)"
+          [attr.marker-end]="mintArrow"
         />
         <path
           class="flow"
           d="M466 490C466 512 510 520 552 520"
-          marker-end="url(#cohort-arrow-mint)"
+          [attr.marker-end]="mintArrow"
         />
         <path
           class="flow"
           d="M635 548C640 566 690 568 730 568"
-          marker-end="url(#cohort-arrow-mint)"
+          [attr.marker-end]="mintArrow"
         />
-        <path
-          class="flow"
-          d="M813 540V482"
-          marker-end="url(#cohort-arrow-mint)"
-        />
+        <path class="flow" d="M813 540V482" [attr.marker-end]="mintArrow" />
         <path
           class="flow"
           d="M738 449C690 449 635 452 635 484"
-          marker-end="url(#cohort-arrow-mint)"
+          [attr.marker-end]="mintArrow"
         />
         <text class="flow-label" x="640" y="440" text-anchor="middle">
           next test
@@ -260,7 +257,7 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
         <path
           class="flow"
           d="M888 568H934a16 16 0 0 0 16-16V282a16 16 0 0 0-16-16H304"
-          marker-end="url(#cohort-arrow-mint)"
+          [attr.marker-end]="mintArrow"
         />
         <text class="flow-label" x="630" y="254" text-anchor="middle">
           next waypoint
@@ -283,8 +280,8 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
         <path
           class="dial"
           d="M1046 128V306"
-          marker-end="url(#cohort-arrow-pink)"
-          marker-start="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
+          [attr.marker-start]="pinkArrow"
         />
         <circle class="dial-knob" cx="1046" cy="190" r="12" />
         <text class="small-label" x="1070" y="138">Autopilot</text>
@@ -323,22 +320,22 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
         <path
           class="waypoint-link"
           d="M1105 476V492"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M1105 532V548"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M1105 588V604"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <path
           class="waypoint-link"
           d="M1014 626H928"
-          marker-end="url(#cohort-arrow-pink)"
+          [attr.marker-end]="pinkArrow"
         />
         <text class="caption" x="972" y="616" text-anchor="middle">
           compound
@@ -602,4 +599,17 @@ import { CohortRouteStack } from './cohort-route-stack.ng';
     }
   `,
 })
-export class CohortRouteDiagram {}
+export class CohortRouteDiagram {
+  /*
+   * Marker references include the page's path because the app sets `<base href="/">`,
+   * and some engines (e.g. WebKit) resolve fragment-only `url(#id)` against it,
+   * which would point to `/#id` and drop the arrowheads.
+   */
+  private readonly _pageUrl = _getPageUrl(inject(PlatformLocation));
+  protected readonly mintArrow = `url("${this._pageUrl}#cohort-arrow-mint")`;
+  protected readonly pinkArrow = `url("${this._pageUrl}#cohort-arrow-pink")`;
+}
+
+function _getPageUrl({ pathname, search }: PlatformLocation) {
+  return `${pathname}${search}`;
+}
