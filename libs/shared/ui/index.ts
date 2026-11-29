@@ -6,6 +6,7 @@ export { CookCard } from './lib/cook-card.ng';
 export { cookPicture } from './lib/cook-picture';
 export { CtaBand } from './lib/cta-band.ng';
 export { ErrorComponent } from './lib/error.component';
+export { InfoBubble } from './lib/info-bubble.ng';
 export { Link, LinkComponent } from './lib/link.component';
 export { LoadingComponent } from './lib/loading.component';
 export { NewsletterBand } from './lib/newsletter-band.ng';
@@ -24,6 +25,7 @@ export {
 } from './lib/page.component';
 export { PageHeader } from './lib/page-header.ng';
 export { SadPot } from './lib/sad-pot.ng';
+export { SectionTab, SectionTabs } from './lib/section-tabs.ng';
 export {
   SegmentedControl,
   SegmentedControlOption,

@@ -8,12 +8,14 @@ import {
 import { FROM_DRIFT_TO_TRUST_FOR_ANGULAR } from '@marmicode/cohort/core';
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import {
-  Button,
   createBasicPageInfo,
   CtaBand,
+  InfoBubble,
   NewsletterBand,
   PageComponent,
   PageHeader,
+  SectionTab,
+  SectionTabs,
   SegmentedControl,
   SegmentedControlOption,
 } from '@marmicode/shared/ui';
@@ -33,18 +35,19 @@ import {
 } from './catalog';
 
 /**
- * Dark list of every training, one entry per workshop,
- * grouped by format and filtered by format and language.
+ * Dark list of every training in the selected language (English by default),
+ * one entry per workshop, grouped by format, with sticky tabs to jump to each format.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-training-list-page',
   imports: [
-    Button,
     CtaBand,
+    InfoBubble,
     NewsletterBand,
     PageComponent,
     PageHeader,
+    SectionTabs,
     SegmentedControl,
     TrainingTile,
   ],
@@ -55,28 +58,46 @@ import {
         <span class="mc-gradient-text">for code you can trust.</span>
       </mc-page-header>
 
-      <div class="wrap filters">
+      <div class="wrap language">
         <mc-segmented-control
-          ariaLabel="Filter by format"
-          [options]="formatOptions"
-          [(value)]="formatFilter"
-        />
-        <mc-segmented-control
-          ariaLabel="Filter by language"
+          ariaLabel="Language"
           [options]="languageOptions"
-          [(value)]="languageFilter"
+          [(value)]="language"
         />
-        <span class="count" role="status">{{ count() }}</span>
       </div>
+
+      @let labels = this.labels();
+
+      <!-- A single format needs no tabs. -->
+      @if (sectionTabs().length > 1) {
+        <mc-section-tabs
+          class="wrap"
+          [ariaLabel]="labels.formats"
+          [tabs]="sectionTabs()"
+        />
+      }
 
       <main class="wrap">
         @for (group of groups(); track group.format) {
-          <section class="group">
+          <section class="group" [id]="group.fragment">
             <header class="group-head">
-              <h2>
-                <span aria-hidden="true">{{ group.emoji }}</span>
-                {{ group.label }}
-              </h2>
+              <div class="title">
+                <h2>
+                  <span aria-hidden="true">{{ group.emoji }}</span>
+                  {{ group.label }}
+                </h2>
+                <!-- "Cohort" is unfamiliar to many, so it gets a closer look. -->
+                @if (group.format === 'cohort') {
+                  <mc-info-bubble [title]="labels.cohortInfo.title">
+                    @for (
+                      paragraph of labels.cohortInfo.paragraphs;
+                      track $index
+                    ) {
+                      <p>{{ paragraph }}</p>
+                    }
+                  </mc-info-bubble>
+                }
+              </div>
               <p>{{ group.description }}</p>
             </header>
             <div
@@ -92,13 +113,6 @@ import {
               }
             </div>
           </section>
-        } @empty {
-          <div class="empty">
-            <p>Nothing matches these filters yet.</p>
-            <button mcButton="ghost" type="button" (click)="resetFilters()">
-              Show everything
-            </button>
-          </div>
         }
       </main>
 
@@ -128,37 +142,10 @@ import {
       margin-inline: auto;
     }
 
-    .filters {
+    .language {
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 16px;
-      padding: 20px 0 8px;
-    }
-
-    .count {
-      margin-left: auto;
-      color: var(--mc-dark-muted);
-      font-family: var(--mc-font-mono);
-      font-size: 13px;
-    }
-
-    @media (max-width: 720px) {
-      .filters {
-        justify-content: center;
-      }
-
-      mc-segmented-control {
-        justify-content: center;
-      }
-
-      .count {
-        width: 100%;
-        margin-left: 0;
-        text-align: center;
-      }
+      padding: 4px 0 16px;
     }
 
     main {
@@ -169,6 +156,8 @@ import {
 
     .group {
       padding-top: 48px;
+      /* Leaves room for the floating nav and the sticky section tabs. */
+      scroll-margin-top: 150px;
     }
 
     .group-head {
@@ -179,6 +168,12 @@ import {
       margin-bottom: 20px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--mc-dark-line);
+
+      .title {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
 
       h2 {
         margin: 0;
@@ -222,12 +217,6 @@ import {
       }
     }
 
-    .empty {
-      padding: 64px 0;
-      color: var(--mc-dark-muted);
-      text-align: center;
-    }
-
     .cta {
       padding: 16px 0 120px;
     }
@@ -247,24 +236,13 @@ export class TrainingListPage {
       'Hands-on training for code you can trust: cohorts, live workshops and video courses.',
   });
 
-  protected readonly formatFilter = signal<TrainingFormat | null>(null);
-  protected readonly formatOptions: SegmentedControlOption<TrainingFormat | null>[] =
+  protected readonly language = signal<TrainingLanguage>('en');
+  protected readonly languageOptions: SegmentedControlOption<TrainingLanguage>[] =
     [
-      { value: null, label: 'All' },
-      ...GROUP_FORMATS.map((format) => ({
-        value: format,
-        label: GROUP_LABELS.en[format],
-        emoji: TRAINING_FORMAT_EMOJIS[format],
-      })),
-    ];
-
-  protected readonly languageFilter = signal<TrainingLanguage | null>(null);
-  protected readonly languageOptions: SegmentedControlOption<TrainingLanguage | null>[] =
-    [
-      { value: null, label: 'All languages' },
       { value: 'en', label: 'English', emoji: '🇬🇧' },
       { value: 'fr', label: 'Français', emoji: '🇫🇷' },
     ];
+  protected readonly labels = computed(() => PAGE_LABELS[this.language()]);
 
   private readonly _offers = toTrainingOffers({
     cohorts: [FROM_DRIFT_TO_TRUST_FOR_ANGULAR],
@@ -274,42 +252,30 @@ export class TrainingListPage {
   });
 
   /**
-   * One group per format, in the copy of the selected language (English by default).
-   * Groups with no training matching the filters are hidden.
+   * One group per format, in the copy of the selected language.
+   * Formats with no training in that language are hidden.
    */
   protected readonly groups = computed(() => {
-    const formatFilter = this.formatFilter();
-    const language = this.languageFilter();
-    const copyLanguage = language ?? 'en';
-    return GROUP_FORMATS.filter(
-      (format) => formatFilter == null || format === formatFilter,
-    )
-      .map((format) => ({
-        format,
-        emoji: TRAINING_FORMAT_EMOJIS[format],
-        ...GROUP_LAYOUTS[format],
-        label: GROUP_LABELS[copyLanguage][format],
-        description: TRAINING_FORMAT_DESCRIPTIONS[copyLanguage][format],
-        trainings: this._offers
-          .filter((offer) => offer.format === format)
-          .map((offer) => pickVersion({ offer, language }))
-          .filter((training): training is TrainingTileData => training != null),
-      }))
-      .filter((group) => group.trainings.length > 0);
+    const language = this.language();
+    return GROUP_FORMATS.map((format) => ({
+      format,
+      fragment: GROUP_FRAGMENTS[format],
+      emoji: TRAINING_FORMAT_EMOJIS[format],
+      ...GROUP_LAYOUTS[format],
+      label: GROUP_LABELS[language][format],
+      description: TRAINING_FORMAT_DESCRIPTIONS[language][format],
+      trainings: this._offers
+        .filter((offer) => offer.format === format)
+        .map((offer) => pickVersion({ offer, language }))
+        .filter((training): training is TrainingTileData => training != null),
+    })).filter((group) => group.trainings.length > 0);
   });
 
-  protected readonly count = computed(() => {
-    const count = this.groups().reduce(
-      (count, group) => count + group.trainings.length,
-      0,
-    );
-    return `${count} ${count === 1 ? 'training' : 'trainings'}`;
-  });
-
-  protected resetFilters() {
-    this.formatFilter.set(null);
-    this.languageFilter.set(null);
-  }
+  protected readonly sectionTabs = computed(() =>
+    this.groups().map(
+      ({ fragment, label }): SectionTab => ({ fragment, label }),
+    ),
+  );
 }
 
 const GROUP_FORMATS: TrainingFormat[] = ['cohort', 'workshop', 'video-course'];
@@ -323,6 +289,13 @@ const GROUP_LAYOUTS: Record<
   'video-course': { layout: 'wide', highlighted: false },
 };
 
+/* The sections' ids, for the section tabs. */
+const GROUP_FRAGMENTS: Record<TrainingFormat, string> = {
+  cohort: 'cohort',
+  workshop: 'workshops',
+  'video-course': 'video-course',
+};
+
 const GROUP_LABELS: Record<TrainingLanguage, Record<TrainingFormat, string>> = {
   en: {
     cohort: 'Cohort',
@@ -333,5 +306,32 @@ const GROUP_LABELS: Record<TrainingLanguage, Record<TrainingFormat, string>> = {
     cohort: 'Cohorte',
     workshop: 'Formations',
     'video-course': 'Cours vidéo',
+  },
+};
+
+const PAGE_LABELS_EN = {
+  formats: 'Formats',
+  cohortInfo: {
+    title: "What's a cohort?",
+    paragraphs: [
+      'A group of developers who start on the same day and go through the program together, over a few weeks.',
+      'Every week: a live session, video lessons with assignments to do at your own pace, and a private community for your questions.',
+      "Unlike a workshop, it's spread out, so you have time to apply what you learn between sessions.",
+    ],
+  },
+};
+
+const PAGE_LABELS: Record<TrainingLanguage, typeof PAGE_LABELS_EN> = {
+  en: PAGE_LABELS_EN,
+  fr: {
+    formats: 'Formats',
+    cohortInfo: {
+      title: "Qu'est-ce qu'une cohorte ?",
+      paragraphs: [
+        'Un groupe de développeurs qui démarrent le même jour et suivent le programme ensemble, sur quelques semaines.',
+        'Chaque semaine : une session live, des leçons vidéo avec des exercices à faire à votre rythme, et une communauté privée pour vos questions.',
+        "Contrairement à une formation de quelques jours, c'est étalé dans le temps : vous avez le temps de mettre en pratique entre les sessions.",
+      ],
+    },
   },
 };

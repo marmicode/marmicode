@@ -39,7 +39,21 @@ describe(TrainingListPage.name, () => {
     ]);
   });
 
-  it('french filter shows French copy only', async () => {
+  it('shows English trainings by default', async () => {
+    const { getGroups, getLanguageButtons } = await mountTrainingListPage();
+
+    const titles = getGroups().flatMap(({ cards }) =>
+      cards.map(({ title }) => title),
+    );
+    expect(getLanguageButtons()).toEqual([
+      { name: 'English', pressed: 'true' },
+      { name: 'Français', pressed: 'false' },
+    ]);
+    expect(titles).toContain('Pragmatic Angular Testing');
+    expect(titles).not.toContain('Test Angular Pragmatique');
+  });
+
+  it('French shows French copy only', async () => {
     const { click, getGroups } = await mountTrainingListPage();
 
     await click('Français');
@@ -51,43 +65,46 @@ describe(TrainingListPage.name, () => {
     /* Only the workshops are offered in French. */
     expect(groups).toEqual([
       expect.objectContaining({
+        heading: 'Formations',
         description: expect.stringContaining('un à trois jours'),
       }),
     ]);
+    expect(new Set(groups[0]?.cards.map(({ lang }) => lang))).toEqual(
+      new Set(['fr']),
+    );
     expect(titles).toContain('Test Angular Pragmatique');
     expect(titles).not.toContain('Pragmatic Angular Testing');
   });
 
-  it('combines format and language filters', async () => {
-    const { click, getCount, getGroups } = await mountTrainingListPage();
+  it('section tabs jump to each format', async () => {
+    const { getGroups, getSectionTabs } = await mountTrainingListPage();
 
-    await click('Workshops');
-    await click('Français');
-
-    const groups = getGroups();
-    expect(groups.map(({ heading }) => heading)).toEqual(['Formations']);
-    expect(new Set(groups[0]?.cards.map(({ lang }) => lang))).toEqual(
-      new Set(['fr']),
-    );
-    expect(getCount()).toBe('6 trainings');
+    expect(getSectionTabs()).toEqual([
+      { label: 'Cohort', fragment: 'cohort' },
+      { label: 'Workshops', fragment: 'workshops' },
+      { label: 'Video course', fragment: 'video-course' },
+    ]);
+    expect(getGroups().map(({ id }) => id)).toEqual([
+      'cohort',
+      'workshops',
+      'video-course',
+    ]);
   });
 
-  it('shows everything again when nothing matches', async () => {
-    const { click, getGroups, getText } = await mountTrainingListPage();
+  it('hides the section tabs when there is a single format', async () => {
+    const { click, getSectionTabs } = await mountTrainingListPage();
 
-    await click('Cohort');
     await click('Français');
 
-    expect(getGroups()).toEqual([]);
-    expect(getText()).toContain('Nothing matches these filters yet.');
+    expect(getSectionTabs()).toEqual([]);
+  });
 
-    await click('Show everything');
+  it('explains what a cohort is in a bubble', async () => {
+    const { click, getDialogText } = await mountTrainingListPage();
 
-    expect(getGroups().map(({ heading }) => heading)).toEqual([
-      'Cohort',
-      'Workshops',
-      'Video course',
-    ]);
+    await click("What's a cohort?");
+
+    await expect.poll(() => getDialogText()).toContain('start on the same day');
   });
 
   it('cards keep their links', async () => {
@@ -162,6 +179,7 @@ async function mountTrainingListPage({
     Array.from(host.querySelectorAll('section'))
       .filter((section) => section.querySelector('h2'))
       .map((section) => ({
+        id: section.id,
         heading: getAccessibleText(section.querySelector('h2')),
         description: getTextContent(section.querySelector(':scope > header p')),
         cards: Array.from(section.querySelectorAll('mc-training-tile')).map(
@@ -180,16 +198,35 @@ async function mountTrainingListPage({
       }));
 
   return {
-    /* Clicks a filter or a button by its accessible text. */
+    /* Clicks a button by its accessible name. */
     async click(name: string) {
       Array.from(host.querySelectorAll('button'))
-        .find((button) => getAccessibleText(button) === name)
+        .find(
+          (button) =>
+            (button.getAttribute('aria-label') ?? getAccessibleText(button)) ===
+            name,
+        )
         ?.click();
       await fixture.whenStable();
     },
-    /* The live count of matching trainings. */
-    getCount: () => getTextContent(host.querySelector('[role="status"]')),
+    /* The bubble renders in an overlay, outside the page. */
+    getDialogText: () =>
+      getTextContent(document.querySelector('[role="dialog"]')),
     getGroups,
+    getLanguageButtons: () =>
+      Array.from(host.querySelectorAll('[aria-label="Language"] button')).map(
+        (button) => ({
+          name: getAccessibleText(button),
+          pressed: button.getAttribute('aria-pressed'),
+        }),
+      ),
+    getSectionTabs: () =>
+      Array.from(host.querySelectorAll('nav[aria-label="Formats"] a')).map(
+        (link) => ({
+          label: getTextContent(link),
+          fragment: link.getAttribute('href')?.split('#')[1],
+        }),
+      ),
     getText: () => getTextContent(host),
     getGroup: (heading: string) =>
       getGroups().find((group) => group.heading === heading),

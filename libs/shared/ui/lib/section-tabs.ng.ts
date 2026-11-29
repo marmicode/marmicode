@@ -1,23 +1,22 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { WorkshopLanguage } from '@marmicode/workshop/core';
-import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
+
+export interface SectionTab {
+  /** The `id` of the section on the page. */
+  fragment: string;
+  label: string;
+}
 
 /**
- * Sticky in-page links (Overview, Sessions, What you will learn, Program, FAQ).
- * The page gives its sections these ids: `overview`, `sessions`, `learn`, `program`, `faq`.
+ * Sticky in-page links to the page's sections, under the floating nav.
+ * Scrolls horizontally when the tabs don't fit.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'mc-workshop-section-tabs',
+  selector: 'mc-section-tabs',
   imports: [RouterLink],
   template: `
-    <nav [attr.aria-label]="labels().onThisPage">
+    <nav [attr.aria-label]="ariaLabel()">
       @for (tab of tabs(); track tab.fragment) {
         <a [routerLink]="[]" [fragment]="tab.fragment">{{ tab.label }}</a>
       }
@@ -36,6 +35,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
       gap: 4px;
       width: max-content;
       max-width: 100%;
+      box-sizing: border-box;
       padding: 4px;
       overflow-x: auto;
       border: 1px solid var(--mc-dark-line);
@@ -66,18 +66,7 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
     }
   `,
 })
-export class WorkshopSectionTabs {
-  language = input.required<WorkshopLanguage>();
-
-  protected labels = computed(() => WORKSHOP_DETAIL_LABELS[this.language()]);
-  protected tabs = computed(() => {
-    const labels = this.labels();
-    return [
-      { fragment: 'overview', label: labels.overviewTab },
-      { fragment: 'sessions', label: labels.sessionsTab },
-      { fragment: 'learn', label: labels.whatYouWillLearn },
-      { fragment: 'program', label: labels.program },
-      { fragment: 'faq', label: labels.faqTab },
-    ];
-  });
+export class SectionTabs {
+  tabs = input.required<SectionTab[]>();
+  ariaLabel = input.required<string>();
 }
