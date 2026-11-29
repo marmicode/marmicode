@@ -24,13 +24,13 @@ Generative UI, human-in-the-loop, security, auth — and a takeaway decision tre
   description: `
 The gap between an agent demo and an agent in production is real: **confirmations the agent can't bypass**, identity that actually reaches the runtime, threads that survive a page refresh, responses that stream in before users give up, a token bill that doesn't outgrow the feature, and an answer for the day someone pastes a document with hidden instructions in it.
 
-This workshop is about **closing that gap**. Over three days, we take an existing Angular app, and bake agents into it with **CopilotKit**, **AG-UI**, and **A2UI**: human-in-the-loop, server-side guardrails, and generative UI included. You leave with working code, sharpened instincts, and a decision tree for what goes agentic, on which surface, with which guardrails.
+This workshop is about **closing that gap**. Over three days, we take an existing Angular app, and bake agents into it with **TanStack AI**, **AG-UI**, and **A2UI**: human-in-the-loop, server-side guardrails, and generative UI included. You leave with working code, sharpened instincts, and a decision tree for what goes agentic, on which surface, with which guardrails.
 
 The agent side runs on **Mastra**, TypeScript end-to-end. Every pattern maps one-to-one to LangGraph and friends; we name both as we go, and **AG-UI is the boundary that makes the choice reversible**.
 
 **You'll leave able to:**
 
-- **Integrate AI agents** into your existing Angular apps with CopilotKit and AG-UI.
+- **Integrate AI agents** into your existing Angular apps with TanStack AI and AG-UI.
 - **Keep humans in control** with approvals, interrupts, and server-side confirmation.
 - **Secure the agent boundary**: prompt injection, tool scoping, auth.
 - **Persist and resume threads** across sessions and reconnections.
@@ -71,7 +71,7 @@ To keep the workshop interactive, each session is **limited to 10 attendees**.
     },
     {
       icon: 'integration_instructions',
-      title: 'CopilotKit for Angular',
+      title: 'TanStack AI for Angular',
       description:
         'Runtime setup, pre-built chat vs headless, and Signals & DI integration — inside an app you already have, not a greenfield toy.',
     },
@@ -220,7 +220,7 @@ To keep the workshop interactive, each session is **limited to 10 attendees**.
         ],
       },
       {
-        title: '👨🏻‍🏫 CopilotKit for Angular',
+        title: '👨🏻‍🏫 TanStack AI for Angular',
         items: [
           'Runtime setup.',
           'Pre-built chat vs headless.',

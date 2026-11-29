@@ -24,13 +24,13 @@ Generative UI, human-in-the-loop, sécurité, auth — et un arbre de décision 
   description: `
 L'écart entre une démo d'agent et un agent en production est bien réel : **des confirmations que l'agent ne peut pas contourner**, une identité qui atteint vraiment le runtime, des threads qui survivent à un rafraîchissement de page, des réponses qui arrivent en streaming avant que l'utilisateur n'abandonne, une facture de tokens qui ne dépasse pas la valeur de la fonctionnalité, et une réponse pour le jour où quelqu'un collera un document contenant des instructions cachées.
 
-Cette formation est là pour **combler cet écart**. Pendant trois jours, nous partons d'une app Angular existante et y intégrons des agents avec **CopilotKit**, **AG-UI** et **A2UI** : human-in-the-loop, guardrails côté serveur et generative UI compris. Vous repartez avec du code qui tourne, des réflexes affûtés, et un arbre de décision pour savoir ce qui mérite un agent, sur quelle surface, avec quels garde-fous.
+Cette formation est là pour **combler cet écart**. Pendant trois jours, nous partons d'une app Angular existante et y intégrons des agents avec **TanStack AI**, **AG-UI** et **A2UI** : human-in-the-loop, guardrails côté serveur et generative UI compris. Vous repartez avec du code qui tourne, des réflexes affûtés, et un arbre de décision pour savoir ce qui mérite un agent, sur quelle surface, avec quels garde-fous.
 
 Côté agent, tout tourne sur **Mastra**, en TypeScript de bout en bout. Chaque pattern se transpose un pour un à LangGraph et consorts ; nous nommons les deux au fur et à mesure, et **AG-UI est la frontière qui rend ce choix réversible**.
 
 **Vous repartirez capables de :**
 
-- **Intégrer des agents IA** dans vos apps Angular existantes avec CopilotKit et AG-UI.
+- **Intégrer des agents IA** dans vos apps Angular existantes avec TanStack AI et AG-UI.
 - **Garder l'humain aux commandes** avec des approbations, des interrupts et une confirmation côté serveur.
 - **Sécuriser la frontière de l'agent** : prompt injection, scoping des tools, authentification.
 - **Persister et reprendre des threads** entre sessions et après reconnexion.
@@ -71,7 +71,7 @@ Pour garder la formation interactive, chaque session est **limitée à 10 partic
     },
     {
       icon: 'integration_instructions',
-      title: 'CopilotKit pour Angular',
+      title: 'TanStack AI pour Angular',
       description:
         "Mise en place du runtime, chat prêt à l'emploi vs headless, intégration Signals & DI — dans une app que vous avez déjà, pas dans un projet jouet.",
     },
@@ -221,7 +221,7 @@ Pour garder la formation interactive, chaque session est **limitée à 10 partic
         ],
       },
       {
-        title: '👨🏻‍🏫 CopilotKit pour Angular',
+        title: '👨🏻‍🏫 TanStack AI pour Angular',
         items: [
           'Mise en place du runtime.',
           "Chat prêt à l'emploi vs headless.",
