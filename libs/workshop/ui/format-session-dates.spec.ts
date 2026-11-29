@@ -48,20 +48,20 @@ describe(formatSessionDates.name, () => {
 describe(formatSessionTimes.name, () => {
   it('labels Paris time CET in winter and CEST in summer', () => {
     expect(formatSessionTimes(createSession({ startDate: '2027-01-12' }))).toBe(
-      '9:30–18:00 CET',
+      '9:30\u2060–\u206018:00\u00a0CET',
     );
     expect(formatSessionTimes(createSession({ startDate: '2027-06-15' }))).toBe(
-      '9:30–18:00 CEST',
+      '9:30\u2060–\u206018:00\u00a0CEST',
     );
   });
 
   it('switches on the European daylight saving date, not the US one', () => {
     /* In 2027, the US switches on March 14 and Europe on March 28. */
     expect(formatSessionTimes(createSession({ startDate: '2027-03-16' }))).toBe(
-      '9:30–18:00 CET',
+      '9:30\u2060–\u206018:00\u00a0CET',
     );
     expect(formatSessionTimes(createSession({ startDate: '2027-03-29' }))).toBe(
-      '9:30–18:00 CEST',
+      '9:30\u2060–\u206018:00\u00a0CEST',
     );
   });
 
@@ -70,12 +70,12 @@ describe(formatSessionTimes.name, () => {
       formatSessionTimes(
         createSession({ startDate: '2027-01-12', timezone: 'PT' }),
       ),
-    ).toBe('9:30–18:00 PST');
+    ).toBe('9:30\u2060–\u206018:00\u00a0PST');
     expect(
       formatSessionTimes(
         createSession({ startDate: '2027-03-16', timezone: 'PT' }),
       ),
-    ).toBe('9:30–18:00 PDT');
+    ).toBe('9:30\u2060–\u206018:00\u00a0PDT');
   });
 });
 

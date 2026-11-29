@@ -15,7 +15,7 @@ test.describe('new pages', () => {
       { url: '/', heading: 'Trust, baked in.' },
       {
         url: '/trainings',
-        heading: 'Hands-on training, from testing to agentic dev.',
+        heading: 'Hands-on training, for code you can trust.',
       },
       {
         url: '/trainings/pragmatic-angular-testing',

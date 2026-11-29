@@ -46,10 +46,14 @@ function toUtcDate(isoDate: IsoDate): Date {
 /**
  * "9:30–18:00 CET", or "9:30–18:00 CEST" when the session starts during daylight saving time
  * (PT sessions: PST / PDT).
+ * Word joiners around the en dash and a non-breaking space before the timezone keep
+ * the whole thing on one line.
  */
 export function formatSessionTimes(session: Session): string {
-  return `${formatTime(session.startTime)}–${formatTime(session.endTime)} ${getTimezoneAbbreviation(session)}`;
+  return `${formatTime(session.startTime)}${UNBREAKABLE_EN_DASH}${formatTime(session.endTime)} ${getTimezoneAbbreviation(session)}`;
 }
+
+const UNBREAKABLE_EN_DASH = '⁠–⁠';
 
 const TIMEZONE_ABBREVIATIONS: Record<
   Session['timezone'],

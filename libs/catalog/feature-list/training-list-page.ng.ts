@@ -56,7 +56,7 @@ import {
         [description]="description"
       >
         Hands-on training,
-        <span class="mc-gradient-text">from testing to agentic dev.</span>
+        <span class="mc-gradient-text">for code you can trust.</span>
       </mc-page-header>
 
       <div class="wrap filters">
@@ -239,7 +239,7 @@ In-house sessions can be OPCO-financed.`;
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Training',
     description:
-      'Hands-on training, from testing to agentic dev: cohorts, live workshops and video courses.',
+      'Hands-on training for code you can trust: cohorts, live workshops and video courses.',
   });
 
   protected readonly formatFilter = signal<TrainingFormat | null>(null);

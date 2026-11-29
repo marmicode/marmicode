@@ -54,7 +54,7 @@ import { Badge } from '@marmicode/shared/ui';
         <mc-badge class="tag" variant="highlight">Cohort enrolling</mc-badge>
       </div>
       <h3>Training</h3>
-      <p>Hands-on, from testing to agentic dev.</p>
+      <p>Hands-on courses for code you can trust.</p>
       <ul class="list">
         <li>
           {{ cohort.shortTitle }}

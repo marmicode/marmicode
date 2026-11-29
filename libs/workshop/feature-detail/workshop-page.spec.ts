@@ -17,7 +17,7 @@ describe(WorkshopPage.name, () => {
 
     /* `Intl` puts thin spaces around the range dash. */
     expect(row?.text).toMatch(/Jan 12\s?–\s?14, 2027/);
-    expect(row?.text).toContain('9:30–18:00 CET');
+    expect(row?.text).toMatch(/9:30\u2060–\u206018:00\sCET/);
     expect(row?.text).toContain('Book a seat');
     expect(row?.href).toBe('https://luma.com/73n2dvji');
     expect(row?.target).toBe('_blank');
