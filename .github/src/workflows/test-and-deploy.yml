@@ -30,7 +30,7 @@ x-steps:
   checkout: &checkout
     uses: actions/checkout@v4
     with:
-      # Checkout tags so we can use 'affected:* --base=deployed/marmicode-next'
+      # Fetch the whole history so nx-set-shas can find the last successful commit.
       fetch-depth: 0
 
   setup-node: &setup-node
@@ -162,6 +162,7 @@ jobs:
   deploy-marmicode:
     <<: *deploy-base
     if: github.ref == 'refs/heads/main'
+    # redeploy.yml finds the live commit by this job name.
     name: 🚀 Marmicode
     environment:
       name: Marmicode
