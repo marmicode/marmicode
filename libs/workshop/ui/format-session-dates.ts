@@ -50,7 +50,7 @@ function toUtcDate(isoDate: IsoDate): Date {
  * the whole thing on one line.
  */
 export function formatSessionTimes(session: Session): string {
-  return `${formatTime(session.startTime)}${UNBREAKABLE_EN_DASH}${formatTime(session.endTime)} ${getTimezoneAbbreviation(session)}`;
+  return `${formatTime(session.startTime)}${UNBREAKABLE_EN_DASH}${formatTime(session.endTime)}\u00a0${getTimezoneAbbreviation(session)}`;
 }
 
 const UNBREAKABLE_EN_DASH = '⁠–⁠';
