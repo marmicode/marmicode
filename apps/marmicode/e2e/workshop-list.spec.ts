@@ -33,12 +33,13 @@ test.describe('workshop list', () => {
       .toContain('Pragmatic Angular Testing');
   });
 
-  test('switches workshops to French', async ({ glove }) => {
+  test('switches workshops to French', async ({ glove, page }) => {
     await glove.goto();
 
     /* A click that happens before the app is interactive can be lost. */
     await expect(async () => {
-      await glove.languageButton('Français').click();
+      await glove.frenchLink().click();
+      await expect(page).toHaveURL(/[?&]lang=fr\b/, { timeout: 500 });
       await expect(
         glove.workshopCardTitle('Test Angular Pragmatique'),
       ).toHaveCount(1, { timeout: 500 });
@@ -62,12 +63,12 @@ class WorkshopListGlove {
   }
 
   /**
-   * A button of the language selector.
+   * The link to the French version of the page.
    */
-  languageButton(name: 'English' | 'Français') {
-    return this._page
-      .getByRole('group', { name: 'Language' })
-      .getByRole('button', { name, exact: true });
+  frenchLink() {
+    return this._page.getByRole('link', {
+      name: 'Voir les formations en français',
+    });
   }
 
   /**

@@ -3,8 +3,9 @@ import {
   Component,
   computed,
   inject,
-  signal,
+  input,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FROM_DRIFT_TO_TRUST_FOR_ANGULAR } from '@marmicode/cohort/core';
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import {
@@ -16,8 +17,6 @@ import {
   PageHeader,
   SectionTab,
   SectionTabs,
-  SegmentedControl,
-  SegmentedControlOption,
 } from '@marmicode/shared/ui';
 import { TODAY } from '@marmicode/shared/utils';
 import { TrainingFormat, TrainingLanguage } from '@marmicode/training/core';
@@ -35,7 +34,8 @@ import {
 } from './catalog';
 
 /**
- * Dark list of every training in the selected language (English by default),
+ * Dark list of every training in the page's language
+ * (English by default, French with `?lang=fr`),
  * one entry per workshop, grouped by format, with sticky tabs to jump to each format.
  */
 @Component({
@@ -47,26 +47,36 @@ import {
     NewsletterBand,
     PageComponent,
     PageHeader,
+    RouterLink,
     SectionTabs,
-    SegmentedControl,
     TrainingTile,
   ],
   template: `
     <mc-page [info]="pageInfo">
-      <mc-page-header class="wrap" [description]="description">
-        Hands-on training,
-        <span class="mc-gradient-text">for code you can trust.</span>
+      @let labels = this.labels();
+
+      <mc-page-header
+        class="wrap"
+        [attr.lang]="language()"
+        [description]="labels.description"
+      >
+        {{ labels.heading }}
+        <span class="mc-gradient-text">{{ labels.headingHighlight }}</span>
       </mc-page-header>
 
       <div class="wrap language">
-        <mc-segmented-control
-          ariaLabel="Language"
-          [options]="languageOptions"
-          [(value)]="language"
-        />
+        <a
+          class="language-switch"
+          queryParamsHandling="merge"
+          routerLink="."
+          [attr.hreflang]="labels.switchTo.language"
+          [attr.lang]="labels.switchTo.language"
+          [queryParams]="{ lang: labels.switchTo.queryParam }"
+        >
+          <span aria-hidden="true">{{ labels.switchTo.emoji }}</span>
+          {{ labels.switchTo.label }}
+        </a>
       </div>
-
-      @let labels = this.labels();
 
       <!-- A single format needs no tabs. -->
       @if (sectionTabs().length > 1) {
@@ -116,21 +126,21 @@ import {
         }
       </main>
 
-      <div class="wrap cta">
+      <div class="wrap cta" [attr.lang]="language()">
         <mc-cta-band
           appearance="dashed"
-          heading="Need it in-house or tailored to your team?"
-          linkLabel="Contact me"
+          [heading]="labels.cta.heading"
+          [linkLabel]="labels.cta.linkLabel"
           [link]="{ href: externalLinks.contactFormUrl }"
         >
-          <p>Every workshop can run privately.</p>
+          <p>{{ labels.cta.text }}</p>
         </mc-cta-band>
 
         <mc-newsletter-band
           class="newsletter"
-          description="New workshops and session dates. No spam, just the sauce."
-          heading="More workshops are on the stove."
           source="trainings"
+          [description]="labels.newsletter.description"
+          [heading]="labels.newsletter.heading"
         />
       </div>
     </mc-page>
@@ -146,6 +156,39 @@ import {
       position: relative;
       z-index: 1;
       padding: 4px 0 16px;
+    }
+
+    .language-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--mc-dark-line);
+      border-radius: 999px;
+      background: var(--mc-dark-surface);
+      color: var(--mc-dark-muted);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition:
+        border-color 0.2s,
+        color 0.2s;
+    }
+
+    .language-switch:hover {
+      border-color: var(--mc-dark-line-strong);
+      color: var(--mc-dark-text);
+    }
+
+    .language-switch:focus-visible {
+      outline: 2px solid var(--mc-accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .language {
+        text-align: center;
+      }
     }
 
     main {
@@ -227,21 +270,19 @@ import {
   `,
 })
 export class TrainingListPage {
+  /** Bound to the `lang` query param: `fr` for French, anything else is English. */
+  readonly lang = input<string>();
+
   protected readonly externalLinks = externalLinks;
-  protected readonly description =
-    'Learn in a group over a few weeks, in a live workshop, or at your own pace.';
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Training',
     description:
       'Hands-on training for code you can trust: cohorts, live workshops and video courses.',
   });
 
-  protected readonly language = signal<TrainingLanguage>('en');
-  protected readonly languageOptions: SegmentedControlOption<TrainingLanguage>[] =
-    [
-      { value: 'en', label: 'English', emoji: '🇬🇧' },
-      { value: 'fr', label: 'Français', emoji: '🇫🇷' },
-    ];
+  protected readonly language = computed<TrainingLanguage>(() =>
+    this.lang() === 'fr' ? 'fr' : 'en',
+  );
   protected readonly labels = computed(() => PAGE_LABELS[this.language()]);
 
   private readonly _offers = toTrainingOffers({
@@ -252,8 +293,9 @@ export class TrainingListPage {
   });
 
   /**
-   * One group per format, in the copy of the selected language.
-   * Formats with no training in that language are hidden.
+   * One group per format, in the copy of the page's language.
+   * Formats with no training in that language are hidden,
+   * except the cohort, which falls back to its own language.
    */
   protected readonly groups = computed(() => {
     const language = this.language();
@@ -266,7 +308,13 @@ export class TrainingListPage {
       description: TRAINING_FORMAT_DESCRIPTIONS[language][format],
       trainings: this._offers
         .filter((offer) => offer.format === format)
-        .map((offer) => pickVersion({ offer, language }))
+        .map(
+          (offer) =>
+            pickVersion({ offer, language }) ??
+            (GROUP_LAYOUTS[format].allLanguages
+              ? pickVersion({ offer, language: null })
+              : null),
+        )
         .filter((training): training is TrainingTileData => training != null),
     })).filter((group) => group.trainings.length > 0);
   });
@@ -282,11 +330,16 @@ const GROUP_FORMATS: TrainingFormat[] = ['cohort', 'workshop', 'video-course'];
 
 const GROUP_LAYOUTS: Record<
   TrainingFormat,
-  { layout: 'card' | 'wide'; highlighted: boolean }
+  {
+    layout: 'card' | 'wide';
+    highlighted: boolean;
+    /* Shown whatever the page's language, even when not offered in it. */
+    allLanguages: boolean;
+  }
 > = {
-  cohort: { layout: 'wide', highlighted: true },
-  workshop: { layout: 'card', highlighted: false },
-  'video-course': { layout: 'wide', highlighted: false },
+  cohort: { layout: 'wide', highlighted: true, allLanguages: true },
+  workshop: { layout: 'card', highlighted: false, allLanguages: false },
+  'video-course': { layout: 'wide', highlighted: false, allLanguages: false },
 };
 
 /* The sections' ids, for the section tabs. */
@@ -310,6 +363,26 @@ const GROUP_LABELS: Record<TrainingLanguage, Record<TrainingFormat, string>> = {
 };
 
 const PAGE_LABELS_EN = {
+  heading: 'Hands-on training,',
+  headingHighlight: 'for code you can trust.',
+  description:
+    'Learn in a group over a few weeks, in a live workshop, or at your own pace.',
+  switchTo: {
+    language: 'fr' as TrainingLanguage,
+    /* English is the default, so it needs no query param. */
+    queryParam: 'fr' as string | null,
+    emoji: '🇫🇷',
+    label: 'Voir les formations en français',
+  },
+  cta: {
+    heading: 'Need it in-house or tailored to your team?',
+    linkLabel: 'Contact me',
+    text: 'Every workshop can run privately.',
+  },
+  newsletter: {
+    heading: 'More workshops are on the stove.',
+    description: 'New workshops and session dates. No spam, just the sauce.',
+  },
   formats: 'Formats',
   cohortInfo: {
     title: "What's a cohort?",
@@ -324,6 +397,26 @@ const PAGE_LABELS_EN = {
 const PAGE_LABELS: Record<TrainingLanguage, typeof PAGE_LABELS_EN> = {
   en: PAGE_LABELS_EN,
   fr: {
+    heading: 'Des formations pratiques,',
+    headingHighlight: 'pour du code digne de confiance.',
+    description:
+      'Apprenez en groupe sur quelques semaines, en formation live, ou à votre rythme.',
+    switchTo: {
+      language: 'en',
+      queryParam: null,
+      emoji: '🇬🇧',
+      label: 'See trainings in English',
+    },
+    cta: {
+      heading: 'Besoin d’une formation en interne ou sur mesure ?',
+      linkLabel: 'Contactez-moi',
+      text: 'Chaque formation peut être organisée en privé.',
+    },
+    newsletter: {
+      heading: 'D’autres formations mijotent.',
+      description:
+        'Nouvelles formations et dates de sessions. Pas de spam, juste la sauce.',
+    },
     formats: 'Formats',
     cohortInfo: {
       title: "Qu'est-ce qu'une cohorte ?",
