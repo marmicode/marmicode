@@ -35,7 +35,6 @@ import { CoachingRhythm } from './coaching-rhythm.ng';
     <mc-page [info]="pageInfo">
       <header class="wrap hero">
         <div>
-          <span class="mc-eyebrow">// {{ labels.heroEyebrow }}</span>
           <h1>
             {{ title.start }}
             <span class="mc-gradient-text">{{ title.end }}</span>
@@ -179,7 +178,7 @@ import { CoachingRhythm } from './coaching-rhythm.ng';
     }
 
     h1 {
-      margin: 14px 0 18px;
+      margin: 0 0 18px;
       font-size: clamp(42px, 6.4vw, 76px);
       font-weight: 700;
       letter-spacing: -0.045em;

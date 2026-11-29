@@ -44,7 +44,6 @@ import { toResourceRowData } from './to-resource-row-data';
     <mc-page [info]="pageInfo">
       <mc-page-header
         class="wrap"
-        eyebrow="// library"
         description="Articles, videos and the cookbook. Search by what you want to learn, or just browse what's fresh."
       >
         Recipes, talks &amp; tips,

@@ -1,7 +1,6 @@
 export const COACHING_LABELS = {
   bookFitCall: 'Book a fit call',
   askAQuestionFirst: 'Ask a question first',
-  heroEyebrow: 'coaching',
   coachName: 'Younes Jaaidi',
   coachRole: 'Angular GDE · Nx Champion · XP coach',
   coachPictureAltText:

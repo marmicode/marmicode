@@ -50,11 +50,7 @@ import {
   ],
   template: `
     <mc-page [info]="pageInfo">
-      <mc-page-header
-        class="wrap"
-        eyebrow="// training"
-        [description]="description"
-      >
+      <mc-page-header class="wrap" [description]="description">
         Hands-on training,
         <span class="mc-gradient-text">for code you can trust.</span>
       </mc-page-header>
