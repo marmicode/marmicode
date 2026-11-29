@@ -26,6 +26,8 @@ import {
   Link,
   NewsletterBand,
   PageComponent,
+  SectionTab,
+  SectionTabs,
 } from '@marmicode/shared/ui';
 import { TODAY } from '@marmicode/shared/utils';
 import { getCurrentOffer } from '@marmicode/training/core';
@@ -47,7 +49,6 @@ import {
   WORKSHOP_DETAIL_LABELS,
   WorkshopBookBar,
   WorkshopProgram,
-  WorkshopSectionTabs,
   WorkshopSessionList,
 } from '@marmicode/workshop/ui-detail';
 
@@ -69,12 +70,12 @@ import {
     PageComponent,
     RequiredKnowledgeCard,
     RouterLink,
+    SectionTabs,
     TrainingBenefitGrid,
     TrainingPageHero,
     TrainingQuoteGrid,
     WorkshopBookBar,
     WorkshopProgram,
-    WorkshopSectionTabs,
     WorkshopSessionList,
   ],
   template: `
@@ -151,7 +152,11 @@ import {
           </div>
         </mc-training-page-hero>
 
-        <mc-workshop-section-tabs class="wrap" [language]="workshop.language" />
+        <mc-section-tabs
+          class="wrap"
+          [ariaLabel]="labels.onThisPage"
+          [tabs]="sectionTabs()"
+        />
 
         <section id="overview" class="wrap overview">
           <div class="prose">
@@ -598,6 +603,17 @@ export class WorkshopPage {
   protected labels = computed(
     () => WORKSHOP_DETAIL_LABELS[this.workshop()?.language ?? 'en'],
   );
+  /* The sections below have these ids. */
+  protected sectionTabs = computed((): SectionTab[] => {
+    const labels = this.labels();
+    return [
+      { fragment: 'overview', label: labels.overviewTab },
+      { fragment: 'sessions', label: labels.sessionsTab },
+      { fragment: 'learn', label: labels.whatYouWillLearn },
+      { fragment: 'program', label: labels.program },
+      { fragment: 'faq', label: labels.faqTab },
+    ];
+  });
   /* "🇫🇷 Également disponible en français →", in the alternate's language. */
   protected alternates = computed(() =>
     (this.workshop()?.alternates ?? []).map(({ id, language }) => {

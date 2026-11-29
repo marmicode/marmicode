@@ -1,5 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import {
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+} from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { TODAY } from '@marmicode/shared/utils';
 import { describe, expect, it } from 'vitest';
@@ -39,59 +44,107 @@ describe(TrainingListPage.name, () => {
     ]);
   });
 
-  it('french filter shows French copy only', async () => {
-    const { click, getGroups } = await mountTrainingListPage();
+  it('shows English trainings by default', async () => {
+    const { getGroups, getLanguageSwitch } = await mountTrainingListPage();
 
-    await click('Français');
+    const titles = getGroups().flatMap(({ cards }) =>
+      cards.map(({ title }) => title),
+    );
+    expect(getLanguageSwitch()).toEqual({
+      label: 'Voir les formations en français',
+      href: '/trainings?lang=fr',
+    });
+    expect(titles).toContain('Pragmatic Angular Testing');
+    expect(titles).not.toContain('Test Angular Pragmatique');
+  });
+
+  it('the French link switches to the French version', async () => {
+    const { clickLink, getLanguageSwitch, getText, router } =
+      await mountTrainingListPage();
+
+    await clickLink('Voir les formations en français');
+
+    expect(router.url).toBe('/trainings?lang=fr');
+    expect(getText()).toContain('Des formations pratiques');
+    expect(getLanguageSwitch()).toEqual({
+      label: 'See trainings in English',
+      href: '/trainings',
+    });
+  });
+
+  it('French shows French copy, and the cohort', async () => {
+    const { getGroups } = await mountTrainingListPage({
+      url: '/trainings?lang=fr',
+    });
 
     const groups = getGroups();
     const titles = groups.flatMap(({ cards }) =>
       cards.map(({ title }) => title),
     );
-    /* Only the workshops are offered in French. */
     expect(groups).toEqual([
+      expect.objectContaining({ heading: 'Hybride' }),
       expect.objectContaining({
+        heading: 'Formations',
         description: expect.stringContaining('un à trois jours'),
       }),
     ]);
+    /* The cohort is only offered in English. */
+    expect(groups[0]?.cards.map(({ lang }) => lang)).toEqual(['en']);
+    expect(new Set(groups[1]?.cards.map(({ lang }) => lang))).toEqual(
+      new Set(['fr']),
+    );
     expect(titles).toContain('Test Angular Pragmatique');
     expect(titles).not.toContain('Pragmatic Angular Testing');
   });
 
-  it('combines format and language filters', async () => {
-    const { click, getCount, getGroups } = await mountTrainingListPage();
+  it('section tabs jump to each format', async () => {
+    const { getGroups, getSectionTabs } = await mountTrainingListPage();
 
-    await click('Workshops');
-    await click('Français');
-
-    const groups = getGroups();
-    expect(groups.map(({ heading }) => heading)).toEqual(['Formations']);
-    expect(new Set(groups[0]?.cards.map(({ lang }) => lang))).toEqual(
-      new Set(['fr']),
-    );
-    expect(getCount()).toBe('6 trainings');
-  });
-
-  it('shows everything again when nothing matches', async () => {
-    const { click, getGroups, getText } = await mountTrainingListPage();
-
-    await click('Cohort');
-    await click('Français');
-
-    expect(getGroups()).toEqual([]);
-    expect(getText()).toContain('Nothing matches these filters yet.');
-
-    await click('Show everything');
-
-    expect(getGroups().map(({ heading }) => heading)).toEqual([
-      'Cohort',
-      'Workshops',
-      'Video course',
+    expect(getSectionTabs()).toEqual([
+      { label: 'Cohort', fragment: 'cohort' },
+      { label: 'Workshops', fragment: 'workshops' },
+      { label: 'Video course', fragment: 'video-course' },
+    ]);
+    expect(getGroups().map(({ id }) => id)).toEqual([
+      'cohort',
+      'workshops',
+      'video-course',
     ]);
   });
 
+  it('French section tabs skip formats not offered in French', async () => {
+    const { getSectionTabs } = await mountTrainingListPage({
+      url: '/trainings?lang=fr',
+    });
+
+    expect(getSectionTabs()).toEqual([
+      { label: 'Hybride', fragment: 'cohort' },
+      { label: 'Formations', fragment: 'workshops' },
+    ]);
+  });
+
+  it('French section tabs keep the language', async () => {
+    const { getSectionTabLinks } = await mountTrainingListPage({
+      url: '/trainings?lang=fr',
+    });
+
+    expect(getSectionTabLinks()).toEqual([
+      '/trainings?lang=fr#cohort',
+      '/trainings?lang=fr#workshops',
+    ]);
+  });
+
+  it('explains what a cohort is in a bubble', async () => {
+    const { getInfoBubble } = await mountTrainingListPage();
+
+    expect(getInfoBubble("What's a cohort?")).toEqual({
+      popover: 'auto',
+      text: expect.stringContaining('start on the same day'),
+    });
+  });
+
   it('cards keep their links', async () => {
-    const { click, getGroup } = await mountTrainingListPage();
+    const { clickLink, getGroup } = await mountTrainingListPage();
 
     expect(getGroup('Cohort')?.cards[0]?.link).toEqual({
       href: '/cohorts/from-drift-to-trust-for-angular',
@@ -103,7 +156,7 @@ describe(TrainingListPage.name, () => {
       rel: 'noopener',
     });
 
-    await click('Français');
+    await clickLink('Voir les formations en français');
 
     expect(
       getGroup('Formations')?.cards.find(
@@ -126,9 +179,9 @@ describe(TrainingListPage.name, () => {
   });
 
   it('cards are announced in their language', async () => {
-    const { click, getGroup } = await mountTrainingListPage();
+    const { clickLink, getGroup } = await mountTrainingListPage();
 
-    await click('Français');
+    await clickLink('Voir les formations en français');
 
     expect(
       getGroup('Formations')?.cards.find(
@@ -143,27 +196,37 @@ describe(TrainingListPage.name, () => {
 
 async function mountTrainingListPage({
   today = '2026-11-27',
-}: { today?: string } = {}) {
+  url = '/trainings',
+}: { today?: string; url?: string } = {}) {
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([]),
+      provideRouter(
+        [{ path: 'trainings', component: TrainingListPage }],
+        withComponentInputBinding(),
+      ),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
       { provide: TODAY, useValue: () => new Date(today) },
     ],
   });
 
-  const fixture = TestBed.createComponent(TrainingListPage);
+  const harness = await RouterTestingHarness.create();
+  await harness.navigateByUrl(url);
+  const fixture = harness.fixture;
   await fixture.whenStable();
 
-  const host: HTMLElement = fixture.nativeElement;
+  /* Re-read on each call: a navigation can render a new page. */
+  const getHost = (): HTMLElement => harness.routeNativeElement!;
 
   /* One section per format, with a heading and its training tiles. */
   const getGroups = () =>
-    Array.from(host.querySelectorAll('section'))
+    Array.from(getHost().querySelectorAll('section'))
       .filter((section) => section.querySelector('h2'))
       .map((section) => ({
+        id: section.id,
         heading: getAccessibleText(section.querySelector('h2')),
-        description: getTextContent(section.querySelector(':scope > header p')),
+        description: getTextContent(
+          section.querySelector(':scope > header > p'),
+        ),
         cards: Array.from(section.querySelectorAll('mc-training-tile')).map(
           (card) => ({
             title: getTextContent(card.querySelector('h3')),
@@ -180,17 +243,45 @@ async function mountTrainingListPage({
       }));
 
   return {
-    /* Clicks a filter or a button by its accessible text. */
-    async click(name: string) {
-      Array.from(host.querySelectorAll('button'))
-        .find((button) => getAccessibleText(button) === name)
+    router: TestBed.inject(Router),
+    /* Clicks a link by its accessible name, and waits for the navigation. */
+    async clickLink(name: string) {
+      Array.from(getHost().querySelectorAll('a'))
+        .find((link) => getAccessibleText(link) === name)
         ?.click();
       await fixture.whenStable();
     },
-    /* The live count of matching trainings. */
-    getCount: () => getTextContent(host.querySelector('[role="status"]')),
+    /* The popover the button toggles. jsdom doesn't open popovers, so this only checks the wiring. */
+    getInfoBubble(name: string) {
+      const button = getHost().querySelector(`button[aria-label="${name}"]`);
+      const bubble = document.getElementById(
+        button?.getAttribute('popovertarget') ?? '',
+      );
+      return {
+        popover: bubble?.getAttribute('popover') === '' ? 'auto' : null,
+        text: getTextContent(bubble),
+      };
+    },
     getGroups,
-    getText: () => getTextContent(host),
+    getLanguageSwitch: () => {
+      const link = getHost().querySelector('a.language-switch');
+      return {
+        label: getAccessibleText(link),
+        href: link?.getAttribute('href'),
+      };
+    },
+    getSectionTabs: () =>
+      Array.from(getHost().querySelectorAll('nav[aria-label="Formats"] a')).map(
+        (link) => ({
+          label: getTextContent(link),
+          fragment: link.getAttribute('href')?.split('#')[1],
+        }),
+      ),
+    getSectionTabLinks: () =>
+      Array.from(getHost().querySelectorAll('nav[aria-label="Formats"] a')).map(
+        (link) => link.getAttribute('href'),
+      ),
+    getText: () => getTextContent(getHost()),
     getGroup: (heading: string) =>
       getGroups().find((group) => group.heading === heading),
   };

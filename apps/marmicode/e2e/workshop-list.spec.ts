@@ -10,7 +10,7 @@ test.describe('workshop list', () => {
   test('shows one card per workshop', async ({ glove }) => {
     await glove.goto();
 
-    /* Without a language filter, each workshop shows its English version. */
+    /* English is selected by default. */
     await expect(
       glove.workshopCardTitle('Pragmatic Angular Testing'),
     ).toHaveCount(1);
@@ -33,12 +33,13 @@ test.describe('workshop list', () => {
       .toContain('Pragmatic Angular Testing');
   });
 
-  test('filters workshops by language', async ({ glove }) => {
+  test('switches workshops to French', async ({ glove, page }) => {
     await glove.goto();
 
     /* A click that happens before the app is interactive can be lost. */
     await expect(async () => {
-      await glove.languageFilter('Français').click();
+      await glove.frenchLink().click();
+      await expect(page).toHaveURL(/[?&]lang=fr\b/, { timeout: 500 });
       await expect(
         glove.workshopCardTitle('Test Angular Pragmatique'),
       ).toHaveCount(1, { timeout: 500 });
@@ -62,12 +63,12 @@ class WorkshopListGlove {
   }
 
   /**
-   * Selects a language filter button.
+   * The link to the French version of the page.
    */
-  languageFilter(name: 'All languages' | 'English' | 'Français') {
-    return this._page
-      .getByRole('group', { name: 'Filter by language' })
-      .getByRole('button', { name, exact: true });
+  frenchLink() {
+    return this._page.getByRole('link', {
+      name: 'Voir les formations en français',
+    });
   }
 
   /**
