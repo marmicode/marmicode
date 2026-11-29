@@ -100,7 +100,7 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
   },
   pictureUri,
   pictureAltText:
-    'The instructor in a kitchen apron, holding a cooking pot with the Angular logo and a green check on it, with Vitest, a compass, Claude Code and Nx going in as ingredients.',
+    'The instructor in a kitchen apron, holding a cooking pot with the Angular logo between a compass and a green check, with Vitest, Claude Code, Cursor, GitHub Copilot and a loop arrow going in as ingredients.',
   offer: {
     type: 'early-bird',
     price: 1570,
