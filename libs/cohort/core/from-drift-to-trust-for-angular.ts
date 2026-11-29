@@ -98,10 +98,9 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
       description: 'Private community, open all week',
     },
   },
-  /* @todo replace with the cohort's own picture: this is the Charted Coding one. */
   pictureUri,
   pictureAltText:
-    'The instructor in a kitchen apron, holding a cooking pot with a compass on it, filled with icons for code, passing tests and a coding agent.',
+    'The instructor in a kitchen apron, holding a cooking pot with the Angular logo and a green check on it, with Vitest, a compass, Claude Code and Nx going in as ingredients.',
   offer: {
     type: 'early-bird',
     price: 1570,

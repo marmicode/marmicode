@@ -10,7 +10,7 @@ export const trustingAgenticAngularFullCourseEn = createWorkshop({
   subheading: `Three days to draw the new testing boundaries in your AI-powered apps.
 Fake the LLM where you can, eval what's left, and know exactly what each eval costs you.`,
   pictureAltText:
-    'Visual metaphor for testing AI-powered Angular apps: a cooking pot holding the Angular logo and a green check, with AG-UI, Vitest, A2UI, Mastra, and Langfuse going in as ingredients.',
+    'Visual metaphor for testing AI-powered Angular apps: a cooking pot holding the Angular logo and a green check, with AG-UI, Vitest, A2UI, promptfoo, and Mastra going in as ingredients.',
   pictureUri,
   thumbnailUri,
   duration: 3,

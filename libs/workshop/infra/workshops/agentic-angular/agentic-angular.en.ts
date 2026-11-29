@@ -10,7 +10,7 @@ export const agenticAngularFullCourseEn = createWorkshop({
   subheading: `Three days to bake agents that survive production into the Angular apps you already have.
 Generative UI, human-in-the-loop, security, auth — and a takeaway decision tree.`,
   pictureAltText:
-    'Visual metaphor for baking AI agents into Angular apps: a cooking pot holding the Angular logo, with AG-UI, A2UI, and Mastra going in as ingredients.',
+    'Visual metaphor for baking AI agents into Angular apps: a cooking pot holding the Angular logo, with AG-UI, A2UI, Mastra, and TanStack going in as ingredients.',
   pictureUri,
   thumbnailUri,
   duration: 3,

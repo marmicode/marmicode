@@ -10,7 +10,7 @@ export const chartedCodingFullCourseFr = createWorkshop({
   subheading: `Deux jours pour passer d'un développement assisté par IA rapide mais fragile à une approche que vous pourrez tenir dans la durée.
 Cartographier le paysage, tracer une méthode compatible avec votre architecture, puis construire le « harness » qui garde vos agents sur la trajectoire.`,
   pictureAltText:
-    'Métaphore visuelle du développement assisté par IA cartographié : un chemin clair ou une carte guidant la collaboration entre un développeur et un "coding agent".',
+    'Métaphore visuelle du développement assisté par IA cartographié : une marmite portant une boussole, avec Claude Code, Cursor, GitHub Copilot, Vitest, un design doc et une flèche de boucle qui y tombent comme des ingrédients.',
   pictureUri,
   thumbnailUri,
   duration: 2,

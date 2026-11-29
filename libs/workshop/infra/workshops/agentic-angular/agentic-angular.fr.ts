@@ -10,7 +10,7 @@ export const agenticAngularFullCourseFr = createWorkshop({
   subheading: `Trois jours pour intégrer, dans les apps Angular que vous avez déjà, des agents qui tiennent en production.
 Generative UI, human-in-the-loop, sécurité, auth — et un arbre de décision à emporter.`,
   pictureAltText:
-    "Métaphore visuelle de l'intégration d'agents IA dans les apps Angular : une cocotte contenant le logo Angular, avec AG-UI, A2UI et Mastra qui y tombent comme des ingrédients.",
+    "Métaphore visuelle de l'intégration d'agents IA dans les apps Angular : une cocotte contenant le logo Angular, avec AG-UI, A2UI, Mastra et TanStack qui y tombent comme des ingrédients.",
   pictureUri,
   thumbnailUri,
   duration: 3,

@@ -10,7 +10,7 @@ export const trustingAgenticAngularFullCourseFr = createWorkshop({
   subheading: `Trois jours pour retracer les frontières de test dans vos apps dopées à l'IA.
 Faker le LLM là où c'est possible, evaluer le reste, et savoir exactement ce que chaque eval vous coûte.`,
   pictureAltText:
-    "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, Mastra et Langfuse qui y tombent comme des ingrédients.",
+    "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, promptfoo et Mastra qui y tombent comme des ingrédients.",
   pictureUri,
   thumbnailUri,
   duration: 3,

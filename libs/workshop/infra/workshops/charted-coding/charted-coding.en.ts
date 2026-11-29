@@ -10,7 +10,7 @@ export const chartedCodingFullCourseEn = createWorkshop({
   subheading: `Two days to move from fast-but-fragile AI coding to approaches you can sustain.
 Map the landscape, chart a method your architecture can live with, then engineer the harness that keeps the agents on course.`,
   pictureAltText:
-    'Visual metaphor for charted AI-assisted development: a clear path or map guiding collaboration between a developer and a coding agent.',
+    'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, Cursor, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
   pictureUri,
   thumbnailUri,
   duration: 2,
