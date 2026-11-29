@@ -82,7 +82,7 @@ describe(TrainingListPage.name, () => {
       cards.map(({ title }) => title),
     );
     expect(groups).toEqual([
-      expect.objectContaining({ heading: 'Cohorte' }),
+      expect.objectContaining({ heading: 'Hybride' }),
       expect.objectContaining({
         heading: 'Formations',
         description: expect.stringContaining('un à trois jours'),
@@ -118,7 +118,7 @@ describe(TrainingListPage.name, () => {
     });
 
     expect(getSectionTabs()).toEqual([
-      { label: 'Cohorte', fragment: 'cohort' },
+      { label: 'Hybride', fragment: 'cohort' },
       { label: 'Formations', fragment: 'workshops' },
     ]);
   });
@@ -224,7 +224,9 @@ async function mountTrainingListPage({
       .map((section) => ({
         id: section.id,
         heading: getAccessibleText(section.querySelector('h2')),
-        description: getTextContent(section.querySelector(':scope > header > p')),
+        description: getTextContent(
+          section.querySelector(':scope > header > p'),
+        ),
         cards: Array.from(section.querySelectorAll('mc-training-tile')).map(
           (card) => ({
             title: getTextContent(card.querySelector('h3')),
@@ -263,7 +265,10 @@ async function mountTrainingListPage({
     getGroups,
     getLanguageSwitch: () => {
       const link = getHost().querySelector('a.language-switch');
-      return { label: getAccessibleText(link), href: link?.getAttribute('href') };
+      return {
+        label: getAccessibleText(link),
+        href: link?.getAttribute('href'),
+      };
     },
     getSectionTabs: () =>
       Array.from(getHost().querySelectorAll('nav[aria-label="Formats"] a')).map(

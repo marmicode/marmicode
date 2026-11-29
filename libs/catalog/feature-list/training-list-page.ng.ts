@@ -96,7 +96,7 @@ import {
                   <span aria-hidden="true">{{ group.emoji }}</span>
                   {{ group.label }}
                 </h2>
-                <!-- "Cohort" is unfamiliar to many, so it gets a closer look. -->
+                <!-- "Cohort" (French: "Hybride") is unfamiliar to many, so it gets a closer look. -->
                 @if (group.format === 'cohort') {
                   <mc-info-bubble [title]="labels.cohortInfo.title">
                     @for (
@@ -360,7 +360,7 @@ const GROUP_LABELS: Record<TrainingLanguage, Record<TrainingFormat, string>> = {
     'video-course': 'Video course',
   },
   fr: {
-    cohort: 'Cohorte',
+    cohort: 'Hybride',
     workshop: 'Formations',
     'video-course': 'Cours vidéo',
   },
@@ -423,9 +423,9 @@ const PAGE_LABELS: Record<TrainingLanguage, typeof PAGE_LABELS_EN> = {
     },
     formats: 'Formats',
     cohortInfo: {
-      title: "Qu'est-ce qu'une cohorte ?",
+      title: "Qu'est-ce que le format hybride ?",
       paragraphs: [
-        'Un groupe de développeurs qui démarrent le même jour et suivent le programme ensemble, sur quelques semaines.',
+        'Un programme sur quelques semaines qui mêle sessions live en groupe et apprentissage à votre rythme : vous démarrez le même jour que les autres participants et avancez ensemble.',
         'Chaque semaine : une session live, des leçons vidéo avec des exercices à faire à votre rythme, et une communauté privée pour vos questions.',
         "Contrairement à une formation de quelques jours, c'est étalé dans le temps : vous avez le temps de mettre en pratique entre les sessions.",
       ],
