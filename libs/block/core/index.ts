@@ -12,6 +12,7 @@ export {
 } from './lib/block';
 export { BlockGroup, createBlockGroup } from './lib/block-group';
 export {
+  MarkdownHeadingToken,
   MarkdownToken,
   MarkdownTokens,
   MarkdownTokenType,
@@ -20,4 +21,5 @@ export {
   getMarkdownLinks,
   getMarkdownTokenType,
   parseMarkdown,
+  setMarkdownHeadingIds,
 } from './lib/markdown';

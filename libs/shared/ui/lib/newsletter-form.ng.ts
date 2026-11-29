@@ -1,9 +1,12 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   input,
   signal,
+  viewChild,
 } from '@angular/core';
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import { Button } from './button.ng';
@@ -13,6 +16,8 @@ import { formatNewsletterContext, NewsletterSource } from './newsletter-source';
  * Email input posting straight to Mailchimp in a new tab, like the cookbook's.
  * Fills the subscriber's Mailchimp `Context` field with where they signed up.
  * Submitting stays disabled until the email is valid.
+ * Validity is also checked on `change` and after the first render, as browsers can
+ * fill the email without an `input` event (autofill, restored form on reload).
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +31,8 @@ import { formatNewsletterContext, NewsletterSource } from './newsletter-source';
       rel="noopener"
       target="_blank"
       [action]="newsletterForm.action"
-      (input)="isValid.set(form.checkValidity())"
+      (change)="updateValidity()"
+      (input)="updateValidity()"
     >
       <!-- Mailchimp's bot trap: humans never see nor fill it. -->
       <div aria-hidden="true" class="honeypot">
@@ -122,6 +128,8 @@ export class NewsletterForm {
 
   protected readonly newsletterForm = externalLinks.newsletterForm;
   protected readonly isValid = signal(false);
+  private readonly _form =
+    viewChild.required<ElementRef<HTMLFormElement>>('form');
   protected readonly labels = computed(() => LABELS[this.language()]);
   protected readonly context = computed(() =>
     formatNewsletterContext({
@@ -129,6 +137,14 @@ export class NewsletterForm {
       sourceId: this.sourceId(),
     }),
   );
+
+  constructor() {
+    afterNextRender(() => this.updateValidity());
+  }
+
+  protected updateValidity() {
+    this.isValid.set(this._form().nativeElement.checkValidity());
+  }
 }
 
 const LABELS = {

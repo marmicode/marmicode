@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Link } from '@marmicode/shared/ui';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BlogPost, createBlogPost } from './blog-post';
 import {
   BlogPostArticle,
@@ -43,6 +43,36 @@ Done.`);
       { id: 'how', title: 'How' },
     ]);
   });
+
+  it('unique ids for headings with the same text', () => {
+    const toc = getTableOfContents(`## Example
+
+## Example
+
+## Example 1
+
+## 🍳`);
+
+    expect(toc).toEqual([
+      { id: 'example', title: 'Example' },
+      { id: 'example-1', title: 'Example' },
+      { id: 'example-1-1', title: 'Example 1' },
+      { id: 'section', title: '🍳' },
+    ]);
+  });
+
+  it('titles without markdown syntax', () => {
+    const toc = getTableOfContents(
+      '## Using \\*ngIf, `inject` & <b>HTML</b> ![logo](logo.png)',
+    );
+
+    expect(toc).toEqual([
+      {
+        id: 'using-ngif-inject-html',
+        title: 'Using *ngIf, inject & HTML',
+      },
+    ]);
+  });
 });
 
 describe(BlogPostArticle.name, () => {
@@ -79,6 +109,31 @@ describe(BlogPostArticle.name, () => {
         href: 'https://www.linkedin.com/in/yjaaidi',
       },
     ]);
+  });
+
+  it('headings with the same text get the ids the table of contents links to', async () => {
+    const { getHeadingIds, getTableOfContentsLinks } =
+      await mountBlogPostArticle({
+        blogPost: createBlogPost({
+          ...BLOG_POST,
+          text: `## Example
+
+First.
+
+## Example
+
+Second.`,
+        }),
+        backLink: { route: ['/', 'library'] },
+      });
+
+    expect(getTableOfContentsLinks()).toEqual([
+      { title: 'Example', href: expect.stringMatching(/#example$/) },
+      { title: 'Example', href: expect.stringMatching(/#example-1$/) },
+    ]);
+    await vi.waitFor(() =>
+      expect(getHeadingIds()).toEqual(['example', 'example-1']),
+    );
   });
 
   it('author without Bluesky or LinkedIn', async () => {
@@ -167,6 +222,11 @@ async function mountBlogPostArticle({
           label: link.getAttribute('aria-label'),
           href: link.getAttribute('href'),
         }),
+      );
+    },
+    getHeadingIds() {
+      return Array.from(element.querySelectorAll('mc-markdown-heading h2')).map(
+        (heading) => heading.id,
       );
     },
     getText() {

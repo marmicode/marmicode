@@ -8,6 +8,7 @@ import {
   createMarkdownBlock,
   getMarkdownTokenType,
   parseMarkdown,
+  setMarkdownHeadingIds,
 } from '@marmicode/block/api';
 export interface BlockGroup {
   blocks: Block[];
@@ -36,7 +37,8 @@ export function isHeadingToken(
  * the same section.
  */
 export function markdownToFrameBlockGroups(text: string): BlockGroup[] {
-  const tokens = parseMarkdown(text);
+  /* Unique heading ids, shared with the table of contents. */
+  const tokens = setMarkdownHeadingIds(parseMarkdown(text));
   return tokens.reduce((blockGroups, token) => {
     /*
      * This will create or extend the given block group by:

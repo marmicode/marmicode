@@ -18,9 +18,10 @@ import {
   getMarkdownHeadingId,
   getMarkdownHeadingText,
   getMarkdownTokenType,
-  MarkdownTokens,
+  MarkdownHeadingToken,
   MarkdownTokenType,
   parseMarkdown,
+  setMarkdownHeadingIds,
 } from '@marmicode/block/api';
 import { Link } from '@marmicode/shared/ui';
 import { BlogPost } from './blog-post';
@@ -518,8 +519,9 @@ export class BlogPostArticle {
 export function getTableOfContents(
   text: string,
 ): Array<{ id: string; title: string }> {
-  const headings = parseMarkdown(text).filter(
-    (token): token is MarkdownTokens.Heading =>
+  /* Same ids as the rendered headings (cf. `markdownToFrameBlockGroups`). */
+  const headings = setMarkdownHeadingIds(parseMarkdown(text)).filter(
+    (token): token is MarkdownHeadingToken =>
       getMarkdownTokenType(token) === MarkdownTokenType.Heading,
   );
   const topDepth = Math.min(...headings.map((heading) => heading.depth));

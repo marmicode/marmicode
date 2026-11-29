@@ -16,6 +16,14 @@ describe(NewsletterForm.name, () => {
     expect(isSubscribeDisabled()).toBe(false);
   });
 
+  it('newsletter form enables subscribing when the browser fills the email without typing', async () => {
+    const { isSubscribeDisabled, fillEmail } = await mountNewsletterForm();
+
+    await fillEmail('kitchen@marmicode.io');
+
+    expect(isSubscribeDisabled()).toBe(false);
+  });
+
   it('newsletter form posts to mailchimp in a new tab', async () => {
     const { getForm } = await mountNewsletterForm();
 
@@ -81,6 +89,16 @@ async function mountNewsletterForm({
       }
       input.value = email;
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+    },
+    /* Like autofill or a restored form: no `input` event, only `change`. */
+    fillEmail: async (email: string) => {
+      const input = getEmailInput();
+      if (input == null) {
+        throw new Error('Email input not found.');
+      }
+      input.value = email;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
       await fixture.whenStable();
     },
     getSubscribeLabel: () =>
