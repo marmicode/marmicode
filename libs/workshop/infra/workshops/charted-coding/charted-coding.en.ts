@@ -4,24 +4,33 @@ import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseEn = createWorkshop({
   id: 'charted-coding',
-  title: 'Charted Coding: AI-Assisted Development Without the Drift',
-  shortTitle: 'Charted Coding: AI-Assisted Development Without the Drift',
+  title: 'Charted Coding: Agentic Engineering Without the Drift',
+  shortTitle: 'Charted Coding: Agentic Engineering Without the Drift',
   type: 'full',
   subheading: `Two days to move from fast-but-fragile AI coding to approaches you can sustain.
 Map the landscape, chart a method your architecture can live with, then engineer the harness that keeps the agents on course.`,
   pictureAltText:
-    'Visual metaphor for charted AI-assisted development: a clear path or map guiding collaboration between a developer and an AI assistant.',
+    'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, Cursor, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
   pictureUri,
   thumbnailUri,
   duration: 2,
   location: 'online',
   customSessionRequestUrl: 'https://forms.gle/xbPQtvj7yRebmtH17',
   // waitlist: { url: 'https://forms.gle/2eefd2ETDwyJ7HiK6' },
-  lumaTag: 'charted-coding',
+  sessions: [
+    {
+      startDate: '2026-12-08',
+      endDate: '2026-12-09',
+      startTime: '09:30',
+      endTime: '18:00',
+      timezone: 'CET',
+      url: 'https://luma.com/el8qeckj',
+    },
+  ],
   description: `
 Coding agents (Claude Code, Cursor, Copilot, and others) are now part of many teams' daily workflow. **How do you benefit from them sustainably**, without degrading code readability, losing control of your architecture, or drowning in review fatigue?
 
-Somewhere between **Vibe Coding**, fast but hard to maintain, and **Spec-Driven Development**, which can trade a large code review for an equally large Markdown review, there's a workflow that keeps the feedback loop short *and* the architecture robust. That's the route this workshop charts, over two days, from first principles to a harness you can run on Monday.
+Somewhere between **Vibe Coding**, fast but hard to maintain, and **Spec-Driven Development**, which can trade a large code review for an equally large Markdown review, there's a methodology that keeps the feedback loop short *and* the architecture robust. That's the route this workshop charts, over two days, from first principles to a harness you can run on Monday.
 
 **You'll leave able to:**
 
@@ -40,12 +49,13 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
+    endDate: '2026-11-28',
   },
   language: 'en',
   requiredSkills: [
     `Comfortable with TypeScript; exercises and tooling (Vitest, ESLint) come from the JavaScript ecosystem`,
     `Familiarity with automated testing`,
-    `Prior use of an AI assistant to generate code (Claude, Cursor, Copilot, etc.); occasional use is sufficient`,
+    `Prior use of a coding agent to generate code (Claude, Cursor, Copilot, etc.); occasional use is sufficient`,
   ],
   benefits: [
     {
@@ -125,17 +135,17 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
     {
       question: 'Who is this workshop for?',
       answer:
-        'Developers using or wanting to use AI assistants effectively; leads and tech leads framing AI usage; architects and CTOs industrializing AI-assisted development without sacrificing quality; and teams struggling with drift in generated code who want a structured, reproducible approach.',
+        'Developers using or wanting to use coding agents effectively; leads and tech leads framing AI usage; architects and CTOs industrializing AI-assisted development without sacrificing quality; and teams struggling with drift in generated code who want a structured, reproducible approach.',
     },
     {
       question: "What's the experience level?",
       answer:
-        'You should be comfortable with TypeScript, familiar with automated testing, and have tried an AI coding assistant at least occasionally.',
+        'You should be comfortable with TypeScript, familiar with automated testing, and have tried a coding agent at least occasionally.',
     },
     {
       question: 'What tools do I need?',
       answer:
-        'A computer with internet access, microphone, webcam, an up-to-date browser, installation rights, and a working AI assistant (Claude Code, Cursor, Copilot, or equivalent).',
+        'A computer with internet access, microphone, webcam, an up-to-date browser, installation rights, and a working coding agent (Claude Code, Cursor, Copilot, or equivalent).',
     },
     {
       question: 'Is it hands-on?',

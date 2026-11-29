@@ -4,24 +4,33 @@ import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseFr = createWorkshop({
   id: 'charted-coding-fr',
-  title: 'Charted Coding : développement assisté par IA sans dérive',
-  shortTitle: 'Charted Coding : développement assisté par IA sans dérive',
+  title: "Charted Coding : l'Agentic Engineering sans dérive",
+  shortTitle: "Charted Coding : l'Agentic Engineering sans dérive",
   type: 'full',
   subheading: `Deux jours pour passer d'un développement assisté par IA rapide mais fragile à une approche que vous pourrez tenir dans la durée.
 Cartographier le paysage, tracer une méthode compatible avec votre architecture, puis construire le « harness » qui garde vos agents sur la trajectoire.`,
   pictureAltText:
-    'Métaphore visuelle du développement assisté par IA cartographié : un chemin clair ou une carte guidant la collaboration entre un développeur et un assistant IA.',
+    'Métaphore visuelle du développement assisté par IA cartographié : une marmite portant une boussole, avec Claude Code, Cursor, GitHub Copilot, Vitest, un design doc et une flèche de boucle qui y tombent comme des ingrédients.',
   pictureUri,
   thumbnailUri,
   duration: 2,
   location: 'online',
   customSessionRequestUrl: 'https://forms.gle/uCFadpa7J578H6zQ6',
   // waitlist: { url: 'https://forms.gle/Ds8TSxkBkSiJddnk7' },
-  lumaTag: 'charted-coding',
+  sessions: [
+    {
+      startDate: '2026-12-01',
+      endDate: '2026-12-02',
+      startTime: '09:30',
+      endTime: '18:00',
+      timezone: 'CET',
+      url: 'https://luma.com/40eun1mi',
+    },
+  ],
   description: `
 Les agents de développement (Claude Code, Cursor, Copilot, et autres) font désormais partie du quotidien de nombreuses équipes. **Comment en tirer parti durablement**, sans dégrader la lisibilité du code, perdre le contrôle de votre architecture, ou se noyer dans la fatigue de revue ?
 
-Entre le **Vibe Coding**, rapide mais difficile à maintenir, et le **Spec-Driven Development**, qui troque souvent une grosse revue de code contre une revue Markdown tout aussi grosse, il existe un workflow qui garde la boucle de feedback courte *et* l'architecture robuste. C'est la trajectoire que trace cette formation, sur deux jours, des principes de base jusqu'à un « harness » que vous pourrez utiliser dès lundi.
+Entre le **Vibe Coding**, rapide mais difficile à maintenir, et le **Spec-Driven Development**, qui troque souvent une grosse revue de code contre une revue Markdown tout aussi grosse, il existe une méthodologie qui garde la boucle de feedback courte *et* l'architecture robuste. C'est la trajectoire que trace cette formation, sur deux jours, des principes de base jusqu'à un « harness » que vous pourrez utiliser dès lundi.
 
 **Vous repartirez capables de :**
 
@@ -40,12 +49,13 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
+    endDate: '2026-11-28',
   },
   language: 'fr',
   requiredSkills: [
     `À l'aise avec TypeScript ; les exercices et l'outillage (Vitest, ESLint) viennent de l'écosystème JavaScript`,
     `Familiarité avec les tests automatisés`,
-    `Utilisation préalable d'un assistant IA pour générer du code (Claude, Cursor, Copilot, etc.) ; un usage occasionnel suffit`,
+    `Utilisation préalable d'un "coding agent" pour générer du code (Claude, Cursor, Copilot, etc.) ; un usage occasionnel suffit`,
   ],
   benefits: [
     {
@@ -125,17 +135,17 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
     {
       question: "À qui s'adresse cette formation ?",
       answer:
-        "Aux développeurs qui utilisent ou souhaitent utiliser efficacement les assistants IA ; aux lead developers et tech leads en charge de cadrer l'usage de l'IA ; aux architectes et CTOs cherchant à industrialiser le développement assisté par IA sans sacrifier la qualité ; et aux équipes confrontées à la dérive du code généré qui cherchent une approche structurée et reproductible.",
+        'Aux développeurs qui utilisent ou souhaitent utiliser efficacement les "coding agents" ; aux lead developers et tech leads en charge de cadrer l\'usage de l\'IA ; aux architectes et CTOs cherchant à industrialiser le développement assisté par IA sans sacrifier la qualité ; et aux équipes confrontées à la dérive du code généré qui cherchent une approche structurée et reproductible.',
     },
     {
       question: 'Quel niveau est requis ?',
       answer:
-        "Vous devez être à l'aise avec TypeScript, familier avec les tests automatisés, et avoir déjà essayé un assistant IA au moins occasionnellement.",
+        'Vous devez être à l\'aise avec TypeScript, familier avec les tests automatisés, et avoir déjà essayé un "coding agent" au moins occasionnellement.',
     },
     {
       question: 'Quels outils sont nécessaires ?',
       answer:
-        "Un ordinateur avec accès Internet, micro, webcam, navigateur à jour, droits d'installation et un assistant IA fonctionnel (Claude Code, Cursor, Copilot ou équivalent).",
+        'Un ordinateur avec accès Internet, micro, webcam, navigateur à jour, droits d\'installation et un "coding agent" fonctionnel (Claude Code, Cursor, Copilot ou équivalent).',
     },
     {
       question: "C'est vraiment pratique ?",

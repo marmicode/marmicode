@@ -28,13 +28,9 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
 } from '@angular/router';
-import { ServiceWorkerModule } from '@angular/service-worker';
 import { provideSiteConfig } from '@marmicode/shared/core';
-import { provideRouterStore, routerReducer } from '@ngrx/router-store';
-import { provideStore } from '@ngrx/store';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
-import { provideUpdateEffects } from './update/update.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -42,11 +38,6 @@ export const appConfig: ApplicationConfig = {
     /* HACK: This is a workaround to fix tracking.
      * Cf. https://github.com/angular/angularfire/issues/3633#issuecomment-2817498717 */
     importProvidersFrom(AnalyticsModule),
-    importProvidersFrom(
-      ServiceWorkerModule.register('ngsw-worker.js', {
-        enabled: environment.production,
-      }),
-    ),
 
     ScreenTrackingService,
     provideAppInitializer(() => registerLocaleData(localeFr)),
@@ -64,8 +55,5 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
       }),
     ),
-    provideRouterStore(),
-    provideStore({ router: routerReducer }),
-    provideUpdateEffects(),
   ],
 };

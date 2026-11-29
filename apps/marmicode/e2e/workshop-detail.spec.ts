@@ -14,12 +14,9 @@ test.describe('workshop detail', () => {
 
     await glove.goto('pragmatic-angular-testing', { waitUntil: 'load' });
 
-    /* Wait for luma sessions to be loaded. */
-    await page
-      .frame({ url: (u) => u.origin === 'https://luma.com' })
-      ?.getByText('Pragmatic Angular Testing')
-      .first()
-      .waitFor();
+    await glove.sessionList().waitFor();
+    /* Nested markdown tokens are lazy-loaded, so the description can render after the rest of the page. */
+    await expect(glove.overviewDescription()).toHaveText(/\S/);
 
     await expect(page).toHaveScreenshot({
       fullPage: true,
@@ -36,6 +33,7 @@ test.describe('workshop detail', () => {
   });
 
   test('sets the right canonical and alternate link tags in head', async ({
+    baseURL,
     glove,
     page,
   }) => {
@@ -46,24 +44,18 @@ test.describe('workshop detail', () => {
     const alternateLinks = page.locator('head link[rel="alternate"]');
     await expect
       .soft(canonicalLink)
-      .toHaveAttribute(
-        'href',
-        'http://localhost:4200/workshops/test-angular-pragmatique',
-      );
+      .toHaveAttribute('href', `${baseURL}/trainings/test-angular-pragmatique`);
     await expect.soft(alternateLinks).toHaveCount(3);
     await expect.soft(alternateLinks.nth(0)).toHaveAttribute('hreflang', 'fr');
     await expect
       .soft(alternateLinks.nth(0))
-      .toHaveAttribute(
-        'href',
-        'http://localhost:4200/workshops/test-angular-pragmatique',
-      );
+      .toHaveAttribute('href', `${baseURL}/trainings/test-angular-pragmatique`);
     await expect.soft(alternateLinks.nth(1)).toHaveAttribute('hreflang', 'en');
     await expect
       .soft(alternateLinks.nth(1))
       .toHaveAttribute(
         'href',
-        'http://localhost:4200/workshops/pragmatic-angular-testing',
+        `${baseURL}/trainings/pragmatic-angular-testing`,
       );
     await expect
       .soft(alternateLinks.nth(2))
@@ -72,7 +64,7 @@ test.describe('workshop detail', () => {
       .soft(alternateLinks.nth(2))
       .toHaveAttribute(
         'href',
-        'http://localhost:4200/workshops/pragmatic-angular-testing',
+        `${baseURL}/trainings/pragmatic-angular-testing`,
       );
   });
 });
@@ -82,7 +74,7 @@ class WorkshopDetailGlove {
 
   /**
    * By default, this does not wait for the `load` event:
-   * it depends on third parties (e.g. sessions calendar, chat widget),
+   * it depends on third parties (e.g. chat widget),
    * and it can take most of the test timeout on slow browsers.
    */
   goto(
@@ -91,6 +83,14 @@ class WorkshopDetailGlove {
       waitUntil = 'domcontentloaded',
     }: { waitUntil?: 'domcontentloaded' | 'load' } = {},
   ) {
-    return this._page.goto(`/workshops/${workshopId}`, { waitUntil });
+    return this._page.goto(`/trainings/${workshopId}`, { waitUntil });
+  }
+
+  overviewDescription() {
+    return this._page.locator('#overview mc-markdown-block');
+  }
+
+  sessionList() {
+    return this._page.locator('mc-workshop-session-list');
   }
 }

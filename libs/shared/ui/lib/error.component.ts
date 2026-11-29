@@ -1,15 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, NgModule } from '@angular/core';
-import { getAssetUri } from '@marmicode/shared/utils';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SadPot } from './sad-pot.ng';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-error',
-  template: `<img
-      [src]="pictureUri"
-      alt="Sad Marmicode"
-      class="error-animation mc-primary-text"
-    />
+  imports: [SadPot],
+  template: `<mc-sad-pot class="error-animation" />
     <div class="error-message">
       <ng-content></ng-content>
     </div> `,
@@ -39,12 +35,4 @@ import { getAssetUri } from '@marmicode/shared/utils';
   ],
   standalone: true,
 })
-export class ErrorComponent {
-  pictureUri = getAssetUri('error.gif');
-}
-
-@NgModule({
-  exports: [ErrorComponent],
-  imports: [CommonModule, ErrorComponent],
-})
-export class ErrorModule {}
+export class ErrorComponent {}

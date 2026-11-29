@@ -1,0 +1,61 @@
+# DO NOT EDIT: This file was generated.
+
+name: 🔁 Redeploy
+concurrency: redeploy
+'on':
+  schedule:
+    - cron: 5 23 * * *
+    - cron: 5 8 * * *
+  repository_dispatch:
+    types:
+      - contentful-publish
+  workflow_dispatch: {}
+env:
+  NX_CLOUD_DISTRIBUTED_EXECUTION: false
+jobs:
+  deploy:
+    name: 🚀 Marmicode
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    environment:
+      name: Marmicode
+      url: https://marmicode.io
+    steps:
+      - name: Find live commit
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_JOB_NAME: 🚀 Marmicode
+        run: >
+          for run_id in $(gh api
+          "repos/$GITHUB_REPOSITORY/actions/workflows/test-and-deploy.yml/runs?branch=main&per_page=30"
+          --jq '.workflow_runs[].id'); do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" \
+              --jq '.jobs[] | select(.name == env.DEPLOY_JOB_NAME and .conclusion == "success") | .head_sha')
+            if [ -n "$sha" ]; then
+              echo "Live commit: $sha (run $run_id)"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+
+          echo "::error::No successful production deploy found in the last 30
+          Test & Deploy runs on main."
+
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.live.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+      - name: Install
+        run: pnpm install
+      - name: Deploy
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: pnpm nx deploy marmicode -c production --skip-nx-cache --no-agents

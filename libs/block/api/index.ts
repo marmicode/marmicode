@@ -4,6 +4,7 @@ export {
   BlockType,
   CodeBlock,
   MarkdownBlock,
+  MarkdownHeadingToken,
   MarkdownToken,
   MarkdownTokens,
   MarkdownTokenType,
@@ -11,8 +12,11 @@ export {
   createCodeBlock,
   createMarkdownBlock,
   createTextBlock,
+  getMarkdownHeadingId,
+  getMarkdownHeadingText,
   getMarkdownTokenType,
   isTextBlock,
   parseMarkdown,
+  setMarkdownHeadingIds,
 } from '@marmicode/block/core';
 export { BlockGroupComponent } from '@marmicode/block/ui';

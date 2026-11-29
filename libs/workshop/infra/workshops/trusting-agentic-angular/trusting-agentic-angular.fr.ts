@@ -10,7 +10,7 @@ export const trustingAgenticAngularFullCourseFr = createWorkshop({
   subheading: `Trois jours pour retracer les frontières de test dans vos apps dopées à l'IA.
 Faker le LLM là où c'est possible, evaluer le reste, et savoir exactement ce que chaque eval vous coûte.`,
   pictureAltText:
-    "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, Mastra et Langfuse qui y tombent comme des ingrédients.",
+    "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, promptfoo et Mastra qui y tombent comme des ingrédients.",
   pictureUri,
   thumbnailUri,
   duration: 3,
@@ -20,7 +20,7 @@ Faker le LLM là où c'est possible, evaluer le reste, et savoir exactement ce q
   waitlist: {
     url: 'https://docs.google.com/forms/d/16y7K8Wp5HDmWSkYW692M4dMUrb_I3gqLLjempQA0v3o/viewform',
   },
-  lumaTag: 'trusting-agentic-angular',
+  sessions: [],
   description: `
 Les fonctionnalités IA ont introduit du **comportement non déterministe** dans nos apps. Construire une stratégie de test robuste était déjà difficile avec du code déterministe — les enjeux sont maintenant plus élevés. Quelle confiance avez-vous dans ce que vous mettez en production ? Que se passe-t-il quand vous changez de LLM, ajustez les instructions d'un agent, ou mettez à jour une dépendance au milieu ?
 

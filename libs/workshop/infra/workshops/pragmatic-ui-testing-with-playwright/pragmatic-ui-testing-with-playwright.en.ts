@@ -10,7 +10,7 @@ export const pragmaticUiTestingWithPlaywrightFullCourseEn = createWorkshop({
   subheading: `Three days to turn UI testing chaos into a well-seasoned Playwright strategy.
 Learn to build tests that survive refactors, migrations, and AI-assisted development.`,
   pictureAltText:
-    'Younes in apron holding a purple cooking pot overflowing with Playwright, Angular, React, and Vue logos in a kitchen setting.',
+    'Younes in apron holding a purple cooking pot with the Playwright logo and a green check on it, overflowing with a robot and the Testronaut logo in a kitchen setting.',
   pictureUri,
   thumbnailUri,
   duration: 3,
@@ -19,7 +19,7 @@ Learn to build tests that survive refactors, migrations, and AI-assisted develop
   waitlist: {
     url: 'https://forms.gle/mwfc57RfQXdMdMSLA',
   },
-  lumaTag: 'playwright',
+  sessions: [],
   description: `
 Testing — and frontend testing in particular — is undeniably in the top 3 most complex topics in web application development.
 

@@ -2,6 +2,7 @@ import {
   MOCK_PLATFORM_LOCATION_CONFIG,
   MockPlatformLocationConfig,
 } from '@angular/common/testing';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { MetaDefinition } from '@angular/platform-browser';
@@ -201,7 +202,7 @@ describe('PageComponent', () => {
           twitter: 'yjaaidi',
         },
         description: 'Description',
-        pictureUri: 'https://picture.url',
+        pictureUri: 'https://images.ctfassets.net/burger.webp',
         publishedAt: new Date(Date.UTC(2020, 0, 1)),
         title: 'Title',
       }),
@@ -212,7 +213,11 @@ describe('PageComponent', () => {
       .toEqual([
         { name: 'description', property: null, content: 'Description' },
         { name: '', property: 'og:description', content: 'Description' },
-        { name: '', property: 'og:image', content: 'https://picture.url' },
+        {
+          name: '',
+          property: 'og:image',
+          content: 'https://images.ctfassets.net/burger.webp',
+        },
         { name: '', property: 'twitter:card', content: 'summary_large_image' },
         { name: '', property: 'twitter:description', content: 'Description' },
         { name: '', property: 'twitter:title', content: 'Title | Marmicode' },
@@ -232,6 +237,16 @@ describe('PageComponent', () => {
       ] satisfies MetaDefinition[]);
   });
 
+  it('resolves a relative picture path to an absolute og:image URL', async () => {
+    const { setPageInfo, getMetaTags } = await renderComponent();
+
+    setPageInfo({ pictureUri: '/charted-coding.webp' });
+
+    await expect
+      .poll(() => getMetaTags().find((tag) => tag.property === 'og:image'))
+      .toMatchObject({ content: 'https://marmicode.io/charted-coding.webp' });
+  });
+
   it('should reset meta when set to null', async () => {
     const { setPageInfo, getMetaTags } = await renderComponent();
 
@@ -248,13 +263,28 @@ describe('PageComponent', () => {
 
     setPageInfo(
       createArticlePageInfo({
-        path: '/workshop/pragmatic-angular-testing'
+        path: '/workshop/pragmatic-angular-testing',
       }),
     );
 
     await destroyOnceStable();
 
     expect(htmlAdapterFake.getLinkTags()).toEqual([]);
+  });
+
+  it('renders the page content', async () => {
+    @Component({
+      imports: [PageComponent],
+      template: `<mc-page><p>Dish of the day</p></mc-page>`,
+    })
+    class PageHost {}
+
+    configureTestingModule();
+    const fixture = TestBed.createComponent(PageHost);
+    await fixture.whenStable();
+
+    const pageEl: HTMLElement = fixture.nativeElement.querySelector('mc-page');
+    expect(pageEl.textContent).toContain('Dish of the day');
   });
 
   it('should remove all meta on destroy', async () => {
@@ -268,7 +298,7 @@ describe('PageComponent', () => {
           twitter: 'yjaaidi',
         },
         description: 'Description',
-        pictureUri: 'https://picture.url',
+        pictureUri: 'https://images.ctfassets.net/burger.webp',
         publishedAt: new Date(Date.UTC(2020, 0, 1)),
         title: 'Title',
       }),
@@ -280,7 +310,7 @@ describe('PageComponent', () => {
   });
 });
 
-async function renderComponent() {
+function configureTestingModule() {
   TestBed.configureTestingModule({
     providers: [
       provideSiteConfig({ origin: 'https://marmicode.io' }),
@@ -289,6 +319,10 @@ async function renderComponent() {
       provideHtmlAdapterFake(),
     ],
   });
+}
+
+async function renderComponent() {
+  configureTestingModule();
 
   const fixture = TestBed.createComponent(PageComponent);
 
