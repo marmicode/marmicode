@@ -10,6 +10,7 @@ export interface SectionTab {
 /**
  * Sticky in-page links to the page's sections, under the floating nav.
  * Scrolls horizontally when the tabs don't fit.
+ * Start-aligned by default: set `--mc-section-tabs-margin-inline: auto` to center them.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,6 +37,7 @@ export interface SectionTab {
       width: max-content;
       max-width: 100%;
       box-sizing: border-box;
+      margin-inline: var(--mc-section-tabs-margin-inline, 0);
       padding: 4px;
       overflow-x: auto;
       border: 1px solid var(--mc-dark-line);

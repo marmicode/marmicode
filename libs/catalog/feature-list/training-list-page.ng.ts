@@ -189,6 +189,10 @@ import {
       .language {
         text-align: center;
       }
+
+      mc-section-tabs {
+        --mc-section-tabs-margin-inline: auto;
+      }
     }
 
     main {
