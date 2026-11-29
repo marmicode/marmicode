@@ -30,7 +30,7 @@ Map the landscape, chart a method your architecture can live with, then engineer
   description: `
 Coding agents (Claude Code, Cursor, Copilot, and others) are now part of many teams' daily workflow. **How do you benefit from them sustainably**, without degrading code readability, losing control of your architecture, or drowning in review fatigue?
 
-Somewhere between **Vibe Coding**, fast but hard to maintain, and **Spec-Driven Development**, which can trade a large code review for an equally large Markdown review, there's a workflow that keeps the feedback loop short *and* the architecture robust. That's the route this workshop charts, over two days, from first principles to a harness you can run on Monday.
+Somewhere between **Vibe Coding**, fast but hard to maintain, and **Spec-Driven Development**, which can trade a large code review for an equally large Markdown review, there's a methodology that keeps the feedback loop short *and* the architecture robust. That's the route this workshop charts, over two days, from first principles to a harness you can run on Monday.
 
 **You'll leave able to:**
 

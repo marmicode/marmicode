@@ -30,7 +30,7 @@ Cartographier le paysage, tracer une méthode compatible avec votre architecture
   description: `
 Les agents de développement (Claude Code, Cursor, Copilot, et autres) font désormais partie du quotidien de nombreuses équipes. **Comment en tirer parti durablement**, sans dégrader la lisibilité du code, perdre le contrôle de votre architecture, ou se noyer dans la fatigue de revue ?
 
-Entre le **Vibe Coding**, rapide mais difficile à maintenir, et le **Spec-Driven Development**, qui troque souvent une grosse revue de code contre une revue Markdown tout aussi grosse, il existe un workflow qui garde la boucle de feedback courte *et* l'architecture robuste. C'est la trajectoire que trace cette formation, sur deux jours, des principes de base jusqu'à un « harness » que vous pourrez utiliser dès lundi.
+Entre le **Vibe Coding**, rapide mais difficile à maintenir, et le **Spec-Driven Development**, qui troque souvent une grosse revue de code contre une revue Markdown tout aussi grosse, il existe une méthodologie qui garde la boucle de feedback courte *et* l'architecture robuste. C'est la trajectoire que trace cette formation, sur deux jours, des principes de base jusqu'à un « harness » que vous pourrez utiliser dès lundi.
 
 **Vous repartirez capables de :**
 
