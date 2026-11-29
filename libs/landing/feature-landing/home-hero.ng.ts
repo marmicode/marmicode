@@ -27,8 +27,8 @@ import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
       </a>
       <h1>Trust, <span class="baked">baked in.</span></h1>
       <p class="pitch">
-        I help teams ship with confidence, even with agents writing the code,
-        through training, coaching and free recipes.
+        I help teams ship with confidence while agents write the code. Through
+        training, coaching and free recipes.
       </p>
       <p class="byline">
         <img class="face" [src]="cookPicture.avatarUri" alt="" />
