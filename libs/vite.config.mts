@@ -22,7 +22,9 @@ export default defineConfig(() => ({
     environment: 'jsdom',
     isolate: false,
     pool: 'threads',
-    testTimeout: 1_500,
+    /* CI runs many targets in parallel, so the first test of a file (which
+     * pays the cold-start cost) can be ~10x slower there than locally. */
+    testTimeout: process.env['CI'] ? 5_000 : 1_500,
     include: ['**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     setupFiles: [testSetupPath],
     reporters: ['default'],
