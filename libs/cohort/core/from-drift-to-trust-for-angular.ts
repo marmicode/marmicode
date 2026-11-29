@@ -17,7 +17,7 @@ const WEEKS = [
       'A test strategy for agent-written code: how wide each test goes, what to fake, and how a contract keeps the fake honest.',
     ],
     outcome:
-      'You leave with a contract-tested fake, and a test strategy you can take back to your team.',
+      "You leave with tests you can read and your agent can't game, and a test strategy you can take back to your team.",
   },
   {
     emoji: '👀',
@@ -28,18 +28,18 @@ const WEEKS = [
       'Give your agent fast and precise feedback through the Chrome DevTools Protocol and WebMCP.',
     ],
     outcome:
-      'You leave with an agent that writes tests the way you would, and checks the runtime before it proposes a fix.',
+      'You leave with techniques that make even a cheaper model debug faster than a frontier one: tests and runtime inspection instead of guesswork and console.log calls.',
   },
   {
     emoji: '🧭',
     title: 'The Charted Coding Cycle',
     items: [
-      'Chart the intent with a design doc, then plot the waypoints: small PRs that let agents and humans focus, work in parallel, and switch context less.',
+      'Chart the intent with a design doc, then plot the waypoints: small PRs that let agents and humans focus, work in parallel, and reduce the cost of context switching.',
       'Go scaffold, red, green: each step has a precise intent, so you steer while the change is still small instead of untangling one big diff at the end.',
       'Make the agent keep behavioral and structural changes apart, so you focus on what matters and a deterministic check finds the needle in the haystack.',
     ],
     outcome:
-      'You leave with a design doc and a feature shipped in small charted PRs.',
+      'You leave with a methodology that means less back and forth, less context switching, more collective ownership, more trust, and more continuous delivery.',
   },
   {
     emoji: '⚓',
@@ -68,10 +68,11 @@ const WEEKS = [
     title: 'The Charted Loop',
     items: [
       'Loop engineering: let the agent run a whole PR on its own, with a loop that knows when it is done and when it is stuck.',
-      'Get back a PR whose commits tell the story, so you review intents instead of a wall of diff, then plan the rollout to your team.',
+      'Get back a PR whose commits tell the story, so you review intents instead of a wall of diff.',
+      'Turn the autonomy dial, from hands on helm to autopilot, so each task gets the oversight it deserves.',
     ],
     outcome:
-      'You leave with a loop you can run unattended, and a rollout plan for your team.',
+      'You leave with a loop you can run unattended, and an autonomy dial to set how far to trust it.',
   },
 ];
 
@@ -121,8 +122,8 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
 
 **The format: a course, a live session every week, and a community.**
 
-- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm Paris time, usually 9 am to noon US Eastern. You leave each one with something working, ready to take back to your team.
-- **The video course**: [Pragmatic Angular Testing](${externalLinks.pragmaticAngularTestingCourseUrl}) is included: 53 lessons, 4.5 hours, with exercises, a tutor and solutions. You watch the testing fundamentals before week 1, so live time goes to building the whole workflow around your agent: tests, harness, evals and team rollout.
+- **Six live sessions**: one a week, three hours, hands-on. 3 pm to 6 pm CET, usually 9 am to noon ET. You leave each one with something working, ready to take back to your team.
+- **The video course**: [Pragmatic Angular Testing](${externalLinks.pragmaticAngularTestingCourseUrl}) is included: 53 lessons, 4.5 hours, with exercises, a tutor and solutions. You watch the testing fundamentals before week 1, so live time goes to building the whole workflow around your agent: tests, harness, evals and loop engineering.
 - **A private Discord**: I'm there between sessions to answer your questions, and you compare notes with the rest of the cohort.
 `,
   benefits: [
@@ -188,7 +189,7 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
     {
       question: 'What time are the sessions?',
       answer:
-        '3 pm to 6 pm Paris time, which is usually 9 am to noon US Eastern. In March, the US changes clocks two weeks before Europe, so sessions in between start at 10 am US Eastern.',
+        '3 pm to 6 pm CET, which is usually 9 am to noon ET. In March, the US changes clocks two weeks before Europe, so sessions in between start at 10 am ET.',
     },
     {
       question: 'How much time does it take each week?',
