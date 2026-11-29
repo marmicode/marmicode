@@ -22,8 +22,8 @@ import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
     <div>
       <a class="chip" [routerLink]="cohortRouterHelper.detail(cohort.id)">
         <mc-badge variant="highlight">New</mc-badge>
-        {{ cohort.shortTitle }} · {{ cohortWeekCount }}-week cohort, enrolling
-        now →
+        {{ cohort.shortTitle }} · {{ cohortWeekCount }}-week cohort,
+        enrolling&nbsp;now →
       </a>
       <h1>Trust, <span class="baked">baked in.</span></h1>
       <p class="pitch">
