@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@marmicode/shared/ui';
+import { Offer } from '@marmicode/training/core';
 import { formatPrice } from '@marmicode/training/ui';
 import { Workshop } from '@marmicode/workshop/core';
 import { WorkshopCallToAction } from './workshop-call-to-action';
@@ -118,6 +119,10 @@ import { WORKSHOP_DETAIL_LABELS } from './workshop-detail.i18n';
 })
 export class WorkshopBookBar {
   workshop = input.required<Workshop>();
+  /**
+   * The workshop's offer as of today (see `getCurrentOffer`).
+   */
+  offer = input.required<Offer>();
   callToAction = input.required<WorkshopCallToAction>();
   visible = input.required<boolean>();
 
@@ -126,7 +131,8 @@ export class WorkshopBookBar {
   );
   /* "3 days · Online · €1,270" */
   protected details = computed(() => {
-    const { duration, language, offer } = this.workshop();
+    const { duration, language } = this.workshop();
+    const offer = this.offer();
     const labels = this.labels();
     return [
       `${duration} ${duration === 1 ? labels.dayLowercase : labels.daysLowercase}`,
@@ -135,7 +141,8 @@ export class WorkshopBookBar {
     ].join(' · ');
   });
   protected originalPrice = computed(() => {
-    const { language, offer } = this.workshop();
+    const { language } = this.workshop();
+    const offer = this.offer();
     return offer.type === 'early-bird'
       ? formatPrice({ price: offer.originalPrice, locale: language })
       : undefined;

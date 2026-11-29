@@ -11,20 +11,28 @@ import {
 
 describe(cohortToPreview, () => {
   it('shows the duration in weeks', () => {
-    expect(cohortToPreview(FROM_DRIFT_TO_TRUST_FOR_ANGULAR).duration).toBe(
-      '6 Weeks',
-    );
+    expect(
+      cohortToPreview(FROM_DRIFT_TO_TRUST_FOR_ANGULAR, {
+        today: new Date('2026-11-27'),
+      }).duration,
+    ).toBe('6 Weeks');
   });
 
   it('shows the duration in French for a French cohort', () => {
     expect(
-      cohortToPreview({ ...FROM_DRIFT_TO_TRUST_FOR_ANGULAR, language: 'fr' })
-        .duration,
+      cohortToPreview(
+        { ...FROM_DRIFT_TO_TRUST_FOR_ANGULAR, language: 'fr' },
+        { today: new Date('2026-11-27') },
+      ).duration,
     ).toBe('6 Semaines');
   });
 
   it('early-bird cohort shows its original price', () => {
-    expect(cohortToPreview(FROM_DRIFT_TO_TRUST_FOR_ANGULAR)).toMatchObject({
+    expect(
+      cohortToPreview(FROM_DRIFT_TO_TRUST_FOR_ANGULAR, {
+        today: new Date('2026-11-27'),
+      }),
+    ).toMatchObject({
       badge: 'Early bird',
       price: 1570,
       originalPrice: 1870,

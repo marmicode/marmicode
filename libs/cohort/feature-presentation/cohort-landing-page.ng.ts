@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MarkdownBlockComponent } from '@marmicode/block/ui';
 import {
@@ -19,7 +19,8 @@ import {
   NewsletterBand,
   PageComponent,
 } from '@marmicode/shared/ui';
-import { Offer } from '@marmicode/training/core';
+import { TODAY } from '@marmicode/shared/utils';
+import { getCurrentOffer, Offer } from '@marmicode/training/core';
 import {
   formatPrice,
   RequiredKnowledgeCard,
@@ -442,16 +443,20 @@ export class CohortLandingPage {
     },
     { label: this.labels.breadcrumbCohort },
   ];
-  protected offerLabel = getOfferLabel(this.cohort.offer);
+  private readonly _offer = getCurrentOffer({
+    offer: this.cohort.offer,
+    today: inject(TODAY)(),
+  });
+  protected offerLabel = getOfferLabel(this._offer);
   protected price = {
     current: formatPrice({
-      price: this.cohort.offer.price,
+      price: this._offer.price,
       locale: this.cohort.language,
     }),
     original:
-      this.cohort.offer.type === 'early-bird'
+      this._offer.type === 'early-bird'
         ? formatPrice({
-            price: this.cohort.offer.originalPrice,
+            price: this._offer.originalPrice,
             locale: this.cohort.language,
           })
         : undefined,
@@ -486,5 +491,7 @@ function getOfferLabel(offer: Offer) {
       return COHORT_LABELS.earlyBird;
     case 'last-minute':
       return TRAINING_LABELS.en.lastMinute;
+    case 'regular':
+      return undefined;
   }
 }

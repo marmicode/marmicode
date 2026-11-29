@@ -49,6 +49,7 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
+    endDate: '2026-11-28',
   },
   language: 'fr',
   requiredSkills: [

@@ -4,7 +4,12 @@ import {
   externalLinks,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
-import { TrainingFormat, TrainingLanguage } from '@marmicode/training/core';
+import {
+  getCurrentOffer,
+  Offer,
+  TrainingFormat,
+  TrainingLanguage,
+} from '@marmicode/training/core';
 import { TrainingTileData } from '@marmicode/training/ui';
 import { getUpcomingSessions, Workshop } from '@marmicode/workshop/core';
 import {
@@ -37,7 +42,10 @@ export const PRAGMATIC_ANGULAR_TESTING_VIDEO_COURSE: TrainingTileData = {
   link: { href: externalLinks.pragmaticAngularTestingCourseUrl },
 };
 
-export function cohortToPreview(cohort: Cohort): TrainingTileData {
+export function cohortToPreview(
+  cohort: Cohort,
+  { today }: { today: Date },
+): TrainingTileData {
   const weekCount = cohort.schedule.weeks.length;
   const labels = WEEK_LABELS[cohort.language];
   return {
@@ -50,25 +58,23 @@ export function cohortToPreview(cohort: Cohort): TrainingTileData {
     thumbnailUri: cohort.pictureUri,
     pictureAltText: cohort.pictureAltText,
     duration: `${weekCount} ${weekCount === 1 ? labels.week : labels.weeks}`,
-    price: cohort.offer.price,
-    ...(cohort.offer.type === 'early-bird'
-      ? {
-          badge: OFFER_LABELS[cohort.language].earlyBird,
-          originalPrice: cohort.offer.originalPrice,
-        }
-      : {}),
+    ...toPriceFields({
+      offer: getCurrentOffer({ offer: cohort.offer, today }),
+      language: cohort.language,
+    }),
     link: { route: cohortRouterHelper.detail(cohort.id) },
   };
 }
 
 export function workshopToPreview(
   workshop: Workshop,
-  { today }: { today?: Date } = {},
+  { today }: { today: Date },
 ): TrainingTileData {
   const labels = WORKSHOP_SHARED_LABELS[workshop.language];
-  const [nextSession] = today
-    ? getUpcomingSessions({ workshops: [workshop], today })
-    : [];
+  const [nextSession] = getUpcomingSessions({
+    workshops: [workshop],
+    today,
+  });
   return {
     id: workshop.id,
     format: 'workshop',
@@ -82,7 +88,10 @@ export function workshopToPreview(
     thumbnailUri: workshop.thumbnailUri,
     pictureAltText: workshop.pictureAltText,
     duration: `${workshop.duration} ${workshop.duration === 1 ? labels.day : labels.days}`,
-    price: workshop.offer.price,
+    ...toPriceFields({
+      offer: getCurrentOffer({ offer: workshop.offer, today }),
+      language: workshop.language,
+    }),
     ...(nextSession
       ? {
           nextSessionDates: formatSessionDates({
@@ -148,7 +157,7 @@ export function toTrainingOffers({
     ...cohorts.map(
       (cohort): TrainingOffer => ({
         format: 'cohort',
-        versions: [cohortToPreview(cohort)],
+        versions: [cohortToPreview(cohort, { today })],
       }),
     ),
     ...workshopOffers,
@@ -190,6 +199,25 @@ const TRAINING_LANGUAGES: TrainingLanguage[] = ['en', 'fr'];
  */
 function sortLanguages(languages: TrainingLanguage[]): TrainingLanguage[] {
   return TRAINING_LANGUAGES.filter((language) => languages.includes(language));
+}
+
+/**
+ * Early birds get a badge and their original price crossed out.
+ */
+function toPriceFields({
+  offer,
+  language,
+}: {
+  offer: Offer;
+  language: TrainingLanguage;
+}): Pick<TrainingTileData, 'price' | 'originalPrice' | 'badge'> {
+  return offer.type === 'early-bird'
+    ? {
+        price: offer.price,
+        originalPrice: offer.originalPrice,
+        badge: OFFER_LABELS[language].earlyBird,
+      }
+    : { price: offer.price };
 }
 
 const OFFER_LABELS: Record<TrainingLanguage, { earlyBird: string }> = {

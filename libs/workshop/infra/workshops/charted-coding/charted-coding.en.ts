@@ -49,6 +49,7 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
+    endDate: '2026-11-28',
   },
   language: 'en',
   requiredSkills: [

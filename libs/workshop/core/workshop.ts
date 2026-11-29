@@ -1,4 +1,4 @@
-import { Training, TrainingLanguage } from '@marmicode/training/core';
+import { IsoDate, Training, TrainingLanguage } from '@marmicode/training/core';
 
 export interface Workshop extends Training {
   /**
@@ -67,10 +67,7 @@ export interface Session {
   url: string;
 }
 
-/**
- * Date in `YYYY-MM-DD` format.
- */
-export type IsoDate = `${number}-${number}-${number}`;
+export type { IsoDate };
 
 export function createWorkshop(workshop: Workshop): Workshop {
   return workshop;

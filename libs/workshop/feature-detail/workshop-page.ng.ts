@@ -28,6 +28,7 @@ import {
   PageComponent,
 } from '@marmicode/shared/ui';
 import { TODAY } from '@marmicode/shared/utils';
+import { getCurrentOffer } from '@marmicode/training/core';
 import {
   formatPrice,
   RequiredKnowledgeCard,
@@ -330,6 +331,7 @@ import {
 
         <mc-workshop-book-bar
           [callToAction]="callToAction"
+          [offer]="offer()"
           [visible]="bookBarVisible()"
           [workshop]="workshop"
         />
@@ -620,18 +622,27 @@ export class WorkshopPage {
     const labels = this.labels();
     return `${duration} ${duration === 1 ? labels.dayLowercase : labels.daysLowercase}`;
   });
+  protected offer = computed(() =>
+    getCurrentOffer({
+      offer: this._requireWorkshop().offer,
+      today: this._today(),
+    }),
+  );
   protected offerLabel = computed(() => {
-    const { offer } = this._requireWorkshop();
+    const offer = this.offer();
     const labels = this.labels();
     switch (offer.type) {
       case 'early-bird':
         return labels.earlyBird;
       case 'last-minute':
         return labels.lastMinute;
+      case 'regular':
+        return undefined;
     }
   });
   protected price = computed(() => {
-    const { offer, language } = this._requireWorkshop();
+    const { language } = this._requireWorkshop();
+    const offer = this.offer();
     return {
       current: formatPrice({ price: offer.price, locale: language }),
       original:

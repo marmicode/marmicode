@@ -109,7 +109,7 @@ import {
           linkLabel="Contact me"
           [link]="{ href: externalLinks.contactFormUrl }"
         >
-          <p>Every workshop can run privately, on your codebase.</p>
+          <p>Every workshop can run privately.</p>
         </mc-cta-band>
 
         <mc-newsletter-band

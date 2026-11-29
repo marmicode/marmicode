@@ -59,18 +59,35 @@ export interface Training {
 
 export type TrainingLanguage = 'en' | 'fr';
 
-export type Offer = EarlyBirdOffer | LastMinuteOffer;
+export type Offer = EarlyBirdOffer | LastMinuteOffer | RegularOffer;
 
 export interface EarlyBirdOffer {
   type: 'early-bird';
   price: number;
   originalPrice: number;
+
+  /**
+   * Last day of the early-bird price, Paris time.
+   * After it, `originalPrice` applies (see `getCurrentOffer`).
+   * Unset: the early bird runs until further notice.
+   */
+  endDate?: IsoDate;
 }
 
 export interface LastMinuteOffer {
   type: 'last-minute';
   price: number;
 }
+
+export interface RegularOffer {
+  type: 'regular';
+  price: number;
+}
+
+/**
+ * Date in `YYYY-MM-DD` format.
+ */
+export type IsoDate = `${number}-${number}-${number}`;
 
 export interface Benefit {
   icon: string;
