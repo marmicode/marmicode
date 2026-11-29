@@ -33,11 +33,11 @@ describe(HomePage.name, () => {
     expect(rows.map(({ date, title }) => ({ date, title }))).toEqual([
       {
         date: 'DEC 01',
-        title: 'Charted Coding : développement assisté par IA sans dérive',
+        title: "Charted Coding : l'Agentic Engineering sans dérive",
       },
       {
         date: 'DEC 08',
-        title: 'Charted Coding: AI-Assisted Development Without the Drift',
+        title: 'Charted Coding: Agentic Engineering Without the Drift',
       },
       { date: 'JAN 05', title: 'Test Angular Pragmatique' },
       { date: 'JAN 12', title: 'Pragmatic Angular Testing' },

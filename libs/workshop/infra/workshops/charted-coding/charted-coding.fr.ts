@@ -4,8 +4,8 @@ import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseFr = createWorkshop({
   id: 'charted-coding-fr',
-  title: 'Charted Coding : développement assisté par IA sans dérive',
-  shortTitle: 'Charted Coding : développement assisté par IA sans dérive',
+  title: "Charted Coding : l'Agentic Engineering sans dérive",
+  shortTitle: "Charted Coding : l'Agentic Engineering sans dérive",
   type: 'full',
   subheading: `Deux jours pour passer d'un développement assisté par IA rapide mais fragile à une approche que vous pourrez tenir dans la durée.
 Cartographier le paysage, tracer une méthode compatible avec votre architecture, puis construire le « harness » qui garde vos agents sur la trajectoire.`,

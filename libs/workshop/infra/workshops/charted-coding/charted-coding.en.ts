@@ -4,8 +4,8 @@ import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseEn = createWorkshop({
   id: 'charted-coding',
-  title: 'Charted Coding: AI-Assisted Development Without the Drift',
-  shortTitle: 'Charted Coding: AI-Assisted Development Without the Drift',
+  title: 'Charted Coding: Agentic Engineering Without the Drift',
+  shortTitle: 'Charted Coding: Agentic Engineering Without the Drift',
   type: 'full',
   subheading: `Two days to move from fast-but-fragile AI coding to approaches you can sustain.
 Map the landscape, chart a method your architecture can live with, then engineer the harness that keeps the agents on course.`,
