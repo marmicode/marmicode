@@ -124,11 +124,12 @@ describe(TrainingListPage.name, () => {
   });
 
   it('explains what a cohort is in a bubble', async () => {
-    const { click, getDialogText } = await mountTrainingListPage();
+    const { getInfoBubble } = await mountTrainingListPage();
 
-    await click("What's a cohort?");
-
-    await expect.poll(() => getDialogText()).toContain('start on the same day');
+    expect(getInfoBubble("What's a cohort?")).toEqual({
+      popover: 'auto',
+      text: expect.stringContaining('start on the same day'),
+    });
   });
 
   it('cards keep their links', async () => {
@@ -212,7 +213,7 @@ async function mountTrainingListPage({
       .map((section) => ({
         id: section.id,
         heading: getAccessibleText(section.querySelector('h2')),
-        description: getTextContent(section.querySelector(':scope > header p')),
+        description: getTextContent(section.querySelector(':scope > header > p')),
         cards: Array.from(section.querySelectorAll('mc-training-tile')).map(
           (card) => ({
             title: getTextContent(card.querySelector('h3')),
@@ -237,20 +238,17 @@ async function mountTrainingListPage({
         ?.click();
       await fixture.whenStable();
     },
-    /* Clicks a button by its accessible name. */
-    async click(name: string) {
-      Array.from(getHost().querySelectorAll('button'))
-        .find(
-          (button) =>
-            (button.getAttribute('aria-label') ?? getAccessibleText(button)) ===
-            name,
-        )
-        ?.click();
-      await fixture.whenStable();
+    /* The popover the button toggles. jsdom doesn't open popovers, so this only checks the wiring. */
+    getInfoBubble(name: string) {
+      const button = getHost().querySelector(`button[aria-label="${name}"]`);
+      const bubble = document.getElementById(
+        button?.getAttribute('popovertarget') ?? '',
+      );
+      return {
+        popover: bubble?.getAttribute('popover') === '' ? 'auto' : null,
+        text: getTextContent(bubble),
+      };
     },
-    /* The bubble renders in an overlay, outside the page. */
-    getDialogText: () =>
-      getTextContent(document.querySelector('[role="dialog"]')),
     getGroups,
     getLanguageSwitch: () => {
       const link = getHost().querySelector('a.language-switch');

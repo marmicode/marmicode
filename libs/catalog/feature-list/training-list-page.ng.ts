@@ -233,7 +233,7 @@ import {
         margin-right: 8px;
       }
 
-      p {
+      > p {
         max-width: 70ch;
         margin: 0;
         color: var(--mc-dark-muted);

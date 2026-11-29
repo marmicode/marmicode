@@ -1,37 +1,24 @@
-import {
-  CdkConnectedOverlay,
-  CdkOverlayOrigin,
-  ConnectedPosition,
-} from '@angular/cdk/overlay';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  input,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 let nextId = 0;
 
 /**
  * A discreet "i" button that opens a bubble with a title and the projected content.
- * Closes on outside click and Escape.
+ *
+ * Built on the native popover API, so it works as soon as the HTML is there
+ * (even before hydration), and the browser handles light dismiss, Escape and the expanded state.
+ * Anchored under the button where CSS anchor positioning is supported,
+ * centered in the viewport otherwise.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-info-bubble',
-  imports: [CdkConnectedOverlay, CdkOverlayOrigin],
   template: `
     <button
-      #button
-      #origin="cdkOverlayOrigin"
-      cdkOverlayOrigin
       type="button"
       [attr.aria-label]="title()"
-      [attr.aria-controls]="bubbleId"
-      [attr.aria-expanded]="isOpen()"
-      (click)="isOpen.set(!isOpen())"
+      [attr.popovertarget]="bubbleId"
+      [style.anchor-name]="anchorName"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="9" />
@@ -40,27 +27,17 @@ let nextId = 0;
       </svg>
     </button>
 
-    <ng-template
-      cdkConnectedOverlay
-      [cdkConnectedOverlayOrigin]="origin"
-      [cdkConnectedOverlayOpen]="isOpen()"
-      [cdkConnectedOverlayPositions]="positions"
-      [cdkConnectedOverlayPush]="true"
-      [cdkConnectedOverlayViewportMargin]="16"
-      (overlayOutsideClick)="closeOnOutsideClick($event)"
-      (overlayKeydown)="closeOnEscape($event)"
-      (detach)="isOpen.set(false)"
+    <div
+      class="bubble"
+      popover
+      role="dialog"
+      [attr.aria-labelledby]="titleId"
+      [id]="bubbleId"
+      [style.position-anchor]="anchorName"
     >
-      <div
-        class="bubble"
-        role="dialog"
-        [attr.aria-labelledby]="titleId"
-        [id]="bubbleId"
-      >
-        <h4 [id]="titleId">{{ title() }}</h4>
-        <ng-content />
-      </div>
-    </ng-template>
+      <h4 [id]="titleId">{{ title() }}</h4>
+      <ng-content />
+    </div>
   `,
   styles: `
     :host {
@@ -84,7 +61,7 @@ let nextId = 0;
     }
 
     button:hover,
-    button[aria-expanded='true'] {
+    button:has(+ .bubble:popover-open) {
       background: rgba(255, 255, 255, 0.06);
       color: var(--mc-dark-text);
     }
@@ -110,6 +87,7 @@ let nextId = 0;
     .bubble {
       width: min(360px, calc(100vw - 32px));
       box-sizing: border-box;
+      margin: auto;
       padding: 16px 18px;
       border: 1px solid var(--mc-dark-line-strong);
       border-radius: 14px;
@@ -119,6 +97,33 @@ let nextId = 0;
       font-family: var(--mc-font-sans);
       font-size: 15px;
       line-height: 1.5;
+    }
+
+    .bubble::backdrop {
+      background: transparent;
+    }
+
+    /* Under the button, flipped when there is no room. */
+    @supports (position-area: bottom) {
+      .bubble {
+        inset: auto;
+        margin: 6px 0;
+        position-area: bottom span-right;
+        position-try-fallbacks:
+          bottom span-left,
+          top span-right,
+          top span-left;
+      }
+
+      /* Too narrow to fit next to the button: full width, with a gutter. */
+      @media (max-width: 720px) {
+        .bubble {
+          width: auto;
+          margin: 6px 16px;
+          position-area: bottom span-all;
+          position-try-fallbacks: top span-all;
+        }
+      }
     }
 
     h4 {
@@ -141,44 +146,7 @@ export class InfoBubble {
   /** The bubble's heading, also the button's accessible name. */
   title = input.required<string>();
 
-  protected readonly isOpen = signal(false);
   protected readonly bubbleId = `mc-info-bubble-${nextId++}`;
   protected readonly titleId = `${this.bubbleId}-title`;
-  protected readonly positions: ConnectedPosition[] = [
-    {
-      originX: 'start',
-      originY: 'bottom',
-      overlayX: 'start',
-      overlayY: 'top',
-      offsetY: 6,
-    },
-    {
-      originX: 'start',
-      originY: 'top',
-      overlayX: 'start',
-      overlayY: 'bottom',
-      offsetY: -6,
-    },
-  ];
-
-  private readonly _button =
-    viewChild.required<ElementRef<HTMLButtonElement>>('button');
-
-  /**
-   * Clicking the button toggles the bubble on its own,
-   * so it must not count as an outside click that closes it first.
-   */
-  protected closeOnOutsideClick(event: MouseEvent) {
-    const target = event.target as Node | null;
-    if (!this._button().nativeElement.contains(target)) {
-      this.isOpen.set(false);
-    }
-  }
-
-  protected closeOnEscape(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      this.isOpen.set(false);
-      this._button().nativeElement.focus();
-    }
-  }
+  protected readonly anchorName = `--${this.bubbleId}`;
 }
