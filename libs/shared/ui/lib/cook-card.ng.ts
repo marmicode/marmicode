@@ -10,10 +10,12 @@ import { cookPicture } from './cook-picture';
   template: `
     <div class="banner">
       <img
-        [src]="cookPictureUri"
+        [alt]="cookPicture.alt"
+        [src]="cookPicture.uri"
+        [srcset]="cookPicture.srcset"
         class="banner-picture"
-        [alt]="cookPictureAlt"
         height="400"
+        sizes="(max-width: 760px) calc(100vw - 88px), 300px"
       />
       <div>
         <span class="mc-eyebrow">// the cook</span>
@@ -148,6 +150,5 @@ import { cookPicture } from './cook-picture';
   `,
 })
 export class CookCard {
-  cookPictureUri = cookPicture.uri;
-  cookPictureAlt = cookPicture.alt;
+  protected readonly cookPicture = cookPicture;
 }

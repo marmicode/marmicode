@@ -197,6 +197,10 @@ async function loadCards(): Promise<Card[]> {
   const { COACHING: coaching } = await importTs<{ COACHING: CoachingData }>(
     coachingPath,
   );
+  /* The coaching page shows the cook portrait. */
+  const { cookPicture } = await importTs<{ cookPicture: { uri: string } }>(
+    'libs/shared/ui/lib/cook-picture.ts',
+  );
   cards.push({
     kind: 'picture',
     id: 'coaching',
@@ -205,7 +209,7 @@ async function loadCards(): Promise<Card[]> {
     eyebrow: LABELS.en.coaching,
     title: coaching.title,
     subtitle: coaching.shareSubtitle,
-    picturePath: coaching.heroPictureUri,
+    picturePath: cookPicture.uri,
   });
 
   /* Default card for pages without a picture. */
@@ -233,7 +237,6 @@ interface CohortData {
 interface CoachingData {
   title: string;
   shareSubtitle: string;
-  heroPictureUri: string;
 }
 
 /**
