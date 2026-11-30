@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { PlatformInfo } from '@marmicode/shared/infra';
+import defaultShareImageUri from './default-share-image.og.jpg';
 import { HtmlAdapter } from './html-adapter';
 
 export interface BasicPageInfo {
@@ -18,7 +19,19 @@ export interface BasicPageInfo {
    */
   path?: string;
   language?: string;
+  /**
+   * The page's picture.
+   * Used as `og:image` when `shareImageUri` is not set,
+   * but it might be in a format that some apps can't preview (e.g. WebP on LinkedIn).
+   */
   pictureUri?: string;
+  /**
+   * A 1200×630 JPG or PNG share card, used as `og:image` and `twitter:image`.
+   * Falls back to `pictureUri`, then to the default Marmicode share card.
+   *
+   * Cf. `nx run marmicode:og-images`.
+   */
+  shareImageUri?: string;
   title?: string;
 }
 
@@ -45,6 +58,14 @@ export function createArticlePageInfo(
 }
 
 export type PageInfo = BasicPageInfo | ArticlePageInfo;
+
+/**
+ * Open Graph locales by language.
+ */
+const LOCALES: Record<string, string> = {
+  en: 'en_US',
+  fr: 'fr_FR',
+};
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -109,6 +130,8 @@ export class PageComponent {
   private _titleService = inject(Title);
   private _defaultLanguage = 'en';
   private _defaultTitle = 'Marmicode';
+  private _defaultShareImageAlt = 'Marmicode: Trust, baked in.';
+  private _defaultTwitterCreator = 'yjaaidi';
   private _platformInfo = inject(PlatformInfo);
 
   constructor() {
@@ -182,26 +205,57 @@ export class PageComponent {
   }
 
   private _infoToMetaTags(info: PageInfo): MetaDefinition[] {
-    const baseTags: Array<{
+    const title = this._infoToTitle(info);
+    const image = this._infoToShareImage(info);
+    const isArticle = 'type' in info && info.type === 'article';
+    const author = isArticle ? info.author : undefined;
+    const twitter = author?.twitter;
+
+    const tags: Array<{
       name?: string;
       property?: string;
       content?: string | null;
     }> = [
       { name: 'description', content: info.description },
+      { property: 'og:type', content: isArticle ? 'article' : 'website' },
+      { property: 'og:title', content: title },
       { property: 'og:description', content: info.description },
       {
-        property: 'og:image',
-        content: info.pictureUri ? this._pathToUrl(info.pictureUri) : null,
+        property: 'og:url',
+        content: info.path ? this._pathToUrl(info.path) : null,
       },
-      { property: 'twitter:card', content: 'summary_large_image' },
-      { property: 'twitter:description', content: info.description },
-      { property: 'twitter:title', content: this._infoToTitle(info) },
+      {
+        property: 'og:locale',
+        content: this._languageToLocale(info.language),
+      },
+      ...(info.alternates ?? [])
+        /* Alternates can include the page itself (cf. hreflang). */
+        .filter(
+          (alternate) =>
+            alternate.language !== (info.language ?? this._defaultLanguage),
+        )
+        .map((alternate) => ({
+          property: 'og:locale:alternate',
+          content: this._languageToLocale(alternate.language),
+        })),
+      { property: 'og:image', content: image.url },
+      { property: 'og:image:width', content: image.size?.width },
+      { property: 'og:image:height', content: image.size?.height },
+      { property: 'og:image:alt', content: image.alt },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: info.description },
+      { name: 'twitter:image', content: image.url },
+      { name: 'twitter:image:alt', content: image.alt },
+      {
+        name: 'twitter:creator',
+        content: `@${twitter ?? this._defaultTwitterCreator}`,
+      },
     ];
-    if ('type' in info && info.type === 'article') {
-      const twitter = info.author?.twitter;
-      baseTags.push(
-        { name: 'author', content: info.author?.name },
-        { property: 'og:type', content: info.type },
+
+    if (isArticle) {
+      tags.push(
+        { name: 'author', content: author?.name },
         {
           property: 'article:published_time',
           content: info.publishedAt?.toISOString(),
@@ -210,13 +264,45 @@ export class PageComponent {
           property: 'article:author',
           content: twitter ? `https://twitter.com/${twitter}` : null,
         },
-        {
-          property: 'twitter:creator',
-          content: twitter ? `@${twitter}` : null,
-        },
       );
     }
-    return baseTags.filter((tag): tag is MetaDefinition => tag.content != null);
+
+    return tags.filter((tag): tag is MetaDefinition => tag.content != null);
+  }
+
+  private _infoToShareImage(info: PageInfo): {
+    url: string;
+    alt: string;
+    size?: { width: string; height: string };
+  } {
+    /* Share images and the default share card are 1200×630,
+     * while we don't know the size of the page's picture. */
+    const shareCardSize = { width: '1200', height: '630' };
+
+    if (info.shareImageUri) {
+      return {
+        url: this._pathToUrl(info.shareImageUri),
+        alt: info.title ?? this._defaultShareImageAlt,
+        size: shareCardSize,
+      };
+    }
+
+    if (info.pictureUri) {
+      return {
+        url: this._pathToUrl(info.pictureUri),
+        alt: info.title ?? this._defaultShareImageAlt,
+      };
+    }
+
+    return {
+      url: this._pathToUrl(defaultShareImageUri),
+      alt: this._defaultShareImageAlt,
+      size: shareCardSize,
+    };
+  }
+
+  private _languageToLocale(language = this._defaultLanguage) {
+    return LOCALES[language] ?? language;
   }
 
   private _pathToUrl(path: string) {
