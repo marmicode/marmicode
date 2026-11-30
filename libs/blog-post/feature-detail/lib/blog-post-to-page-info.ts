@@ -2,13 +2,7 @@ import { BlogPost } from '@marmicode/blog-post/ui';
 import { blogPostDetailRouterHelper } from '@marmicode/shared/router-helpers';
 import { createArticlePageInfo } from '@marmicode/shared/ui';
 
-export function blogPostToPageInfo({
-  blogPost,
-  slug,
-}: {
-  blogPost: BlogPost;
-  slug: string;
-}) {
+export function blogPostToPageInfo(blogPost: BlogPost) {
   /* Contentful can't convert some formats (e.g. AVIF) to JPG,
    * so we fall back to the default share card for these. */
   const pictureUri =
@@ -20,7 +14,7 @@ export function blogPostToPageInfo({
   return createArticlePageInfo({
     author: blogPost.author,
     description: blogPost.summary,
-    path: blogPostDetailRouterHelper.blogPostDetailUrl(slug),
+    path: blogPostDetailRouterHelper.blogPostDetailUrl(blogPost.slug),
     pictureUri,
     shareImageUri: pictureUri
       ? toContentfulShareImageUri(pictureUri)

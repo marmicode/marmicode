@@ -117,6 +117,8 @@ export class BlogPostRepository {
           const isYounes = resource.author!.twitter === YOUNES.twitter;
           return createBlogPost({
             id: resource.sys.id,
+            /* The query filters on the slug. */
+            slug: blogPostSlug,
             author: {
               name: resource.author!.name!,
               pictureUri: isYounes

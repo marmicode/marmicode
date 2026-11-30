@@ -8,7 +8,7 @@ describe(blogPostToPageInfo, () => {
       'https://images.ctfassets.net/space/burger.png',
     );
 
-    expect(blogPostToPageInfo({ blogPost, slug: 'burger' })).toEqual({
+    expect(blogPostToPageInfo(blogPost)).toEqual({
       type: 'article',
       author: {
         name: 'Younes Jaaidi',
@@ -29,7 +29,7 @@ describe(blogPostToPageInfo, () => {
       'https://images.ctfassets.net/space/octopus.avif',
     );
 
-    expect(blogPostToPageInfo({ blogPost, slug: 'octopus' })).toMatchObject({
+    expect(blogPostToPageInfo(blogPost)).toMatchObject({
       pictureUri: undefined,
       shareImageUri: undefined,
     });
@@ -38,7 +38,7 @@ describe(blogPostToPageInfo, () => {
   it('uses no share image when blog post has no picture', () => {
     const blogPost = createBlogPostWithPicture(undefined);
 
-    expect(blogPostToPageInfo({ blogPost, slug: 'burger' })).toMatchObject({
+    expect(blogPostToPageInfo(blogPost)).toMatchObject({
       pictureUri: undefined,
       shareImageUri: undefined,
     });
@@ -48,6 +48,7 @@ describe(blogPostToPageInfo, () => {
 function createBlogPostWithPicture(pictureUri: string | undefined) {
   return createBlogPost({
     id: 'blog-post-id',
+    slug: 'burger',
     author: {
       name: 'Younes Jaaidi',
       pictureUri: null,

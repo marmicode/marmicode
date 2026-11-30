@@ -62,6 +62,7 @@ describe('BlogPostRepository', () => {
     expect(blogPost).toEqual(
       expect.objectContaining({
         id: '62vt3ifOPzuBOv31JzHdMd',
+        slug: 'end-to-end-http-request-cancelation-with-rxjs-and-nestjs',
         author: {
           name: 'Younes Jaaidi',
           pictureUri: cookPicture.avatarUri,

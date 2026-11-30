@@ -14,6 +14,21 @@ import { BlogPostDetailPageComponent } from './blog-post-detail-page.component';
 import { BlogPostRepository } from './blog-post-repository.service';
 
 describe(BlogPostDetailPageComponent.name, () => {
+  it('shares the post with its own url and title', async () => {
+    const { getMetaContent } = await mountBlogPostDetailPage({
+      slug: CURRENT_POST.slug,
+      resources: [NOV_2024_ARTICLE, CURRENT_POST],
+    });
+
+    expect({
+      url: getMetaContent('og:url'),
+      title: getMetaContent('og:title'),
+    }).toEqual({
+      url: 'https://marmicode.io/blog/managing-rxjs-traffic-with-signals-and-suspensify',
+      title: 'Managing RxJS Traffic with Signals and Suspensify | Marmicode',
+    });
+  });
+
   it('keep cooking excludes the current post', async () => {
     const { getKeepCookingTitles } = await mountBlogPostDetailPage({
       slug: CURRENT_POST.slug,
@@ -184,6 +199,11 @@ async function mountBlogPostDetailPage({
   const element: HTMLElement = harness.routeNativeElement!;
 
   return {
+    getMetaContent(property: string) {
+      return document.head
+        .querySelector(`meta[property="${property}"]`)
+        ?.getAttribute('content');
+    },
     getKeepCookingTitles() {
       return Array.from(element.querySelectorAll('mc-resource-row h3')).map(
         (title) => title.textContent?.trim(),

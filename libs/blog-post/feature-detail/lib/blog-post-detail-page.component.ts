@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Analytics, logEvent } from '@angular/fire/analytics';
 import { ActivatedRoute } from '@angular/router';
 import { BlogPostArticle } from '@marmicode/blog-post/ui';
@@ -17,8 +23,6 @@ import {
   shareReplayWithRefCount,
   TransferStateHelper,
 } from '@marmicode/shared/utils';
-import { PushPipe } from '@rx-angular/template/push';
-import { combineLatest } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { BlogPostRepository } from './blog-post-repository.service';
 import { blogPostToPageInfo } from './blog-post-to-page-info';
@@ -27,7 +31,7 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-blog-post-detail-page',
   template: `
-    <mc-page [info]="pageInfo$ | push">
+    <mc-page [info]="pageInfo()">
       <mc-suspense [data$]="blogPost$">
         <ng-template #data let-blogPost>
           <mc-blog-post-article
@@ -107,7 +111,6 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
     BlogPostArticle,
     NewsletterBand,
     PageComponent,
-    PushPipe,
     ResourceRow,
     SuspenseComponent,
   ],
@@ -151,9 +154,14 @@ export class BlogPostDetailPageComponent {
     ),
   );
 
-  pageInfo$ = combineLatest([this.blogPost$, this._blogPostSlug$]).pipe(
-    map(([blogPost, slug]) => blogPostToPageInfo({ blogPost, slug })),
-  );
+  private _blogPost = toSignal(this.blogPost$);
+
+  /* Derived from the post only, so the path (canonical & og:url) and the metadata
+   * always describe the same post, even while the next one is loading. */
+  protected readonly pageInfo = computed(() => {
+    const blogPost = this._blogPost();
+    return blogPost ? blogPostToPageInfo(blogPost) : undefined;
+  });
 
   /** GA4's recommended `share` event, so we can tell whether anyone copies links. */
   protected trackLinkCopy() {
