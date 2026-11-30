@@ -13,6 +13,10 @@ export interface CoachingOffering {
    * 1200×630 JPG share card (og:image), generated with `nx run marmicode:og-images`.
    */
   shareImageUri: string;
+  /**
+   * One line shown under the title on the share card (must fit on one line).
+   */
+  shareSubtitle: string;
   philosophyContent: string;
   /** `end` is highlighted. */
   philosophyTitle: { start: string; end: string };
@@ -32,6 +36,7 @@ export const COACHING: CoachingOffering = {
   priceLabel: 'Starting at €2500 / month',
   heroPictureUri,
   shareImageUri,
+  shareSubtitle: 'Let your agents ship faster without losing trust.',
   benefits: [
     {
       headline: 'Deep-dive session',

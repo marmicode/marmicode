@@ -14,6 +14,7 @@ Construisez des tests qui résistent au refactoring, aux migrations et au dével
     "Younes en tablier tenant une marmite violette portant le logo Playwright et une coche verte, débordante d'un robot et du logo Testronaut dans un décor de cuisine.",
   pictureUri,
   shareImageUri,
+  shareSubtitle: "Une stratégie de test UI pour l'ère agentique.",
   thumbnailUri,
   duration: 3,
   location: 'online',

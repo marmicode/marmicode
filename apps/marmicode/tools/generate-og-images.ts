@@ -45,9 +45,9 @@ interface PictureCard {
   eyebrow: string;
   title: string;
   /**
-   * The first candidate that fits on one line is used, the card has no subtitle otherwise.
+   * Must fit on one line: the script fails otherwise.
    */
-  subtitleCandidates: string[];
+  subtitle: string;
   picturePath: string;
 }
 
@@ -66,7 +66,6 @@ const LABELS = {
     cohort: 'Cohort',
     weeks: (n: number) => (n === 1 ? '1 week' : `${n} weeks`),
     coaching: 'Coaching',
-    byline: 'with Younes Jaaidi · Angular GDE · Nx Champion',
   },
   fr: {
     workshop: 'Formation',
@@ -74,7 +73,6 @@ const LABELS = {
     cohort: 'Cohorte',
     weeks: (n: number) => (n === 1 ? '1 semaine' : `${n} semaines`),
     coaching: 'Coaching',
-    byline: 'avec Younes Jaaidi · Angular GDE · Nx Champion',
   },
 } satisfies Record<Language, unknown>;
 
@@ -157,19 +155,14 @@ async function loadCards(): Promise<Card[]> {
     const workshop = Object.values(module)[0];
     const language = workshop.language;
     const labels = LABELS[language];
-    const { title, subtitle } = splitTitle(workshop.shortTitle);
     cards.push({
       kind: 'picture',
       id: basename(path, '.ts'),
       outPath: join(WORKSPACE_ROOT, path.replace(/\.ts$/, '.og.jpg')),
       language,
       eyebrow: `${labels.workshop} · ${labels.days(workshop.duration)}`,
-      title,
-      subtitleCandidates: compact([
-        subtitle,
-        firstSentence(workshop.subheading),
-        labels.byline,
-      ]),
+      title: titleBeforeColon(workshop.shortTitle),
+      subtitle: workshop.shareSubtitle,
       picturePath: workshop.pictureUri,
     });
   }
@@ -181,15 +174,14 @@ async function loadCards(): Promise<Card[]> {
   }>(cohortPath);
   {
     const labels = LABELS[cohort.language];
-    const { title, subtitle } = splitTitle(cohort.title);
     cards.push({
       kind: 'picture',
       id: basename(cohortPath, '.ts'),
       outPath: join(WORKSPACE_ROOT, cohortPath.replace(/\.ts$/, '.og.jpg')),
       language: cohort.language,
       eyebrow: `${labels.cohort} · ${labels.weeks(cohort.schedule.weeks.length)}`,
-      title,
-      subtitleCandidates: compact([subtitle, labels.byline]),
+      title: titleBeforeColon(cohort.title),
+      subtitle: cohort.shareSubtitle,
       picturePath: cohort.pictureUri,
     });
   }
@@ -206,10 +198,7 @@ async function loadCards(): Promise<Card[]> {
     language: 'en',
     eyebrow: LABELS.en.coaching,
     title: coaching.title,
-    subtitleCandidates: compact([
-      firstSentence(coaching.description),
-      LABELS.en.byline,
-    ]),
+    subtitle: coaching.shareSubtitle,
     picturePath: coaching.heroPictureUri,
   });
 
@@ -222,7 +211,7 @@ async function loadCards(): Promise<Card[]> {
 interface WorkshopData {
   language: Language;
   shortTitle: string;
-  subheading: string;
+  shareSubtitle: string;
   duration: number;
   pictureUri: string;
 }
@@ -230,13 +219,14 @@ interface WorkshopData {
 interface CohortData {
   language: Language;
   title: string;
+  shareSubtitle: string;
   pictureUri: string;
   schedule: { weeks: unknown[] };
 }
 
 interface CoachingData {
   title: string;
-  description: string;
+  shareSubtitle: string;
   heroPictureUri: string;
 }
 
@@ -267,30 +257,11 @@ async function importTs<T>(path: string): Promise<T> {
 }
 
 /**
- * "Charted Coding: Agentic Engineering Without the Drift" → title + subtitle.
+ * Long titles don't fit on the card: "Charted Coding: Agentic Engineering Without the Drift" → "Charted Coding".
  * Also handles the French typography: "Agentic Angular : mijoter des agents…".
  */
-function splitTitle(text: string): { title: string; subtitle?: string } {
-  const match = text.match(/^(.+?)\s?:\s(.+)$/);
-  if (match == null) {
-    return { title: text };
-  }
-  const [, title, subtitle] = match;
-  return {
-    title,
-    subtitle: subtitle.charAt(0).toUpperCase() + subtitle.slice(1),
-  };
-}
-
-function firstSentence(text: string): string | undefined {
-  return text
-    .trim()
-    .split('\n')[0]
-    .match(/^.+?[.!?](?=\s|$)/)?.[0];
-}
-
-function compact<T>(items: Array<T | undefined>): T[] {
-  return items.filter((item): item is T => item != null);
+function titleBeforeColon(text: string): string {
+  return text.match(/^(.+?)\s?:\s/)?.[1] ?? text;
 }
 
 /*
@@ -339,12 +310,7 @@ function renderPictureBody({
     <div class="copy">
       <p class="eyebrow">${escapeHtml(card.eyebrow)}</p>
       <h1 class="title" data-fit-title>${escapeHtml(card.title)}</h1>
-      ${card.subtitleCandidates
-        .map(
-          (subtitle) =>
-            `<p class="subtitle" data-subtitle-candidate>${escapeHtml(subtitle)}</p>`,
-        )
-        .join('')}
+      <p class="subtitle" data-fit-subtitle>${escapeHtml(card.subtitle)}</p>
     </div>
     ${renderBrand(logoUri)}
   </section>
@@ -602,7 +568,7 @@ main {
 /**
  * Runs in the page:
  * - shrinks the title from 68px to 60px until it fits in 3 lines (fails otherwise, as we never truncate),
- * - keeps the first subtitle candidate that fits on one line.
+ * - checks that the subtitle fits on one line (fails otherwise).
  */
 const FIT_SCRIPT = `
 (async () => {
@@ -636,13 +602,9 @@ const FIT_SCRIPT = `
       }
     }
 
-    let subtitleFound = false;
-    for (const subtitle of document.querySelectorAll('[data-subtitle-candidate]')) {
-      if (!subtitleFound && subtitle.scrollWidth <= subtitle.clientWidth) {
-        subtitleFound = true;
-      } else {
-        subtitle.remove();
-      }
+    const subtitle = document.querySelector('[data-fit-subtitle]');
+    if (subtitle && subtitle.scrollWidth > subtitle.clientWidth) {
+      throw new Error('Subtitle does not fit on one line: ' + subtitle.textContent);
     }
   } catch (error) {
     window.__error = String(error);

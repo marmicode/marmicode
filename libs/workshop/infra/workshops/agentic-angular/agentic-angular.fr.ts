@@ -14,6 +14,7 @@ Generative UI, human-in-the-loop, sécurité, auth — et un arbre de décision 
     "Métaphore visuelle de l'intégration d'agents IA dans les apps Angular : une cocotte contenant le logo Angular, avec AG-UI, A2UI, Mastra et TanStack qui y tombent comme des ingrédients.",
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Mijoter des agents IA sans se brûler',
   thumbnailUri,
   duration: 3,
   location: 'online',

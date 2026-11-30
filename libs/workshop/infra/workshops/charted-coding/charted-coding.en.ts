@@ -14,6 +14,7 @@ Map the landscape, chart a method your architecture can live with, then engineer
     'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, Cursor, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Agentic Engineering Without the Drift',
   thumbnailUri,
   duration: 2,
   location: 'online',

@@ -14,6 +14,7 @@ Fake the LLM where you can, eval what's left, and know exactly what each eval co
     'Visual metaphor for testing AI-powered Angular apps: a cooking pot holding the Angular logo and a green check, with AG-UI, Vitest, A2UI, promptfoo, and Mastra going in as ingredients.',
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'A Testing and Eval Strategy',
   thumbnailUri,
   duration: 3,
   location: 'online',

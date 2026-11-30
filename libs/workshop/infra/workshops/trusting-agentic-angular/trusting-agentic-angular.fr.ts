@@ -14,6 +14,7 @@ Faker le LLM là où c'est possible, evaluer le reste, et savoir exactement ce q
     "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, promptfoo et Mastra qui y tombent comme des ingrédients.",
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Tests et évals pour des agents IA fiables',
   thumbnailUri,
   duration: 3,
   location: 'online',

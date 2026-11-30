@@ -101,6 +101,7 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
   },
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Test-First Agentic Engineering for Angular',
   pictureAltText:
     'The instructor in a kitchen apron, holding a cooking pot with the Angular logo between a compass and a green check, with Vitest, Claude Code, Cursor, GitHub Copilot and a loop arrow going in as ingredients.',
   offer: {

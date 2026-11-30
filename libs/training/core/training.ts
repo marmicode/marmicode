@@ -37,6 +37,11 @@ export interface Training {
    */
   shareImageUri: string;
 
+  /**
+   * One line shown under the title on the share card (must fit on one line).
+   */
+  shareSubtitle: string;
+
   offer: Offer;
 
   /**

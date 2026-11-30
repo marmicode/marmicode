@@ -14,6 +14,7 @@ Learn to build tests that survive refactors, migrations, and AI-assisted develop
     'Younes in apron holding a purple cooking pot with the Playwright logo and a green check on it, overflowing with a robot and the Testronaut logo in a kitchen setting.',
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'A UI testing strategy for the agentic era.',
   thumbnailUri,
   duration: 3,
   location: 'online',

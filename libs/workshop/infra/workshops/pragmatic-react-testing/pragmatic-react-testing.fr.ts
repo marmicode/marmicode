@@ -13,6 +13,7 @@ export const pragmaticReactTestingFullCourseFr = createWorkshop({
     'Younes en tablier tenant une marmite violette débordante de logos React, Vitest, Playwright et Testronaut dans un décor de cuisine.',
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Du chaos à une stratégie bien assaisonnée.',
   thumbnailUri,
   duration: 3,
   location: 'online',

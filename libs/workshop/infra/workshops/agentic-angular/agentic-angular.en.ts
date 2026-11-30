@@ -14,6 +14,7 @@ Generative UI, human-in-the-loop, security, auth — and a takeaway decision tre
     'Visual metaphor for baking AI agents into Angular apps: a cooking pot holding the Angular logo, with AG-UI, A2UI, Mastra, and TanStack going in as ingredients.',
   pictureUri,
   shareImageUri,
+  shareSubtitle: 'Baking Safe AI Agents Into Your Apps',
   thumbnailUri,
   duration: 3,
   location: 'online',
