@@ -32,6 +32,16 @@ export interface Training {
   pictureAltText: string;
   pictureUri: string;
 
+  /**
+   * 1200×630 JPG share card (og:image), generated with `nx run marmicode:og-images`.
+   */
+  shareImageUri: string;
+
+  /**
+   * One line shown under the title on the share card (must fit on one line).
+   */
+  shareSubtitle: string;
+
   offer: Offer;
 
   /**

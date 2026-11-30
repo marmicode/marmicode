@@ -153,6 +153,7 @@ Second.`,
 
 const BLOG_POST: BlogPost = createBlogPost({
   id: 'angular-template-code-coverage',
+  slug: 'angular-template-code-coverage-and-future-proof-testing',
   author: {
     name: 'Younes Jaaidi',
     pictureUri: 'https://picture.url/younes',

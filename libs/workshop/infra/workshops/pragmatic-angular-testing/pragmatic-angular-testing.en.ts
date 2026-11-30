@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-angular-testing.webp';
+import shareImageUri from './pragmatic-angular-testing.en.og.jpg';
 import thumbnailUri from './pragmatic-angular-testing-thumbnail.webp';
 
 export const pragmaticAngularTestingFullCourseEn = createWorkshop({
@@ -13,6 +14,8 @@ And a suite that survives refactors, migrations, and deadlines.`,
   pictureAltText:
     'Younes in apron holding a purple cooking pot overflowing with Angular, Vitest, Playwright, and Testronaut logos in a kitchen setting.',
   pictureUri,
+  shareImageUri,
+  shareSubtitle: 'A safety net for your team and your agents.',
   thumbnailUri,
   duration: 3,
   location: 'online',

@@ -4,6 +4,7 @@ import {
 } from '@marmicode/shared/router-helpers';
 import { createCohort } from './cohort';
 import pictureUri from './from-drift-to-trust-for-angular.webp';
+import shareImageUri from './from-drift-to-trust-for-angular.og.jpg';
 
 /**
  * The six weeks of the cohort: the schedule and the agenda are both derived from them.
@@ -99,6 +100,8 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
     },
   },
   pictureUri,
+  shareImageUri,
+  shareSubtitle: 'Test-First Agentic Engineering for Angular',
   pictureAltText:
     'The instructor in a kitchen apron, holding a cooking pot with the Angular logo between a compass and a green check, with Vitest, Claude Code, Cursor, GitHub Copilot and a loop arrow going in as ingredients.',
   offer: {

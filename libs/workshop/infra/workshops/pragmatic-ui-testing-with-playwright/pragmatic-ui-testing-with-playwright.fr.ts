@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-ui-testing-with-playwright.webp';
+import shareImageUri from './pragmatic-ui-testing-with-playwright.fr.og.jpg';
 import thumbnailUri from './pragmatic-ui-testing-with-playwright-thumbnail.webp';
 
 export const pragmaticUiTestingWithPlaywrightFullCourseFr = createWorkshop({
@@ -7,11 +8,13 @@ export const pragmaticUiTestingWithPlaywrightFullCourseFr = createWorkshop({
   title: 'Formation Testing UI Pragmatique avec Playwright',
   shortTitle: 'Testing UI Pragmatique avec Playwright',
   type: 'full',
-  subheading: `Trois jours pour transformer le chaos des tests UI en une stratégie Playwright bien assaisonnée.
-Construisez des tests qui résistent au refactoring, aux migrations et au développement assisté par IA.`,
+  subheading: `Trois jours pour transformer le chaos des tests UI en une stratégie bien assaisonnée avec Playwright.
+Construisez des tests qui résistent au refactoring, aux migrations et à l'agentic engineering.`,
   pictureAltText:
     "Younes en tablier tenant une marmite violette portant le logo Playwright et une coche verte, débordante d'un robot et du logo Testronaut dans un décor de cuisine.",
   pictureUri,
+  shareImageUri,
+  shareSubtitle: "Une stratégie de test UI pour l'ère agentique.",
   thumbnailUri,
   duration: 3,
   location: 'online',
@@ -77,7 +80,7 @@ Petit groupe, beaucoup de pratique, et du coaching direct pour appliquer chaque 
     },
     {
       icon: 'smart_toy',
-      title: 'Tests assistés par IA',
+      title: 'Tests agentiques',
       description:
         'Connectez Playwright à votre agent IA pour la reproduction, la spécification et la correction de bugs.',
     },
@@ -109,7 +112,7 @@ Petit groupe, beaucoup de pratique, et du coaching direct pour appliquer chaque 
     {
       question: "À qui s'adresse cette formation ?",
       answer:
-        'Aux développeurs web (Angular, React, Vue ou sans framework) souhaitant écrire des tests UI efficaces, lisibles et rentables. Aux lead developers et tech leads en charge de cadrer la stratégie de testing au sein de leur équipe. Aux architectes et CTOs cherchant à industrialiser le testing frontend sans sacrifier la vélocité de livraison. Aux équipes confrontées à des tests fragiles ou ingérables et cherchant une approche structurée, scalable et adaptée au développement assisté par IA.',
+        "Aux développeurs web (Angular, React, Vue ou sans framework) souhaitant écrire des tests UI efficaces, lisibles et rentables. Aux lead developers et tech leads en charge de cadrer la stratégie de testing au sein de leur équipe. Aux architectes et CTOs cherchant à industrialiser le testing frontend sans sacrifier la vélocité de livraison. Aux équipes confrontées à des tests fragiles ou ingérables et cherchant une approche structurée, scalable et adaptée à l'agentic engineering.",
     },
     {
       question: 'Quel niveau est requis ?',
@@ -166,7 +169,7 @@ Petit groupe, beaucoup de pratique, et du coaching direct pour appliquer chaque 
           'Debuggabilité.',
           'Retry-ability.',
           'Cohérence et stabilité.',
-          'AI-Assisted Testing.',
+          'Agentic Testing.',
         ],
       },
       {
@@ -315,7 +318,7 @@ Petit groupe, beaucoup de pratique, et du coaching direct pour appliquer chaque 
         ],
       },
       {
-        title: '👨🏻‍🏫 AI-Assisted Testing',
+        title: '👨🏻‍🏫 Agentic Testing',
         items: [
           "`playwright-cli` vs Playwright MCP : que choisir pour permettre à votre agent IA d'utiliser Playwright.",
           "Screencast annoté : faire produire à l'agent une vidéo de preuve, avec annotations des éléments observés sur la page.",
@@ -323,7 +326,7 @@ Petit groupe, beaucoup de pratique, et du coaching direct pour appliquer chaque 
         ],
       },
       {
-        title: '💻 Exercices pratiques : AI-Assisted Testing',
+        title: '💻 Exercices pratiques : Agentic Testing',
         items: [
           "Faire reproduire un bug par l'agent et générer un screencast annoté qui l'explique.",
           'Faire générer un test qui échoue à partir de cette reproduction.',

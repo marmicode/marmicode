@@ -1,5 +1,6 @@
 export interface BlogPost {
   id: string;
+  slug: string;
   author: {
     name: string;
     pictureUri?: string;

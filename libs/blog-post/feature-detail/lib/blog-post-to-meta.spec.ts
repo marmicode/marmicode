@@ -2,22 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { createBlogPost } from '@marmicode/blog-post/ui';
 import { blogPostToPageInfo } from './blog-post-to-page-info';
 
-describe('blogPostToMeta', () => {
-  it('should convert blog post to meta', () => {
-    const blogPost = createBlogPost({
-      id: 'blog-post-id',
-      author: {
-        name: 'Younes Jaaidi',
-        pictureUri: null,
-        twitter: 'yjaaidi',
-      },
-      duration: 6,
-      pictureUri: 'https://picture.url',
-      releasedAt: null,
-      summary: 'Life is too short...',
-      title: 'Title',
-      text: 'content',
-    });
+describe(blogPostToPageInfo, () => {
+  it('converts blog post to page info', () => {
+    const blogPost = createBlogPostWithPicture(
+      'https://images.ctfassets.net/space/burger.png',
+    );
 
     expect(blogPostToPageInfo(blogPost)).toEqual({
       type: 'article',
@@ -27,8 +16,49 @@ describe('blogPostToMeta', () => {
         twitter: 'yjaaidi',
       },
       description: 'Life is too short...',
-      pictureUri: 'https://picture.url',
+      path: '/blog/burger',
+      pictureUri: 'https://images.ctfassets.net/space/burger.png',
+      shareImageUri:
+        'https://images.ctfassets.net/space/burger.png?fm=jpg&w=1200&h=630&fit=fill&f=faces',
       title: 'Title',
     });
   });
+
+  it('falls back to default share card when picture cannot be converted to JPG', () => {
+    const blogPost = createBlogPostWithPicture(
+      'https://images.ctfassets.net/space/octopus.avif',
+    );
+
+    expect(blogPostToPageInfo(blogPost)).toMatchObject({
+      pictureUri: undefined,
+      shareImageUri: undefined,
+    });
+  });
+
+  it('uses no share image when blog post has no picture', () => {
+    const blogPost = createBlogPostWithPicture(undefined);
+
+    expect(blogPostToPageInfo(blogPost)).toMatchObject({
+      pictureUri: undefined,
+      shareImageUri: undefined,
+    });
+  });
 });
+
+function createBlogPostWithPicture(pictureUri: string | undefined) {
+  return createBlogPost({
+    id: 'blog-post-id',
+    slug: 'burger',
+    author: {
+      name: 'Younes Jaaidi',
+      pictureUri: null,
+      twitter: 'yjaaidi',
+    },
+    duration: 6,
+    pictureUri,
+    releasedAt: null,
+    summary: 'Life is too short...',
+    title: 'Title',
+    text: 'content',
+  });
+}

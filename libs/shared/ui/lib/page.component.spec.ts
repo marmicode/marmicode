@@ -198,11 +198,12 @@ describe('PageComponent', () => {
     setPageInfo(
       createArticlePageInfo({
         author: {
-          name: 'Younes Jaaidi',
-          twitter: 'yjaaidi',
+          name: 'Foo Bar',
+          twitter: 'foobar',
         },
         description: 'Description',
-        pictureUri: 'https://images.ctfassets.net/burger.webp',
+        path: '/blog/burger',
+        shareImageUri: 'https://images.ctfassets.net/burger.jpg',
         publishedAt: new Date(Date.UTC(2020, 0, 1)),
         title: 'Title',
       }),
@@ -212,17 +213,46 @@ describe('PageComponent', () => {
       .poll(() => getMetaTags())
       .toEqual([
         { name: 'description', property: null, content: 'Description' },
+        { name: '', property: 'og:type', content: 'article' },
+        { name: '', property: 'og:title', content: 'Title | Marmicode' },
         { name: '', property: 'og:description', content: 'Description' },
         {
           name: '',
-          property: 'og:image',
-          content: 'https://images.ctfassets.net/burger.webp',
+          property: 'og:url',
+          content: 'https://marmicode.io/blog/burger',
         },
-        { name: '', property: 'twitter:card', content: 'summary_large_image' },
-        { name: '', property: 'twitter:description', content: 'Description' },
-        { name: '', property: 'twitter:title', content: 'Title | Marmicode' },
-        { name: 'author', property: null, content: 'Younes Jaaidi' },
-        { name: '', property: 'og:type', content: 'article' },
+        { name: '', property: 'og:locale', content: 'en_US' },
+        {
+          name: '',
+          property: 'og:image',
+          content: 'https://images.ctfassets.net/burger.jpg',
+        },
+        { name: '', property: 'og:image:width', content: '1200' },
+        { name: '', property: 'og:image:height', content: '630' },
+        { name: '', property: 'og:image:alt', content: 'Title' },
+        {
+          name: 'twitter:card',
+          property: null,
+          content: 'summary_large_image',
+        },
+        {
+          name: 'twitter:title',
+          property: null,
+          content: 'Title | Marmicode',
+        },
+        {
+          name: 'twitter:description',
+          property: null,
+          content: 'Description',
+        },
+        {
+          name: 'twitter:image',
+          property: null,
+          content: 'https://images.ctfassets.net/burger.jpg',
+        },
+        { name: 'twitter:image:alt', property: null, content: 'Title' },
+        { name: 'twitter:creator', property: null, content: '@foobar' },
+        { name: 'author', property: null, content: 'Foo Bar' },
         {
           name: '',
           property: 'article:published_time',
@@ -231,20 +261,133 @@ describe('PageComponent', () => {
         {
           name: '',
           property: 'article:author',
-          content: 'https://twitter.com/yjaaidi',
+          content: 'https://twitter.com/foobar',
         },
-        { name: '', property: 'twitter:creator', content: '@yjaaidi' },
       ] satisfies MetaDefinition[]);
   });
 
-  it('resolves a relative picture path to an absolute og:image URL', async () => {
-    const { setPageInfo, getMetaTags } = await renderComponent();
+  it('sets og:type to website for non-article pages', async () => {
+    const { setPageInfo, getMetaTag } = await renderComponent();
 
-    setPageInfo({ pictureUri: '/charted-coding.webp' });
+    setPageInfo({ title: 'Training' });
 
     await expect
-      .poll(() => getMetaTags().find((tag) => tag.property === 'og:image'))
-      .toMatchObject({ content: 'https://marmicode.io/charted-coding.webp' });
+      .poll(() => getMetaTag({ property: 'og:type' }))
+      .toBe('website');
+  });
+
+  it('sets og:url to the canonical URL', async () => {
+    const { setPageInfo, getMetaTag } = await renderComponent();
+
+    setPageInfo({ path: '/workshops/pragmatic-angular-testing' });
+
+    await expect
+      .poll(() => getMetaTag({ property: 'og:url' }))
+      .toBe('https://marmicode.io/workshops/pragmatic-angular-testing');
+  });
+
+  it('does not set og:url when there is no path', async () => {
+    const { setPageInfo, getMetaTag } = await renderComponent();
+
+    setPageInfo({ title: 'Oups!' });
+
+    /* Positive counterpart: tags are set. */
+    await expect
+      .poll(() => getMetaTag({ property: 'og:title' }))
+      .toBe('Oups! | Marmicode');
+    expect(getMetaTag({ property: 'og:url' })).toBeUndefined();
+  });
+
+  it('defaults twitter:creator to @yjaaidi', async () => {
+    const { setPageInfo, getMetaTag } = await renderComponent();
+
+    setPageInfo({ title: 'Training' });
+
+    await expect
+      .poll(() => getMetaTag({ name: 'twitter:creator' }))
+      .toBe('@yjaaidi');
+  });
+
+  it('sets og:locale to fr_FR for french pages with alternates', async () => {
+    const { setPageInfo, getMetaTags } = await renderComponent();
+
+    setPageInfo({
+      language: 'fr',
+      alternates: [
+        { path: '/workshops/test-angular-pragmatique', language: 'fr' },
+        { path: '/workshops/pragmatic-angular-testing', language: 'en' },
+      ],
+    });
+
+    await expect
+      .poll(() =>
+        getMetaTags().filter((tag) => tag.property?.startsWith('og:locale')),
+      )
+      .toEqual([
+        { name: '', property: 'og:locale', content: 'fr_FR' },
+        { name: '', property: 'og:locale:alternate', content: 'en_US' },
+      ]);
+  });
+
+  it('uses share image with its size, title as alt, for og & twitter', async () => {
+    const { setPageInfo, getImageTags } = await renderComponent();
+
+    setPageInfo({
+      title: 'Pragmatic Angular Testing',
+      pictureUri: '/pragmatic-angular-testing.webp',
+      shareImageUri: '/pragmatic-angular-testing.en.og.jpg',
+    });
+
+    await expect
+      .poll(() => getImageTags())
+      .toEqual({
+        'og:image': 'https://marmicode.io/pragmatic-angular-testing.en.og.jpg',
+        'og:image:width': '1200',
+        'og:image:height': '630',
+        'og:image:alt': 'Pragmatic Angular Testing',
+        'twitter:image':
+          'https://marmicode.io/pragmatic-angular-testing.en.og.jpg',
+        'twitter:image:alt': 'Pragmatic Angular Testing',
+      });
+  });
+
+  it('falls back to picture, without size, when there is no share image', async () => {
+    const { setPageInfo, getImageTags } = await renderComponent();
+
+    setPageInfo({
+      title: 'Charted Coding',
+      pictureUri: '/charted-coding.webp',
+    });
+
+    await expect
+      .poll(() => getImageTags())
+      .toEqual({
+        'og:image': 'https://marmicode.io/charted-coding.webp',
+        'og:image:alt': 'Charted Coding',
+        'twitter:image': 'https://marmicode.io/charted-coding.webp',
+        'twitter:image:alt': 'Charted Coding',
+      });
+  });
+
+  it('falls back to the default share card when there is no picture', async () => {
+    const { setPageInfo, getImageTags } = await renderComponent();
+
+    setPageInfo({ title: 'Library' });
+
+    await expect
+      .poll(() => getImageTags())
+      .toEqual({
+        'og:image': expect.stringMatching(
+          /^https:\/\/marmicode\.io\/.*default-share-image\.og\.jpg$/,
+        ),
+        'og:image:width': '1200',
+        'og:image:height': '630',
+        'og:image:alt': 'Marmicode: Trust, baked in.',
+        'twitter:image': expect.stringMatching(
+          /^https:\/\/marmicode\.io\/.*default-share-image\.og\.jpg$/,
+        ),
+        'twitter:image:alt': 'Marmicode: Trust, baked in.',
+      });
   });
 
   it('should reset meta when set to null', async () => {
@@ -326,6 +469,15 @@ async function renderComponent() {
 
   const fixture = TestBed.createComponent(PageComponent);
 
+  const getMetaTags = () =>
+    TestBed.inject(MetaFake)
+      .getTags()
+      .map((el) => ({
+        name: el.name,
+        content: el.content,
+        property: el.getAttribute('property'),
+      }));
+
   return {
     destroyOnceStable: async () => {
       await fixture.whenStable();
@@ -333,14 +485,18 @@ async function renderComponent() {
     },
     setPageInfo: (info: PageInfo | null) =>
       fixture.componentRef.setInput('info', info),
-    getMetaTags: () =>
-      TestBed.inject(MetaFake)
-        .getTags()
-        .map((el) => ({
-          name: el.name,
-          content: el.content,
-          property: el.getAttribute('property'),
-        })),
+    getMetaTags,
+    getMetaTag: ({ name, property }: { name?: string; property?: string }) =>
+      getMetaTags().find((tag) =>
+        name ? tag.name === name : tag.property === property,
+      )?.content,
+    /* Image tags by name or property. */
+    getImageTags: () =>
+      Object.fromEntries(
+        getMetaTags()
+          .map((tag) => [tag.property || tag.name, tag.content] as const)
+          .filter(([key]) => /^(og|twitter):image/.test(key)),
+      ),
     whenStable: () => fixture.whenStable(),
     htmlAdapterFake: TestBed.inject(HtmlAdapterFake),
     titleFake: TestBed.inject(TitleFake),

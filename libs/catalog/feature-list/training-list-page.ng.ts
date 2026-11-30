@@ -7,7 +7,10 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FROM_DRIFT_TO_TRUST_FOR_ANGULAR } from '@marmicode/cohort/core';
-import { externalLinks } from '@marmicode/shared/router-helpers';
+import {
+  externalLinks,
+  workshopRouterHelper,
+} from '@marmicode/shared/router-helpers';
 import {
   createBasicPageInfo,
   CtaBand,
@@ -282,6 +285,7 @@ export class TrainingListPage {
     title: 'Training',
     description:
       'Hands-on training for code you can trust: cohorts, live workshops and video courses.',
+    path: workshopRouterHelper.listUrl(),
   });
 
   protected readonly language = computed<TrainingLanguage>(() =>
