@@ -350,6 +350,7 @@ export class CohortLandingPage {
     /* The description is a long markdown text, while the subheading sums the cohort up. */
     description: this.cohort.subheading.replaceAll('\n', ' '),
     pictureUri: this.cohort.pictureUri,
+    shareImageUri: this.cohort.shareImageUri,
     path: cohortRouterHelper.detailUrl(this.cohort.id),
   });
   protected trainingLabels = TRAINING_LABELS[this.cohort.language];

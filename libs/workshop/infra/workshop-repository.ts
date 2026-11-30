@@ -38,6 +38,7 @@ export class WorkshopRepository {
           language: w.language,
         })),
       pictureUri: this._fixPictureUri(workshop.pictureUri),
+      shareImageUri: this._fixPictureUri(workshop.shareImageUri),
       thumbnailUri: this._fixPictureUri(workshop.thumbnailUri),
     })),
   );

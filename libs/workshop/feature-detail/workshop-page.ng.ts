@@ -584,6 +584,7 @@ export class WorkshopPage {
     return createBasicPageInfo({
       title: w?.title,
       pictureUri: w?.pictureUri,
+      shareImageUri: w?.shareImageUri,
       language: w?.language,
       path: w ? workshopRouterHelper.detailUrl(w.id) : undefined,
       alternates: allAlternates.map((alternate) => ({

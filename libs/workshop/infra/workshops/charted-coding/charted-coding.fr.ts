@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './charted-coding.webp';
+import shareImageUri from './charted-coding.fr.og.jpg';
 import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseFr = createWorkshop({
@@ -12,6 +13,7 @@ Cartographier le paysage, tracer une méthode compatible avec votre architecture
   pictureAltText:
     'Métaphore visuelle du développement assisté par IA cartographié : une marmite portant une boussole, avec Claude Code, Cursor, GitHub Copilot, Vitest, un design doc et une flèche de boucle qui y tombent comme des ingrédients.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 2,
   location: 'online',

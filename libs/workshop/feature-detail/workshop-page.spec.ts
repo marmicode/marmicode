@@ -134,14 +134,25 @@ describe(WorkshopPage.name, () => {
     );
   });
 
-  it('shares the workshop picture with an absolute URL', async () => {
+  it('shares the workshop share card with an absolute URL', async () => {
     const { getMetaContent } = await mountWorkshopPage({
       workshopId: 'pragmatic-angular-testing',
     });
 
     expect(getMetaContent('property="og:image"')).toMatch(
-      /^https:\/\/marmicode\.io\/.+\.webp$/,
+      /^https:\/\/marmicode\.io\/.+\/pragmatic-angular-testing\.en\.og\.jpg$/,
     );
+  });
+
+  it('shares the french share card with french locale', async () => {
+    const { getMetaContent } = await mountWorkshopPage({
+      workshopId: 'test-angular-pragmatique',
+    });
+
+    expect(getMetaContent('property="og:image"')).toMatch(
+      /^https:\/\/marmicode\.io\/.+\/pragmatic-angular-testing\.fr\.og\.jpg$/,
+    );
+    expect(getMetaContent('property="og:locale"')).toBe('fr_FR');
   });
 
   it('french workshop in French', async () => {

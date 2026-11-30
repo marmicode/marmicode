@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './charted-coding.webp';
+import shareImageUri from './charted-coding.en.og.jpg';
 import thumbnailUri from './charted-coding-thumbnail.webp';
 
 export const chartedCodingFullCourseEn = createWorkshop({
@@ -12,6 +13,7 @@ Map the landscape, chart a method your architecture can live with, then engineer
   pictureAltText:
     'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, Cursor, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 2,
   location: 'online',

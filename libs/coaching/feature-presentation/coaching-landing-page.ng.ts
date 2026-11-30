@@ -371,6 +371,7 @@ export class CoachingLandingPage {
   protected pageInfo = createBasicPageInfo({
     title: this.coaching.title,
     pictureUri: this.coaching.heroPictureUri,
+    shareImageUri: this.coaching.shareImageUri,
     description: this.coaching.description,
     path: coachingRouterHelper.coachingUrl(),
   });

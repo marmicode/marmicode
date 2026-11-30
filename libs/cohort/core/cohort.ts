@@ -47,5 +47,6 @@ export function createCohort(cohort: Cohort): Cohort {
     ...cohort,
     /* Pictures are imported with a relative path (same fix as in `WorkshopRepository`). */
     pictureUri: cohort.pictureUri.replace(/^\.\//, '/'),
+    shareImageUri: cohort.shareImageUri.replace(/^\.\//, '/'),
   };
 }

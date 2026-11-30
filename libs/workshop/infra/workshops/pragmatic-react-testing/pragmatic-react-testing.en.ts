@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-react-testing.webp';
+import shareImageUri from './pragmatic-react-testing.en.og.jpg';
 import thumbnailUri from './pragmatic-react-testing-thumbnail.webp';
 
 export const pragmaticReactTestingFullCourseEn = createWorkshop({
@@ -12,6 +13,7 @@ Learn to build tests that survive refactors, migrations, and deadlines.`,
   pictureAltText:
     'Younes in apron holding a purple cooking pot overflowing with React, Vitest, Playwright, and Testronaut logos in a kitchen setting.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

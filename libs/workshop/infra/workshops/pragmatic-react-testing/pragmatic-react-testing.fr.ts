@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-react-testing.webp';
+import shareImageUri from './pragmatic-react-testing.fr.og.jpg';
 import thumbnailUri from './pragmatic-react-testing-thumbnail.webp';
 
 export const pragmaticReactTestingFullCourseFr = createWorkshop({
@@ -11,6 +12,7 @@ export const pragmaticReactTestingFullCourseFr = createWorkshop({
   pictureAltText:
     'Younes en tablier tenant une marmite violette débordante de logos React, Vitest, Playwright et Testronaut dans un décor de cuisine.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

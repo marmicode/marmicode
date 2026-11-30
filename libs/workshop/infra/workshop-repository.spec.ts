@@ -18,6 +18,11 @@ describe(WorkshopRepository.name, () => {
       .toBe(
         '/workshop/infra/workshops/pragmatic-angular-testing/pragmatic-angular-testing-thumbnail.webp',
       );
+    expect
+      .soft(workshop?.shareImageUri)
+      .toBe(
+        '/workshop/infra/workshops/pragmatic-angular-testing/pragmatic-angular-testing.en.og.jpg',
+      );
   });
 
   it('adds alternate workshops', () => {

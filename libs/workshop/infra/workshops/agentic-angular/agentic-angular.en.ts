@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './agentic-angular.webp';
+import shareImageUri from './agentic-angular.en.og.jpg';
 import thumbnailUri from './agentic-angular-thumbnail.webp';
 
 export const agenticAngularFullCourseEn = createWorkshop({
@@ -12,6 +13,7 @@ Generative UI, human-in-the-loop, security, auth — and a takeaway decision tre
   pictureAltText:
     'Visual metaphor for baking AI agents into Angular apps: a cooking pot holding the Angular logo, with AG-UI, A2UI, Mastra, and TanStack going in as ingredients.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

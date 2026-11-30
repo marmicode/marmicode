@@ -14,6 +14,7 @@ export const trainingMother = {
       subheading: `${title} subheading`,
       pictureAltText: `${title} picture`,
       pictureUri: '/picture.webp',
+      shareImageUri: '/picture.og.jpg',
       offer: { type: 'last-minute', price: 100 },
       language: 'en',
       requiredSkills: [],

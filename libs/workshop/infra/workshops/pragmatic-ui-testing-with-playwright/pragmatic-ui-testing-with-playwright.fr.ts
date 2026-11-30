@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-ui-testing-with-playwright.webp';
+import shareImageUri from './pragmatic-ui-testing-with-playwright.fr.og.jpg';
 import thumbnailUri from './pragmatic-ui-testing-with-playwright-thumbnail.webp';
 
 export const pragmaticUiTestingWithPlaywrightFullCourseFr = createWorkshop({
@@ -12,6 +13,7 @@ Construisez des tests qui résistent au refactoring, aux migrations et au dével
   pictureAltText:
     "Younes en tablier tenant une marmite violette portant le logo Playwright et une coche verte, débordante d'un robot et du logo Testronaut dans un décor de cuisine.",
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

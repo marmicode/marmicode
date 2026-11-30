@@ -1,5 +1,6 @@
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import heroPictureUri from './coach.webp';
+import shareImageUri from './coaching.og.jpg';
 
 export interface CoachingOffering {
   benefits: CoachingBenefit[];
@@ -8,6 +9,10 @@ export interface CoachingOffering {
   ctaTitle: string;
   description: string;
   heroPictureUri: string;
+  /**
+   * 1200×630 JPG share card (og:image), generated with `nx run marmicode:og-images`.
+   */
+  shareImageUri: string;
   philosophyContent: string;
   /** `end` is highlighted. */
   philosophyTitle: { start: string; end: string };
@@ -26,6 +31,7 @@ export const COACHING: CoachingOffering = {
     'A monthly partnership to let your agents ship faster without trading away quality or trust. Together, we build the tests, the harness and the methodology that keep it that way.',
   priceLabel: 'Starting at €2500 / month',
   heroPictureUri,
+  shareImageUri,
   benefits: [
     {
       headline: 'Deep-dive session',

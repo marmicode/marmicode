@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './trusting-agentic-angular.webp';
+import shareImageUri from './trusting-agentic-angular.fr.og.jpg';
 import thumbnailUri from './trusting-agentic-angular-thumbnail.webp';
 
 export const trustingAgenticAngularFullCourseFr = createWorkshop({
@@ -12,6 +13,7 @@ Faker le LLM là où c'est possible, evaluer le reste, et savoir exactement ce q
   pictureAltText:
     "Métaphore visuelle du test des apps Angular dopées à l'IA : une cocotte contenant le logo Angular et une coche verte, avec AG-UI, Vitest, A2UI, promptfoo et Mastra qui y tombent comme des ingrédients.",
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

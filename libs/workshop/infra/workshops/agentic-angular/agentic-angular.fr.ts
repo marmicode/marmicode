@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './agentic-angular.webp';
+import shareImageUri from './agentic-angular.fr.og.jpg';
 import thumbnailUri from './agentic-angular-thumbnail.webp';
 
 export const agenticAngularFullCourseFr = createWorkshop({
@@ -12,6 +13,7 @@ Generative UI, human-in-the-loop, sécurité, auth — et un arbre de décision 
   pictureAltText:
     "Métaphore visuelle de l'intégration d'agents IA dans les apps Angular : une cocotte contenant le logo Angular, avec AG-UI, A2UI, Mastra et TanStack qui y tombent comme des ingrédients.",
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',

@@ -1,5 +1,6 @@
 import { createWorkshop } from '@marmicode/workshop/core';
 import pictureUri from './pragmatic-ui-testing-with-playwright.webp';
+import shareImageUri from './pragmatic-ui-testing-with-playwright.en.og.jpg';
 import thumbnailUri from './pragmatic-ui-testing-with-playwright-thumbnail.webp';
 
 export const pragmaticUiTestingWithPlaywrightFullCourseEn = createWorkshop({
@@ -12,6 +13,7 @@ Learn to build tests that survive refactors, migrations, and AI-assisted develop
   pictureAltText:
     'Younes in apron holding a purple cooking pot with the Playwright logo and a green check on it, overflowing with a robot and the Testronaut logo in a kitchen setting.',
   pictureUri,
+  shareImageUri,
   thumbnailUri,
   duration: 3,
   location: 'online',
