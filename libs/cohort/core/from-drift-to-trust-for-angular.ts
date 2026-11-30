@@ -5,6 +5,7 @@ import {
 import { createCohort } from './cohort';
 import pictureUri from './from-drift-to-trust-for-angular.webp';
 import shareImageUri from './from-drift-to-trust-for-angular.og.jpg';
+import thumbnailUri from './from-drift-to-trust-for-angular-thumbnail.webp';
 
 /**
  * The six weeks of the cohort: the schedule and the agenda are both derived from them.
@@ -100,6 +101,7 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
     },
   },
   pictureUri,
+  thumbnailUri,
   shareImageUri,
   shareSubtitle: 'Test-First Agentic Engineering for Angular',
   pictureAltText:

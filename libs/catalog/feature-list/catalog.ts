@@ -55,7 +55,7 @@ export function cohortToPreview(
     languages: [cohort.language],
     title: cohort.shortTitle,
     subheading: cohort.subheading,
-    thumbnailUri: cohort.pictureUri,
+    thumbnailUri: cohort.thumbnailUri,
     pictureAltText: cohort.pictureAltText,
     duration: `${weekCount} ${weekCount === 1 ? labels.week : labels.weeks}`,
     ...toPriceFields({

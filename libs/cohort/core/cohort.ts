@@ -8,6 +8,11 @@ export interface Cohort extends Training {
   nextCohort: string;
 
   /**
+   * The training tile picture (home and training pages), in the same style as the workshops'.
+   */
+  thumbnailUri: string;
+
+  /**
    * How the cohort is organized: the video course first,
    * then a live session every week, with the community in between.
    */
@@ -47,6 +52,7 @@ export function createCohort(cohort: Cohort): Cohort {
     ...cohort,
     /* Pictures are imported with a relative path (same fix as in `WorkshopRepository`). */
     pictureUri: cohort.pictureUri.replace(/^\.\//, '/'),
+    thumbnailUri: cohort.thumbnailUri.replace(/^\.\//, '/'),
     shareImageUri: cohort.shareImageUri.replace(/^\.\//, '/'),
   };
 }
