@@ -105,6 +105,12 @@ async function main() {
     });
 
     for (const card of cards) {
+      /* `setContent` keeps the same `window`: reset the flags so we don't
+       * take the screenshot before this card is ready. */
+      await page.evaluate(() => {
+        delete (window as { __ready?: boolean }).__ready;
+        delete (window as { __error?: string }).__error;
+      });
       await page.setContent(await renderHtml(card), { waitUntil: 'load' });
       await page.waitForFunction(() =>
         Boolean((window as { __ready?: boolean }).__ready),
