@@ -22,8 +22,8 @@ Cartographier le paysage, tracer une méthode compatible avec votre architecture
   // waitlist: { url: 'https://forms.gle/Ds8TSxkBkSiJddnk7' },
   sessions: [
     {
-      startDate: '2026-12-01',
-      endDate: '2026-12-02',
+      startDate: '2027-02-02',
+      endDate: '2027-02-03',
       startTime: '09:30',
       endTime: '18:00',
       timezone: 'CET',
@@ -52,7 +52,7 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
-    endDate: '2026-11-28',
+    endDate: '2027-01-08',
   },
   language: 'fr',
   requiredSkills: [

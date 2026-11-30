@@ -22,8 +22,8 @@ Map the landscape, chart a method your architecture can live with, then engineer
   // waitlist: { url: 'https://forms.gle/2eefd2ETDwyJ7HiK6' },
   sessions: [
     {
-      startDate: '2026-12-08',
-      endDate: '2026-12-09',
+      startDate: '2027-02-09',
+      endDate: '2027-02-10',
       startTime: '09:30',
       endTime: '18:00',
       timezone: 'CET',
@@ -52,7 +52,7 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
     type: 'early-bird',
     price: 870,
     originalPrice: 1070,
-    endDate: '2026-11-28',
+    endDate: '2027-01-15',
   },
   language: 'en',
   requiredSkills: [
