@@ -2,6 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { TODAY } from '@marmicode/shared/utils';
+import { Workshop } from '@marmicode/workshop/core';
+import {
+  createFakeSession,
+  createFakeWorkshop,
+  provideWorkshopRepositoryFake,
+  WorkshopRepositoryFake,
+} from '@marmicode/workshop/infra/testing';
 import { describe, expect, it } from 'vitest';
 import { HomePage } from './home-page.ng';
 
@@ -26,29 +33,53 @@ describe(HomePage.name, () => {
   });
 
   it('upcoming events list the workshop sessions', async () => {
-    const { getEventRows } = await mountHomePage({ today: '2026-11-27' });
+    const { getEventRows } = await mountHomePage({
+      today: '2026-11-27',
+      workshops: [
+        createFakeWorkshop({
+          id: 'cooking-en',
+          shortTitle: 'Cooking',
+          language: 'en',
+          sessions: [
+            createFakeSession({ startDate: '2026-12-08' }),
+            createFakeSession({ startDate: '2026-11-20' }),
+          ],
+        }),
+        createFakeWorkshop({
+          id: 'cuisine-fr',
+          shortTitle: 'Cuisine',
+          language: 'fr',
+          sessions: [createFakeSession({ startDate: '2026-12-01' })],
+        }),
+      ],
+    });
 
-    const rows = getEventRows();
-
-    expect(rows.map(({ date, title }) => ({ date, title }))).toEqual([
-      { date: 'JAN 05', title: 'Test Angular Pragmatique' },
-      { date: 'JAN 12', title: 'Pragmatic Angular Testing' },
+    expect(getEventRows()).toEqual([
       {
-        date: 'FEB 02',
-        title: "Charted Coding : l'Agentic Engineering sans dérive",
+        date: 'DEC 01',
+        title: 'Cuisine',
+        href: '/trainings/cuisine-fr',
+        lang: 'fr',
       },
       {
-        date: 'FEB 09',
-        title: 'Charted Coding: Agentic Engineering Without the Drift',
+        date: 'DEC 08',
+        title: 'Cooking',
+        href: '/trainings/cooking-en',
+        lang: 'en',
       },
     ]);
-    expect(rows[1]?.href).toBe('/trainings/pragmatic-angular-testing');
-    expect(rows[0]?.lang).toBe('fr');
   });
 
   it('no upcoming events', async () => {
     const { getEventRows, getEventsText, getEventsLinks } = await mountHomePage(
-      { today: '2030-01-01' },
+      {
+        workshops: [
+          createFakeWorkshop({
+            id: 'cooking-en',
+            sessions: [createFakeSession({ startDate: '2026-11-20' })],
+          }),
+        ],
+      },
     );
 
     expect(getEventRows()).toEqual([]);
@@ -59,14 +90,18 @@ describe(HomePage.name, () => {
 
 async function mountHomePage({
   today = '2026-11-27',
-}: { today?: string } = {}) {
+  workshops = [],
+}: { today?: string; workshops?: Workshop[] } = {}) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
+      provideWorkshopRepositoryFake(),
       { provide: TODAY, useValue: () => new Date(today) },
     ],
   });
+
+  TestBed.inject(WorkshopRepositoryFake).configure({ workshops });
 
   const fixture = TestBed.createComponent(HomePage);
   await fixture.whenStable();
