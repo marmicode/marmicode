@@ -4,6 +4,7 @@ export { Button } from './lib/button.ng';
 export { ClosingSection } from './lib/closing-section.ng';
 export { CookCard } from './lib/cook-card.ng';
 export { cookPicture } from './lib/cook-picture';
+export { CookPortrait } from './lib/cook-portrait.ng';
 export { CtaBand } from './lib/cta-band.ng';
 export { ErrorComponent } from './lib/error.component';
 export { InfoBubble } from './lib/info-bubble.ng';
