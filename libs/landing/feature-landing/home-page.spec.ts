@@ -31,18 +31,18 @@ describe(HomePage.name, () => {
     const rows = getEventRows();
 
     expect(rows.map(({ date, title }) => ({ date, title }))).toEqual([
+      { date: 'JAN 05', title: 'Test Angular Pragmatique' },
+      { date: 'JAN 12', title: 'Pragmatic Angular Testing' },
       {
-        date: 'DEC 01',
+        date: 'FEB 02',
         title: "Charted Coding : l'Agentic Engineering sans dérive",
       },
       {
-        date: 'DEC 08',
+        date: 'FEB 09',
         title: 'Charted Coding: Agentic Engineering Without the Drift',
       },
-      { date: 'JAN 05', title: 'Test Angular Pragmatique' },
-      { date: 'JAN 12', title: 'Pragmatic Angular Testing' },
     ]);
-    expect(rows.at(-1)?.href).toBe('/trainings/pragmatic-angular-testing');
+    expect(rows[1]?.href).toBe('/trainings/pragmatic-angular-testing');
     expect(rows[0]?.lang).toBe('fr');
   });
 
