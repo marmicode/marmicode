@@ -17,6 +17,7 @@ import {
   SegmentedControl,
   SegmentedControlOption,
 } from '@marmicode/shared/ui';
+import { resourceSearchRouterHelper } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
 import { ResourceRepository } from './resource-repository.service';
 import { CookbookBanner } from './cookbook-banner.ng';
@@ -218,6 +219,7 @@ export class LibraryPage {
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Library',
     description: 'JavaScript, Angular & Testing Resources',
+    path: resourceSearchRouterHelper.libraryUrl(),
   });
 
   protected readonly kindFilter = signal<ResourceKind | null>(null);

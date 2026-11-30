@@ -128,6 +128,7 @@ export class HomePage {
 
   pageInfo = createBasicPageInfo({
     title: 'Trust, baked in',
+    path: '/',
     description:
       'Workshops, courses, and coaching to help you build better Angular apps. Learn from a Google Developer Expert and eXtreme Programming coach.',
   });

@@ -5,7 +5,12 @@ import {
   resourceSearchRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
-import { Button, PageComponent, SadPot } from '@marmicode/shared/ui';
+import {
+  Button,
+  createBasicPageInfo,
+  PageComponent,
+  SadPot,
+} from '@marmicode/shared/ui';
 
 /**
  * Dark not found page: the sad Marmicode pot, gradient "404", three tiles
@@ -16,7 +21,7 @@ import { Button, PageComponent, SadPot } from '@marmicode/shared/ui';
   selector: 'mc-not-found-page',
   imports: [Button, PageComponent, RouterLink, SadPot],
   template: `
-    <mc-page>
+    <mc-page [info]="pageInfo">
       <main class="wrap">
         <div>
           <mc-sad-pot class="pot" />
@@ -187,6 +192,10 @@ import { Button, PageComponent, SadPot } from '@marmicode/shared/ui';
   `,
 })
 export class NotFoundPage {
+  protected readonly pageInfo = createBasicPageInfo({
+    title: 'Page not found',
+    description: "This recipe isn't on the menu (anymore).",
+  });
   protected readonly doors = [
     {
       icon: 'library',
