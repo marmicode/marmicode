@@ -1,4 +1,4 @@
-import { Cohort } from '@marmicode/cohort/core';
+import { Cohort, cohortViewTransitionName } from '@marmicode/cohort/core';
 import {
   cohortRouterHelper,
   externalLinks,
@@ -63,6 +63,7 @@ export function cohortToPreview(
       language: cohort.language,
     }),
     link: { route: cohortRouterHelper.detail(cohort.id) },
+    viewTransitionName: cohortViewTransitionName(cohort),
   };
 }
 

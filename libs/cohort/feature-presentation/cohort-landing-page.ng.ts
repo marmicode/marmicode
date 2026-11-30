@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MarkdownBlockComponent } from '@marmicode/block/ui';
 import {
   Cohort,
+  cohortViewTransitionName,
   FROM_DRIFT_TO_TRUST_FOR_ANGULAR,
 } from '@marmicode/cohort/core';
 import {
@@ -66,6 +67,7 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
         class="wrap"
         [breadcrumb]="breadcrumb"
         [training]="cohort"
+        [viewTransitionName]="viewTransitionName"
       >
         <a mcButton="ghost" slot="actions" [routerLink]="[]" fragment="program">
           {{ labels.seeTheProgram }}
@@ -343,6 +345,7 @@ import { CohortRouteDiagram } from './cohort-route-diagram.ng';
 })
 export class CohortLandingPage {
   protected cohort = FROM_DRIFT_TO_TRUST_FOR_ANGULAR;
+  protected viewTransitionName = cohortViewTransitionName(this.cohort);
   protected labels = COHORT_LABELS;
   /* Same page info as `CohortPage`. */
   protected pageInfo = createBasicPageInfo({
