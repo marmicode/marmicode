@@ -22,10 +22,12 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import {
+  PreloadAllModules,
   provideRouter,
   withComponentInputBinding,
   withExperimentalAutoCleanupInjectors,
   withInMemoryScrolling,
+  withPreloading,
   withViewTransitions,
 } from '@angular/router';
 import { provideSiteConfig } from '@marmicode/shared/core';
@@ -47,6 +49,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptorsFromDi(), withFetch()),
     provideRouter(
       routes,
+      withPreloading(PreloadAllModules),
       withComponentInputBinding(),
       withExperimentalAutoCleanupInjectors(),
       withViewTransitions(),
