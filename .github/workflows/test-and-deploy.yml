@@ -9,6 +9,7 @@ concurrency:
   push:
     branches:
       - main
+  merge_group: {}
   workflow_dispatch: {}
 jobs:
   test:
@@ -133,6 +134,7 @@ jobs:
   deploy-marmicode-next:
     runs-on: ubuntu-latest
     name: 🚀 Marmicode Next
+    if: github.event_name != 'merge_group'
     environment:
       name: Marmicode Next
       url: ${{ steps.deploy.outputs.url }}

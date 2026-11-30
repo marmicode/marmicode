@@ -9,6 +9,8 @@ on:
   push:
     branches:
       - main
+  # Run checks on GitHub merge queue entries.
+  merge_group: {}
   # Allow manual trigger.
   workflow_dispatch: {}
 
@@ -135,6 +137,8 @@ jobs:
   deploy-marmicode-next:
     <<: *deploy-base
     name: 🚀 Marmicode Next
+    # Skip preview deploys for merge queue entries.
+    if: github.event_name != 'merge_group'
     environment:
       name: Marmicode Next
       url: ${{ steps.deploy.outputs.url }}
