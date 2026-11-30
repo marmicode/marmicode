@@ -8,8 +8,8 @@ export const pragmaticUiTestingWithPlaywrightFullCourseEn = createWorkshop({
   title: 'Pragmatic UI Testing with Playwright Workshop',
   shortTitle: 'Pragmatic UI Testing with Playwright',
   type: 'full',
-  subheading: `Three days to turn UI testing chaos into a well-seasoned Playwright strategy.
-Learn to build tests that survive refactors, migrations, and AI-assisted development.`,
+  subheading: `Three days to turn UI testing chaos into a well-seasoned strategy with Playwright.
+Learn to build tests that survive refactors, migrations, and agentic engineering.`,
   pictureAltText:
     'Younes in apron holding a purple cooking pot with the Playwright logo and a green check on it, overflowing with a robot and the Testronaut logo in a kitchen setting.',
   pictureUri,
@@ -80,7 +80,7 @@ Small group, plenty of hands-on work, and direct coaching to help you apply each
     },
     {
       icon: 'smart_toy',
-      title: 'AI-Assisted Testing',
+      title: 'Agentic Testing',
       description:
         'Plug Playwright into your AI agent for reproduction, specification, and self-healing tests.',
     },
@@ -112,7 +112,7 @@ Small group, plenty of hands-on work, and direct coaching to help you apply each
     {
       question: 'Who is this workshop for?',
       answer:
-        "Web developers (Angular, React, Vue, or framework-free) who want to write effective, readable, and cost-effective UI tests. Lead developers and tech leads framing their team's testing strategy. Architects and CTOs looking to industrialize frontend testing without sacrificing delivery velocity. Teams stuck with flaky or unmanageable tests who want a structured, scalable approach that fits AI-assisted development.",
+        "Web developers (Angular, React, Vue, or framework-free) who want to write effective, readable, and cost-effective UI tests. Lead developers and tech leads framing their team's testing strategy. Architects and CTOs looking to industrialize frontend testing without sacrificing delivery velocity. Teams stuck with flaky or unmanageable tests who want a structured, scalable approach that fits agentic engineering.",
     },
     {
       question: "What's the experience level?",
@@ -168,7 +168,7 @@ Small group, plenty of hands-on work, and direct coaching to help you apply each
           'Debuggability.',
           'Retry-ability.',
           'Consistency and stability.',
-          'AI-Assisted Testing.',
+          'Agentic Testing.',
         ],
       },
       {
@@ -307,7 +307,7 @@ Small group, plenty of hands-on work, and direct coaching to help you apply each
         ],
       },
       {
-        title: '👨🏻‍🏫 AI-Assisted Testing',
+        title: '👨🏻‍🏫 Agentic Testing',
         items: [
           '`playwright-cli` vs Playwright MCP: which to pick so your AI agent can use Playwright.',
           'Annotated screencast: getting the agent to produce a proof video, with annotations of the elements observed on the page.',
@@ -315,7 +315,7 @@ Small group, plenty of hands-on work, and direct coaching to help you apply each
         ],
       },
       {
-        title: '💻 Hands-on Exercises: AI-Assisted Testing',
+        title: '💻 Hands-on Exercises: Agentic Testing',
         items: [
           'Having the agent reproduce a bug and generate an annotated screencast that explains it.',
           'Generating a failing test from that reproduction.',
