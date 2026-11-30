@@ -522,7 +522,9 @@ main {
 
 .brand {
   display: flex;
-  align-items: center;
+  /* The image's baseline is its bottom edge, which is the bottom of the pot,
+   * and "marmicode.io" has no descenders: their bottoms line up. */
+  align-items: baseline;
   gap: 16px;
 }
 
