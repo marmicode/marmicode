@@ -4,4 +4,7 @@ export const blogPostDetailRouterHelper = {
   blogPostDetail(blogPostSlug: string) {
     return ['/', this.BLOG_POST_DETAIL_PATH, blogPostSlug];
   },
+  blogPostDetailUrl(blogPostSlug: string) {
+    return `/${this.BLOG_POST_DETAIL_PATH}/${encodeURIComponent(blogPostSlug)}`;
+  },
 };

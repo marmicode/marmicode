@@ -18,6 +18,7 @@ import {
   TransferStateHelper,
 } from '@marmicode/shared/utils';
 import { PushPipe } from '@rx-angular/template/push';
+import { combineLatest } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { BlogPostRepository } from './blog-post-repository.service';
 import { blogPostToPageInfo } from './blog-post-to-page-info';
@@ -150,7 +151,9 @@ export class BlogPostDetailPageComponent {
     ),
   );
 
-  pageInfo$ = this.blogPost$.pipe(map(blogPostToPageInfo));
+  pageInfo$ = combineLatest([this.blogPost$, this._blogPostSlug$]).pipe(
+    map(([blogPost, slug]) => blogPostToPageInfo({ blogPost, slug })),
+  );
 
   /** GA4's recommended `share` event, so we can tell whether anyone copies links. */
   protected trackLinkCopy() {
