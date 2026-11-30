@@ -6,7 +6,12 @@ import {
   resourceSearchRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
-import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
+import {
+  Badge,
+  Button,
+  cookPicture,
+  CookPortrait,
+} from '@marmicode/shared/ui';
 
 /**
  * Dark hero: cohort chip, "Trust, baked in.", first-person pitch, and the
@@ -17,7 +22,7 @@ import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-home-hero',
-  imports: [Badge, Button, RouterLink],
+  imports: [Badge, Button, CookPortrait, RouterLink],
   template: `
     <div>
       <a class="chip" [routerLink]="cohortRouterHelper.detail(cohort.id)">
@@ -48,19 +53,12 @@ import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
       </div>
     </div>
 
-    <figure class="portrait">
-      <img [src]="cookPicture.uri" [alt]="cookPicture.alt" />
-      <figcaption class="name-tag">
-        <b>Younes Jaaidi</b>
-        <small>Software Cook · Angular GDE · Nx Champion</small>
-      </figcaption>
-    </figure>
+    <mc-cook-portrait class="portrait" />
   `,
   styles: `
     :host {
       /* Amber, like the fairy lights in the photo. */
       --mc-warm: #f6b26b;
-      --mc-warm-rgb: 246, 178, 107;
 
       display: grid;
       position: relative;
@@ -162,61 +160,6 @@ import { Badge, Button, cookPicture } from '@marmicode/shared/ui';
       width: 28px;
       height: 28px;
       border-radius: 50%;
-    }
-
-    /* Photo card: the whole kitchen, not a close-up. */
-    .portrait {
-      position: relative;
-      margin: 0;
-    }
-
-    /* Amber glow behind the card. */
-    .portrait::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: -18%;
-      background: radial-gradient(
-        closest-side,
-        rgba(var(--mc-warm-rgb), 0.14),
-        transparent
-      );
-      pointer-events: none;
-    }
-
-    .portrait img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
-      object-position: 50% 30%;
-      border: 1px solid var(--mc-dark-line-strong);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .name-tag {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      padding: 10px 16px;
-      border: 1px solid var(--mc-dark-line-strong);
-      border-radius: 14px;
-      background: rgba(26, 17, 32, 0.82);
-      backdrop-filter: blur(10px);
-    }
-
-    .name-tag b {
-      display: block;
-      color: var(--mc-dark-text);
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .name-tag small {
-      color: var(--mc-dark-muted);
-      font-size: 13px;
     }
 
     @media (max-width: 860px) {

@@ -1,5 +1,4 @@
 import { externalLinks } from '@marmicode/shared/router-helpers';
-import heroPictureUri from './coach.webp';
 
 export interface CoachingOffering {
   benefits: CoachingBenefit[];
@@ -7,7 +6,6 @@ export interface CoachingOffering {
   ctaDescription: string;
   ctaTitle: string;
   description: string;
-  heroPictureUri: string;
   philosophyContent: string;
   /** `end` is highlighted. */
   philosophyTitle: { start: string; end: string };
@@ -25,7 +23,6 @@ export const COACHING: CoachingOffering = {
   description:
     'A monthly partnership to let your agents ship faster without trading away quality or trust. Together, we build the tests, the harness and the methodology that keep it that way.',
   priceLabel: 'Starting at €2500 / month',
-  heroPictureUri,
   benefits: [
     {
       headline: 'Deep-dive session',

@@ -9,6 +9,8 @@ import {
   Badge,
   Button,
   ClosingSection,
+  cookPicture,
+  CookPortrait,
   createBasicPageInfo,
   NewsletterBand,
   PageComponent,
@@ -27,6 +29,7 @@ import { CoachingRhythm } from './coaching-rhythm.ng';
     Button,
     ClosingSection,
     CoachingRhythm,
+    CookPortrait,
     NewsletterBand,
     PageComponent,
     RouterLink,
@@ -60,16 +63,7 @@ import { CoachingRhythm } from './coaching-rhythm.ng';
           </div>
         </div>
 
-        <figure class="portrait">
-          <img
-            [alt]="labels.coachPictureAltText"
-            [src]="coaching.heroPictureUri"
-          />
-          <figcaption class="card">
-            <b>{{ labels.coachName }}</b>
-            <span>{{ labels.coachRole }}</span>
-          </figcaption>
-        </figure>
+        <mc-cook-portrait />
       </header>
 
       <section id="benefits" class="wrap">
@@ -203,68 +197,11 @@ import { CoachingRhythm } from './coaching-rhythm.ng';
       gap: 12px;
     }
 
-    .portrait {
-      position: relative;
-      margin: 0;
-    }
-
-    .portrait img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      object-fit: cover;
-      object-position: 50% 25%;
-      border: 1px solid var(--mc-dark-line-strong);
-      border-radius: 28px;
-      box-shadow: 0 40px 80px -40px rgba(var(--mc-violet-rgb), 0.7);
-    }
-
-    /* Name card overlapping the picture's bottom-left corner. */
-    .portrait .card {
-      position: absolute;
-      bottom: 28px;
-      left: -24px;
-      display: grid;
-      gap: 2px;
-      padding: 14px 16px;
-      border: 1px solid var(--mc-dark-line-strong);
-      border-radius: 16px;
-      background: rgba(26, 17, 32, 0.85);
-      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(12px);
-    }
-
-    .portrait .card b {
-      font-size: 15px;
-    }
-
-    .portrait .card span {
-      color: var(--mc-dark-muted);
-      font-size: 12.5px;
-    }
-
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: minmax(0, 1fr);
         gap: 36px;
         padding-top: 40px;
-      }
-
-      /* Stacked: the picture fills the column with a wider crop, so it is neither lopsided nor too tall. */
-      .portrait img {
-        aspect-ratio: 4 / 3;
-        object-position: 50% 30%;
-      }
-
-      .portrait .card {
-        left: 12px;
-      }
-    }
-
-    /* Phones: a squarer crop, so the name card doesn't cover most of the picture. */
-    @media (max-width: 600px) {
-      .portrait img {
-        aspect-ratio: 1;
       }
     }
 
@@ -370,7 +307,7 @@ export class CoachingLandingPage {
   /* Same page info as `CoachingPage`. */
   protected pageInfo = createBasicPageInfo({
     title: this.coaching.title,
-    pictureUri: this.coaching.heroPictureUri,
+    pictureUri: cookPicture.uri,
     description: this.coaching.description,
     path: coachingRouterHelper.coachingUrl(),
   });
