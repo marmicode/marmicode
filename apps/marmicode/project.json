@@ -30,6 +30,7 @@
         "server": "apps/marmicode/src/main.server.ts",
         "outputMode": "static",
         "loader": {
+          ".jpg": "file",
           ".webp": "file"
         }
       },
@@ -109,6 +110,12 @@
       },
       "defaultConfiguration": "development",
       "continuous": true
+    },
+    "og-images": {
+      "command": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON apps/marmicode/tools/generate-og-images.ts",
+      "metadata": {
+        "description": "Generates the 1200×630 JPG share cards (og:image) next to the workshop, cohort and coaching data, plus the default card. Re-run it whenever a title or a picture changes, and commit the JPGs. Use --only=<card-id> to render some cards only."
+      }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
