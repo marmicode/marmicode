@@ -11,7 +11,7 @@ export const chartedCodingFullCourseFr = createWorkshop({
   subheading: `Deux jours pour passer d'un développement assisté par IA rapide mais fragile à une approche que vous pourrez tenir dans la durée.
 Cartographier le paysage, tracer une méthode compatible avec votre architecture, puis construire le « harness » qui garde vos agents sur la trajectoire.`,
   pictureAltText:
-    'Métaphore visuelle du développement assisté par IA cartographié : une marmite portant une boussole, avec Claude Code, Cursor, GitHub Copilot, Vitest, un design doc et une flèche de boucle qui y tombent comme des ingrédients.',
+    'Métaphore visuelle du développement assisté par IA cartographié : une marmite portant une boussole, avec Claude Code, GitHub Copilot, Vitest, un design doc et une flèche de boucle qui y tombent comme des ingrédients.',
   pictureUri,
   shareImageUri,
   shareSubtitle: "L'Agentic Engineering sans dérive",
@@ -31,7 +31,7 @@ Cartographier le paysage, tracer une méthode compatible avec votre architecture
     },
   ],
   description: `
-Les agents de développement (Claude Code, Cursor, Copilot, et autres) font désormais partie du quotidien de nombreuses équipes. **Comment en tirer parti durablement**, sans dégrader la lisibilité du code, perdre le contrôle de votre architecture, ou se noyer dans la fatigue de revue ?
+Les agents de développement (Claude Code, Copilot, et autres) font désormais partie du quotidien de nombreuses équipes. **Comment en tirer parti durablement**, sans dégrader la lisibilité du code, perdre le contrôle de votre architecture, ou se noyer dans la fatigue de revue ?
 
 Entre le **Vibe Coding**, rapide mais difficile à maintenir, et le **Spec-Driven Development**, qui troque souvent une grosse revue de code contre une revue Markdown tout aussi grosse, il existe une méthodologie qui garde la boucle de feedback courte *et* l'architecture robuste. C'est la trajectoire que trace cette formation, sur deux jours, des principes de base jusqu'à un « harness » que vous pourrez utiliser dès lundi.
 
@@ -58,7 +58,7 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
   requiredSkills: [
     `À l'aise avec TypeScript ; les exercices et l'outillage (Vitest, ESLint) viennent de l'écosystème JavaScript`,
     `Familiarité avec les tests automatisés`,
-    `Utilisation préalable d'un "coding agent" pour générer du code (Claude, Cursor, Copilot, etc.) ; un usage occasionnel suffit`,
+    `Utilisation préalable d'un "coding agent" pour générer du code (Claude, Copilot, etc.) ; un usage occasionnel suffit`,
   ],
   benefits: [
     {
@@ -148,7 +148,7 @@ Tout au long, la formation alterne **contenu théorique**, **démonstrations en 
     {
       question: 'Quels outils sont nécessaires ?',
       answer:
-        'Un ordinateur avec accès Internet, micro, webcam, navigateur à jour, droits d\'installation et un "coding agent" fonctionnel (Claude Code, Cursor, Copilot ou équivalent).',
+        'Un ordinateur avec accès Internet, micro, webcam, navigateur à jour, droits d\'installation et un "coding agent" fonctionnel (Claude Code, Copilot ou équivalent).',
     },
     {
       question: "C'est vraiment pratique ?",
