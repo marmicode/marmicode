@@ -105,7 +105,7 @@ export const FROM_DRIFT_TO_TRUST_FOR_ANGULAR = createCohort({
   shareImageUri,
   shareSubtitle: 'Test-First Agentic Engineering for Angular',
   pictureAltText:
-    'The instructor in a kitchen apron, holding a cooking pot with the Angular logo between a compass and a green check, with Vitest, Claude Code, Cursor, GitHub Copilot and a loop arrow going in as ingredients.',
+    'The instructor in a kitchen apron, holding a cooking pot with the Angular logo between a compass and a green check, with Vitest, Claude Code, GitHub Copilot and a loop arrow going in as ingredients.',
   offer: {
     type: 'early-bird',
     price: 1570,
@@ -176,14 +176,14 @@ This cohort is six weeks to replace it with **trust you can explain**: tests the
   },
   requiredSkills: [
     'Comfortable with Angular and TypeScript',
-    'A coding agent you already use at work (Claude Code, Cursor, Copilot or similar)',
+    'A coding agent you already use at work (Claude Code, Copilot or similar)',
     'No testing experience required: the video course starts from zero',
   ],
   faqs: [
     {
       question: 'Who is this cohort for?',
       answer:
-        'Angular teams already working with an agent: developers and tech leads using Claude Code, Cursor, Copilot or similar; teams whose review queue grew faster than their trust; and developers who want to run agents without babysitting every step.',
+        'Angular teams already working with an agent: developers and tech leads using Claude Code, Copilot or similar; teams whose review queue grew faster than their trust; and developers who want to run agents without babysitting every step.',
     },
     {
       question: 'When does it start?',

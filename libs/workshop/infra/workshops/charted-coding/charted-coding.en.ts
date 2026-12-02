@@ -11,7 +11,7 @@ export const chartedCodingFullCourseEn = createWorkshop({
   subheading: `Two days to move from fast-but-fragile AI coding to approaches you can sustain.
 Map the landscape, chart a method your architecture can live with, then engineer the harness that keeps the agents on course.`,
   pictureAltText:
-    'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, Cursor, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
+    'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
   pictureUri,
   shareImageUri,
   shareSubtitle: 'Agentic Engineering Without the Drift',
@@ -31,7 +31,7 @@ Map the landscape, chart a method your architecture can live with, then engineer
     },
   ],
   description: `
-Coding agents (Claude Code, Cursor, Copilot, and others) are now part of many teams' daily workflow. **How do you benefit from them sustainably**, without degrading code readability, losing control of your architecture, or drowning in review fatigue?
+Coding agents (Claude Code, Copilot, and others) are now part of many teams' daily workflow. **How do you benefit from them sustainably**, without degrading code readability, losing control of your architecture, or drowning in review fatigue?
 
 Somewhere between **Vibe Coding**, fast but hard to maintain, and **Spec-Driven Development**, which can trade a large code review for an equally large Markdown review, there's a methodology that keeps the feedback loop short *and* the architecture robust. That's the route this workshop charts, over two days, from first principles to a harness you can run on Monday.
 
@@ -58,7 +58,7 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
   requiredSkills: [
     `Comfortable with TypeScript; exercises and tooling (Vitest, ESLint) come from the JavaScript ecosystem`,
     `Familiarity with automated testing`,
-    `Prior use of a coding agent to generate code (Claude, Cursor, Copilot, etc.); occasional use is sufficient`,
+    `Prior use of a coding agent to generate code (Claude, Copilot, etc.); occasional use is sufficient`,
   ],
   benefits: [
     {
@@ -148,7 +148,7 @@ Throughout, the workshop alternates between **theoretical content**, **live demo
     {
       question: 'What tools do I need?',
       answer:
-        'A computer with internet access, microphone, webcam, an up-to-date browser, installation rights, and a working coding agent (Claude Code, Cursor, Copilot, or equivalent).',
+        'A computer with internet access, microphone, webcam, an up-to-date browser, installation rights, and a working coding agent (Claude Code, Copilot, or equivalent).',
     },
     {
       question: 'Is it hands-on?',
