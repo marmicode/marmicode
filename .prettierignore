@@ -8,4 +8,6 @@
 .angular
 
 # Prettier would reformat code blocks and break the `highlight://` line links
-/libs/resource/infra/resources
+/libs/content/infra/articles
+/libs/content/infra/videos
+/libs/content/infra/generated

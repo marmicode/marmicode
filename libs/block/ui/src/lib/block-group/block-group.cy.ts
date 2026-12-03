@@ -35,6 +35,8 @@ blalabla blalabla blalabla blalabla blalabla blalabla blalabla blalabla blalabla
       },
     });
     cy.getByDataRole('code-block').should('contain', '# Get a farm.');
+    /* The nested markdown tokens load lazily: wait for the last list item. */
+    cy.contains('li', 'when creating a farm using the').should('be.visible');
     cy.snapshot();
   });
 
@@ -43,6 +45,8 @@ blalabla blalabla blalabla blalabla blalabla blalabla blalabla blalabla blalabla
       mountWithHighlightLinks();
       /* Wait for code block to appear before checking stuff & taking snapshot. */
       cy.getByDataRole('code-block').should('exist');
+      /* The nested markdown tokens load lazily: wait for every highlight link. */
+      cy.getByDataRole('highlight-link').should('have.length', 4);
       cy.getByDataRole('code-highlight').should('not.exist');
       cy.snapshot();
     });

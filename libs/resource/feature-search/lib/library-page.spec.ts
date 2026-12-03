@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { getResourceTopics, ResourceType } from '@marmicode/resource/core';
+import { Resource, ResourceType } from '@marmicode/resource/core';
+import {
+  provideResourceRepositoryFake,
+  ResourceRepositoryFake,
+} from '@marmicode/resource/infra/testing';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { describe, expect, it } from 'vitest';
 import { LibraryPage } from './library-page.ng';
-import { Resource } from './resource';
-import { ResourceRepository } from './resource-repository.service';
-import { ResourceRepositoryFake } from './resource-repository.fake';
-import { Skill } from './skill';
 
 describe(LibraryPage.name, () => {
   it('lists resources newest first, one per row', async () => {
@@ -29,8 +29,7 @@ describe(LibraryPage.name, () => {
     });
   });
 
-  it('rows show topic tags, not skills', async () => {
-    /* `angular-aot-testing` maps to Testing and Angular. */
+  it('rows show topic tags', async () => {
     const { getRows, getText } = await mountLibraryPage({
       resources: [NOV_2024_ARTICLE],
     });
@@ -95,24 +94,6 @@ describe(LibraryPage.name, () => {
   });
 });
 
-const ANGULAR_AOT_TESTING = aSkill({
-  label: 'Angular AOT Testing',
-  slug: 'angular-aot-testing',
-});
-const ANGULAR_CYPRESS_COMPONENT_TESTING = aSkill({
-  label: 'Angular Cypress Component Testing',
-  slug: 'angular-cypress-component-testing',
-});
-const ANGULAR_SIGNALS = aSkill({
-  label: 'Angular Signals',
-  slug: 'angular-signals',
-});
-const PROPAGATING_HTTP_REQUEST_CANCELATION = aSkill({
-  label: 'Propagating HTTP Request Cancelation',
-  slug: 'propagating-http-request-cancelation',
-});
-const RXJS_BASICS = aSkill({ label: 'RxJS Basics', slug: 'rxjs-basics' });
-
 const NOV_2024_ARTICLE = aResource({
   title:
     'The Missing Ingredient for Angular Template Code Coverage and Future-Proof Testing',
@@ -122,7 +103,7 @@ const NOV_2024_ARTICLE = aResource({
   slug: 'angular-template-code-coverage-and-future-proof-testing',
   releasedAt: new Date('2024-11-12'),
   duration: 6,
-  skills: [ANGULAR_AOT_TESTING],
+  topics: ['testing', 'angular'],
 });
 
 const APR_2023_ARTICLE = aResource({
@@ -133,7 +114,7 @@ const APR_2023_ARTICLE = aResource({
   slug: 'managing-rxjs-traffic-with-signals-and-suspensify',
   releasedAt: new Date('2023-04-20'),
   duration: 9,
-  skills: [ANGULAR_SIGNALS, RXJS_BASICS],
+  topics: ['angular', 'signals', 'rxjs'],
 });
 
 const OCT_2022_VIDEO = aResource({
@@ -144,7 +125,7 @@ const OCT_2022_VIDEO = aResource({
   url: 'https://www.youtube.com/watch?v=mr-button',
   releasedAt: new Date('2022-10-06'),
   duration: 40,
-  skills: [ANGULAR_CYPRESS_COMPONENT_TESTING],
+  topics: ['testing', 'angular'],
 });
 
 const JUL_2020_VIDEO = aResource({
@@ -156,7 +137,7 @@ const JUL_2020_VIDEO = aResource({
   url: 'https://www.youtube.com/watch?v=cancel-http-request',
   releasedAt: new Date('2020-07-02'),
   duration: 25,
-  skills: [PROPAGATING_HTTP_REQUEST_CANCELATION],
+  topics: ['rxjs'],
 });
 
 const RESOURCES = [
@@ -177,8 +158,7 @@ async function mountLibraryPage({
         withComponentInputBinding(),
       ),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
-      ResourceRepositoryFake,
-      { provide: ResourceRepository, useExisting: ResourceRepositoryFake },
+      provideResourceRepositoryFake(),
     ],
   });
 
@@ -249,28 +229,15 @@ async function mountLibraryPage({
   };
 }
 
-function aSkill({ label, slug }: { label: string; slug: string }): Skill {
-  return { id: slug, label, slug };
-}
-
-/* Topics are derived from skills, as `ResourceRepository` does. */
 function aResource(
   resource: Pick<
     Resource,
-    'title' | 'summary' | 'type' | 'slug' | 'releasedAt' | 'duration' | 'skills'
+    'title' | 'summary' | 'type' | 'slug' | 'releasedAt' | 'duration' | 'topics'
   > &
     Partial<Resource>,
 ): Resource {
-  const requiredSkills = resource.requiredSkills ?? [];
   return {
-    id: resource.slug,
-    url: `https://marmicode.io/blog/${resource.slug}`,
-    requiredSkills,
-    topics: getResourceTopics({
-      skillSlugs: [...resource.skills, ...requiredSkills].map(
-        ({ slug }) => slug,
-      ),
-    }),
+    pictureUri: `/${resource.slug}.webp`,
     ...resource,
   };
 }

@@ -7,7 +7,8 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ResourceKind, ResourceTopic } from '@marmicode/resource/core';
-import { ResourceRow } from '@marmicode/resource/ui';
+import { ResourceRepository } from '@marmicode/resource/infra';
+import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
   Button,
   createBasicPageInfo,
@@ -19,10 +20,8 @@ import {
 } from '@marmicode/shared/ui';
 import { resourceSearchRouterHelper } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
-import { ResourceRepository } from './resource-repository.service';
 import { CookbookBanner } from './cookbook-banner.ng';
 import { TopicFilter } from './topic-filter.ng';
-import { toResourceRowData } from './to-resource-row-data';
 
 /**
  * Dark library: every resource, one per row,
@@ -267,7 +266,7 @@ export class LibraryPage {
     return this._loadedResources()
       .filter((resource) => topic == null || resource.topics.includes(topic))
       .map((resource) => ({
-        id: resource.id ?? resource.slug,
+        id: resource.slug,
         data: toResourceRowData(resource),
       }))
       .filter(({ data }) => kind == null || data.kind === kind)

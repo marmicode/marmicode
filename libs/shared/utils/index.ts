@@ -5,6 +5,5 @@ export { Platform } from './lib/platform.service';
 export { TODAY } from './lib/today';
 export { TransferStateAdapter } from './lib/transfer-state-adapter.service';
 export { TransferStateHelper } from './lib/transfer-state-helper.service';
-export { WipService } from './lib/wip.service';
 
 export type { Public } from './lib/typing/public';

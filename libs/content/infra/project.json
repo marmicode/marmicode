@@ -1,0 +1,16 @@
+{
+  "name": "content-infra",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "sync": {
+      "command": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/generate-content.ts",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/articles/**/*",
+        "{projectRoot}/videos/**/*",
+        "{workspaceRoot}/tools/generate-content.ts"
+      ],
+      "outputs": ["{projectRoot}/generated"]
+    }
+  }
+}

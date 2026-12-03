@@ -2,14 +2,14 @@ import {
   getResourceKind,
   getResourceLink,
   RESOURCE_TOPICS,
+  Resource,
 } from '@marmicode/resource/core';
-import { ResourceRowData } from '@marmicode/resource/ui';
-import { Resource } from './resource';
+import { ResourceRowData } from './resource-row.ng';
 
 export function toResourceRowData(resource: Resource): ResourceRowData {
   return {
     title: resource.title,
-    summary: resource.summary,
+    summary: resource.summary ?? '',
     kind: getResourceKind(resource.type),
     /* Dates become strings when they go through transfer state. */
     releasedAt: new Date(resource.releasedAt),
