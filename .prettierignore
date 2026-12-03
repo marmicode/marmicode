@@ -6,3 +6,6 @@
 /.nx/cache
 /.nx/workspace-data
 .angular
+
+# Prettier would reformat code blocks and break the `highlight://` line links
+/libs/resource/infra/resources
