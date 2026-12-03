@@ -9,20 +9,17 @@ name: 🔁 Redeploy
 #   so we deploy right after midnight in each:
 #   - 23:05 UTC: 00:05 in Paris in winter, 01:05 in summer,
 #   - 08:05 UTC: 00:05 in Los Angeles in winter, 01:05 in summer.
-# - On Contentful publish, so content changes go live.
 #
 # The live commit is the one of the last successful "🚀 Marmicode" job
 # of the "Test & Deploy" workflow on main, so a broken main is never deployed.
 
-# Avoid too many deploys while making multiple changes on Contentful.
+# Avoid overlapping deploys, e.g. a manual run during a scheduled one.
 concurrency: redeploy
 
 on:
   schedule:
     - cron: '5 23 * * *'
     - cron: '5 8 * * *'
-  repository_dispatch:
-    types: [contentful-publish]
   # Allow manual trigger.
   workflow_dispatch: {}
 

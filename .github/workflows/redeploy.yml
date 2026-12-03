@@ -6,9 +6,6 @@ concurrency: redeploy
   schedule:
     - cron: 5 23 * * *
     - cron: 5 8 * * *
-  repository_dispatch:
-    types:
-      - contentful-publish
   workflow_dispatch: {}
 env:
   NX_CLOUD_DISTRIBUTED_EXECUTION: false
