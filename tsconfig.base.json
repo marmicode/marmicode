@@ -20,6 +20,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@marmicode/content/infra": ["libs/content/infra/index.ts"],
+      "@marmicode/content/infra/testing": ["libs/content/infra/testing.ts"],
       "@marmicode/coaching/core": ["libs/coaching/core/index.ts"],
       "@marmicode/coaching/feature-presentation": [
         "libs/coaching/feature-presentation/index.ts"

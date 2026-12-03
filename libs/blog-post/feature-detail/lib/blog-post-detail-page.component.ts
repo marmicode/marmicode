@@ -8,6 +8,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Analytics, logEvent } from '@angular/fire/analytics';
 import { ActivatedRoute } from '@angular/router';
 import { BlogPostArticle } from '@marmicode/blog-post/ui';
+import { ContentRepository } from '@marmicode/content/infra';
 import { ResourceRepository } from '@marmicode/resource/infra';
 import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
@@ -120,6 +121,7 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
 export class BlogPostDetailPageComponent {
   /* Optional: not provided in tests. */
   private _analytics = inject(Analytics, { optional: true });
+  private _contentRepository = inject(ContentRepository);
   private _resourceRepository = inject(ResourceRepository);
   private _route = inject(ActivatedRoute);
   private _transferStateHelper = inject(TransferStateHelper);
@@ -136,7 +138,7 @@ export class BlogPostDetailPageComponent {
 
   blogPost$ = this._blogPostSlug$.pipe(
     switchMap((blogPostSlug) =>
-      this._resourceRepository.getArticle(blogPostSlug).pipe(
+      this._contentRepository.getArticle(blogPostSlug).pipe(
         switchMap((article) =>
           article != null
             ? [articleToBlogPost(article)]

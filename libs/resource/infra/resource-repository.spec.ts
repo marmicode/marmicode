@@ -1,65 +1,56 @@
 import { TestBed } from '@angular/core/testing';
+import { ContentRepository } from '@marmicode/content/infra';
 import { ResourceType } from '@marmicode/resource/core';
 import { firstValueFrom } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { ResourceRepository } from './resource-repository';
 
 describe(ResourceRepository.name, () => {
-  it('lists resources newest first', async () => {
+  it('lists every entry, newest first', async () => {
     const resources = await getResources();
 
     const releaseTimes = resources.map(({ releasedAt }) =>
       releasedAt.getTime(),
     );
+    expect(resources).toHaveLength(
+      TestBed.inject(ContentRepository).getEntries().length,
+    );
     expect(releaseTimes).toEqual([...releaseTimes].sort((a, b) => b - a));
   });
 
-  it('reads the frontmatter', async () => {
+  it('lists metadata only', async () => {
     const resources = await getResources();
 
     expect(
       resources.find(
-        ({ slug }) => slug === 'what-happens-when-you-cancel-an-http-request',
+        ({ slug }) => slug === 'managing-rxjs-traffic-with-signals',
       ),
     ).toEqual({
-      slug: 'what-happens-when-you-cancel-an-http-request',
-      type: ResourceType.ExternalVideo,
-      title: 'What happens when you cancel an HTTP Request?',
-      releasedAt: new Date('2020-07-07T00:00+02:00'),
-      duration: 25,
+      slug: 'managing-rxjs-traffic-with-signals',
+      type: ResourceType.BlogPost,
+      title: 'Managing RxJS Traffic with Signals and Suspensify',
+      summary: expect.stringMatching(/^Angular provides useful tools/),
+      releasedAt: new Date('2023-04-28T12:00+02:00'),
+      duration: 9,
       pictureUri:
-        '/resource/infra/resources/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp',
-      shareImageUri:
-        '/resource/infra/resources/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg',
-      url: 'https://youtu.be/EpOdHEvZQ4w?t=180',
-      topics: ['rxjs'],
+        '/content/infra/articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg',
+      url: undefined,
+      topics: ['angular', 'signals', 'rxjs'],
     });
   });
 
-  it('points article media to their published files', async () => {
-    const article = await getArticle('managing-rxjs-traffic-with-signals');
+  it('knows every topic of the content', async () => {
+    const resources = await getResources();
+    const entries = TestBed.inject(ContentRepository).getEntries();
 
-    expect(article?.text).toContain(
-      '](/resource/infra/resources/managing-rxjs-traffic-with-signals/rxjs-signal-error.mp4)',
+    expect(resources.map(({ topics }) => topics)).toEqual(
+      [...entries]
+        .sort((a, b) => b.releasedAt.getTime() - a.releasedAt.getTime())
+        .map(({ topics }) => topics),
     );
-    expect(article?.text).not.toContain('](./');
-  });
-
-  it('has no article for a video', async () => {
-    expect(
-      await getArticle('what-happens-when-you-cancel-an-http-request'),
-    ).toBeUndefined();
-  });
-
-  it('has no article for an unknown slug', async () => {
-    expect(await getArticle('unknown')).toBeUndefined();
   });
 });
 
 function getResources() {
   return firstValueFrom(TestBed.inject(ResourceRepository).getResources());
-}
-
-function getArticle(slug: string) {
-  return firstValueFrom(TestBed.inject(ResourceRepository).getArticle(slug));
 }

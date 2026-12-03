@@ -7,10 +7,8 @@ import {
   resourceSearchRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
-import { ResourceType } from '@marmicode/resource/core';
-import { ResourceRepository } from '@marmicode/resource/infra';
+import { ContentRepository } from '@marmicode/content/infra';
 import { WorkshopRepository } from '@marmicode/workshop/infra';
-import { firstValueFrom } from 'rxjs';
 
 export const serverRoutes: ServerRoute[] = [
   /* Landing */
@@ -57,11 +55,9 @@ export const serverRoutes: ServerRoute[] = [
     path: `${blogPostDetailRouterHelper.BLOG_POST_DETAIL_PATH}/:${blogPostDetailRouterHelper.BLOG_POST_SLUG_PARAM}`,
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
-      const resources = await firstValueFrom(
-        inject(ResourceRepository).getResources(),
-      );
-      return resources
-        .filter(({ type }) => type === ResourceType.BlogPost)
+      return inject(ContentRepository)
+        .getEntries()
+        .filter(({ type }) => type === 'blog-post')
         .map(({ slug }) => ({
           [blogPostDetailRouterHelper.BLOG_POST_SLUG_PARAM]: slug,
         }));

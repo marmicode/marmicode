@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { Resource, ResourceType } from '@marmicode/resource/core';
+import { ContentEntry, ContentType } from '@marmicode/content/infra';
 import {
-  provideResourceRepositoryFake,
-  ResourceRepositoryFake,
-} from '@marmicode/resource/infra/testing';
+  ContentRepositoryFake,
+  provideContentRepositoryFake,
+} from '@marmicode/content/infra/testing';
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { describe, expect, it } from 'vitest';
 import { BlogPostDetailPageComponent } from './blog-post-detail-page.component';
@@ -14,7 +14,7 @@ describe(BlogPostDetailPageComponent.name, () => {
   it('shares the post with its own url and title', async () => {
     const { getMetaContent } = await mountBlogPostDetailPage({
       slug: CURRENT_POST.slug,
-      resources: [NOV_2024_ARTICLE, CURRENT_POST],
+      entries: [NOV_2024_ARTICLE, CURRENT_POST],
     });
 
     expect({
@@ -29,7 +29,7 @@ describe(BlogPostDetailPageComponent.name, () => {
   it('keep cooking excludes the current post', async () => {
     const { getKeepCookingTitles } = await mountBlogPostDetailPage({
       slug: CURRENT_POST.slug,
-      resources: [
+      entries: [
         NOV_2024_ARTICLE,
         CURRENT_POST,
         OCT_2022_VIDEO,
@@ -42,37 +42,37 @@ describe(BlogPostDetailPageComponent.name, () => {
   });
 });
 
-const NOV_2024_ARTICLE = aResource({
+const NOV_2024_ARTICLE = anEntry({
   title:
     'The Missing Ingredient for Angular Template Code Coverage and Future-Proof Testing',
   slug: 'angular-template-code-coverage-and-future-proof-testing',
   releasedAt: '2024-11-12T00:00:00.000Z',
-  type: ResourceType.BlogPost,
+  type: 'blog-post',
 });
 
-const CURRENT_POST = aResource({
+const CURRENT_POST = anEntry({
   title: 'Managing RxJS Traffic with Signals and Suspensify',
   slug: 'managing-rxjs-traffic-with-signals-and-suspensify',
   releasedAt: '2023-04-20T00:00:00.000Z',
-  type: ResourceType.BlogPost,
+  type: 'blog-post',
 });
 
-const OCT_2022_VIDEO = aResource({
+const OCT_2022_VIDEO = anEntry({
   title: 'Cypress Component Testing — The Disappearance of Mr. Button',
   slug: 'cypress-component-testing-the-disappearance-of-mr-button',
   releasedAt: '2022-10-06T00:00:00.000Z',
-  type: ResourceType.ExternalVideo,
+  type: 'external-video',
   url: 'https://www.youtube.com/watch?v=mr-button',
 });
 
-const MAR_2019_ARTICLE = aResource({
+const MAR_2019_ARTICLE = anEntry({
   title: 'Your Angular Module is a SCAM!',
   slug: 'your-angular-module-is-a-scam',
   releasedAt: '2019-03-11T00:00:00.000Z',
-  type: ResourceType.BlogPost,
+  type: 'blog-post',
 });
 
-function aResource({
+function anEntry({
   title,
   slug,
   releasedAt,
@@ -82,9 +82,9 @@ function aResource({
   title: string;
   slug: string;
   releasedAt: string;
-  type: ResourceType;
+  type: ContentType;
   url?: string;
-}): Resource & { text?: string } {
+}): ContentEntry & { text?: string } {
   return {
     slug,
     type,
@@ -95,16 +95,16 @@ function aResource({
     pictureUri: `/${slug}.webp`,
     url,
     topics: [],
-    text: type === ResourceType.BlogPost ? 'Life is too short.' : undefined,
+    text: type === 'blog-post' ? 'Life is too short.' : undefined,
   };
 }
 
 async function mountBlogPostDetailPage({
   slug,
-  resources,
+  entries,
 }: {
   slug: string;
-  resources: Array<Resource & { text?: string }>;
+  entries: Array<ContentEntry & { text?: string }>;
 }) {
   TestBed.configureTestingModule({
     providers: [
@@ -112,12 +112,11 @@ async function mountBlogPostDetailPage({
         { path: 'blog/:blogPostSlug', component: BlogPostDetailPageComponent },
       ]),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
-      provideResourceRepositoryFake(),
+      provideContentRepositoryFake(),
     ],
   });
 
-  /* Newest first, as `ResourceRepository` returns them. */
-  TestBed.inject(ResourceRepositoryFake).configure({ resources });
+  TestBed.inject(ContentRepositoryFake).configure({ entries });
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl(`/blog/${slug}`);
   await harness.fixture.whenStable();

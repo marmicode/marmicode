@@ -1,5 +1,5 @@
 import { BlogPost, createBlogPost } from '@marmicode/blog-post/ui';
-import { Article } from '@marmicode/resource/core';
+import { Article } from '@marmicode/content/infra';
 import { cookPicture } from '@marmicode/shared/ui';
 
 /**
