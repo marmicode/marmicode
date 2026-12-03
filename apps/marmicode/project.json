@@ -101,7 +101,6 @@
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
-      "dependsOn": ["^generate"],
       "options": {
         "buildTarget": "marmicode:build"
       },

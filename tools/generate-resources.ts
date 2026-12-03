@@ -9,8 +9,10 @@
  *
  * Pictures and media are imported, so the bundler publishes them.
  *
- * Usage: node tools/generate-resources.ts
- * (or `pnpm nx run resource-infra:generate`)
+ * The generated files are committed: run it after changing a resource.
+ * CI checks they are up to date (`nx affected --target=sync`).
+ *
+ * Usage: pnpm nx run resource-infra:sync
  */
 
 import {

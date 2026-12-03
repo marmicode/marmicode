@@ -3,8 +3,7 @@ import angular from '@analogjs/vite-plugin-angular';
 import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import { join } from 'node:path/posix';
-import { defineConfig, Plugin } from 'vite';
-import { generateResources } from '../tools/generate-resources';
+import { defineConfig } from 'vite';
 
 const testSetupPath = join(__dirname, 'test-setup.ts');
 const tsconfig = join(__dirname, 'tsconfig.spec.json');
@@ -15,7 +14,6 @@ export default defineConfig(() => ({
     angular({ tsconfig }),
     nxViteTsPaths(),
     nxCopyAssetsPlugin(['*.md']),
-    generateResourcesPlugin(),
   ],
   test: {
     passWithNoTests: true,
@@ -35,16 +33,3 @@ export default defineConfig(() => ({
     },
   },
 }));
-
-/**
- * Generates `resource/infra/generated` before the tests run,
- * so that Vitest and Wallaby don't depend on `nx run resource-infra:generate`.
- */
-function generateResourcesPlugin(): Plugin {
-  return {
-    name: 'generate-resources',
-    async buildStart() {
-      await generateResources();
-    },
-  };
-}

@@ -67,7 +67,7 @@
   },
   "targetDefaults": {
     "build": {
-      "dependsOn": ["^build", "^generate"],
+      "dependsOn": ["^build"],
       "inputs": ["production", "^production"],
       "cache": true
     },
