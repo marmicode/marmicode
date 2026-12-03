@@ -40,7 +40,6 @@
         "libs/blog-post/feature-detail/index.ts"
       ],
       "@marmicode/blog-post/ui": ["libs/blog-post/ui/src/index.ts"],
-      "@marmicode/contentful/infra": ["libs/contentful/infra/index.ts"],
       "@marmicode/landing/feature-landing": [
         "libs/landing/feature-landing/index.ts"
       ],
