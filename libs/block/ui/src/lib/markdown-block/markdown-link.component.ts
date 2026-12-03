@@ -1,13 +1,12 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, Input, inject } from '@angular/core';
-import { rxComputed } from '@jscutlery/rx-computed';
 import { MarkdownTokens } from '@marmicode/block/core';
 import { RxState } from '@rx-angular/state';
 import { PushPipe } from '@rx-angular/template/push';
 import { combineLatest, distinctUntilChanged, map } from 'rxjs';
 import { HighlightLinkComponent } from '../highlight/highlight-link.component';
 import { MarkdownBlockStateService } from './markdown-block-state.service';
-import { markdownTokensLoader } from './markdown-tokens-loader';
+import { injectMarkdownTokensComponent } from './markdown-tokens-loader';
 
 @Component({
   selector: 'mc-markdown-link',
@@ -77,5 +76,5 @@ export class MarkdownLinkComponent {
     distinctUntilChanged(),
   );
 
-  MarkdownTokensComponent = rxComputed(markdownTokensLoader);
+  MarkdownTokensComponent = injectMarkdownTokensComponent();
 }

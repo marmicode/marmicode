@@ -1,11 +1,10 @@
 import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { rxComputed } from '@jscutlery/rx-computed';
 import {
   getMarkdownHeadingId,
   MarkdownHeadingToken,
 } from '@marmicode/block/core';
-import { markdownTokensLoader } from './markdown-tokens-loader';
+import { injectMarkdownTokensComponent } from './markdown-tokens-loader';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,7 +70,7 @@ import { markdownTokensLoader } from './markdown-tokens-loader';
 export class MarkdownHeadingComponent {
   @Input() token!: MarkdownHeadingToken;
 
-  MarkdownTokensComponent = rxComputed(markdownTokensLoader);
+  MarkdownTokensComponent = injectMarkdownTokensComponent();
 
   get id() {
     return getMarkdownHeadingId(this.token);
