@@ -12,10 +12,16 @@ export function getResourceLink({
 }: {
   type: ResourceType;
   slug: string;
-  url: string;
+  url?: string;
 }): { route: string[] } | { href: string } {
   const route = ROUTE_FACTORIES[type]?.(slug);
-  return route != null ? { route } : { href: url };
+  if (route != null) {
+    return { route };
+  }
+  if (url == null) {
+    throw new Error(`Resource "${slug}" has neither a route nor a URL.`);
+  }
+  return { href: url };
 }
 
 const ROUTE_FACTORIES: Partial<

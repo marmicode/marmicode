@@ -7,11 +7,10 @@ import {
   resourceSearchRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
+import { ResourceType } from '@marmicode/resource/core';
+import { ResourceRepository } from '@marmicode/resource/infra';
 import { WorkshopRepository } from '@marmicode/workshop/infra';
-
-const CONTENTFUL_API =
-  'https://cdn.contentful.com/spaces/gowvxq3b4aid/environments/master/entries';
-const CONTENTFUL_TOKEN = '_d7Vb4r2lborp1uLTvsv0ne7fB0OMez2FscTnHQux5A';
+import { firstValueFrom } from 'rxjs';
 
 export const serverRoutes: ServerRoute[] = [
   /* Landing */
@@ -58,13 +57,14 @@ export const serverRoutes: ServerRoute[] = [
     path: `${blogPostDetailRouterHelper.BLOG_POST_DETAIL_PATH}/:${blogPostDetailRouterHelper.BLOG_POST_SLUG_PARAM}`,
     renderMode: RenderMode.Prerender,
     async getPrerenderParams() {
-      const slugs = await _queryContentfulSlugs({
-        content_type: 'resource',
-        'fields.resourceType': 'blog-post',
-      });
-      return slugs.map((slug) => ({
-        [blogPostDetailRouterHelper.BLOG_POST_SLUG_PARAM]: slug,
-      }));
+      const resources = await firstValueFrom(
+        inject(ResourceRepository).getResources(),
+      );
+      return resources
+        .filter(({ type }) => type === ResourceType.BlogPost)
+        .map(({ slug }) => ({
+          [blogPostDetailRouterHelper.BLOG_POST_SLUG_PARAM]: slug,
+        }));
     },
   },
   /* Catch-all: fallback to CSR */
@@ -73,24 +73,3 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
 ];
-
-async function _queryContentfulSlugs(
-  params: Record<string, string>,
-): Promise<string[]> {
-  const searchParams = new URLSearchParams({
-    ...params,
-    select: 'fields.slug',
-  });
-  const response = await fetch(`${CONTENTFUL_API}?${searchParams}`, {
-    headers: {
-      Authorization: `Bearer ${CONTENTFUL_TOKEN}`,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`Contentful API error: ${response.status}`);
-  }
-  const data = (await response.json()) as {
-    items: Array<{ fields: { slug: string } }>;
-  };
-  return data.items.map((item) => item.fields.slug);
-}

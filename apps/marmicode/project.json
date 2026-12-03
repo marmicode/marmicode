@@ -30,7 +30,11 @@
         "server": "apps/marmicode/src/main.server.ts",
         "outputMode": "static",
         "loader": {
+          ".avif": "file",
+          ".gif": "file",
           ".jpg": "file",
+          ".mp4": "file",
+          ".png": "file",
           ".webp": "file"
         }
       },
@@ -97,6 +101,7 @@
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
+      "dependsOn": ["^generate"],
       "options": {
         "buildTarget": "marmicode:build"
       },

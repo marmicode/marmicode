@@ -18,7 +18,7 @@ export interface ResourceRowData {
    */
   duration: number;
   /**
-   * Contentful picture; a gradient placeholder with the kind icon when missing.
+   * Cover picture; a gradient placeholder with the kind icon when missing.
    */
   pictureUri?: string;
   topicLabels: string[];

@@ -1,0 +1,15 @@
+{
+  "name": "resource-infra",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "generate": {
+      "command": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/generate-resources.ts",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/resources/**/*",
+        "{workspaceRoot}/tools/generate-resources.ts"
+      ],
+      "outputs": ["{projectRoot}/generated"]
+    }
+  }
+}

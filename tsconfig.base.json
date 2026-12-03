@@ -43,6 +43,8 @@
         "libs/landing/feature-landing/index.ts"
       ],
       "@marmicode/resource/core": ["libs/resource/core/index.ts"],
+      "@marmicode/resource/infra": ["libs/resource/infra/index.ts"],
+      "@marmicode/resource/infra/testing": ["libs/resource/infra/testing.ts"],
       "@marmicode/resource/feature-search": [
         "libs/resource/feature-search/index.ts"
       ],

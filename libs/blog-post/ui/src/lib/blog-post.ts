@@ -1,5 +1,4 @@
 export interface BlogPost {
-  id: string;
   slug: string;
   author: {
     name: string;
@@ -12,8 +11,12 @@ export interface BlogPost {
   };
   duration: number;
   pictureUri?: string;
+  /**
+   * 1200×630 JPG share card, when there is one.
+   */
+  shareImageUri?: string;
   releasedAt: Date;
-  summary: string;
+  summary?: string;
   title: string;
   text: string;
 }

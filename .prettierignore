@@ -9,3 +9,4 @@
 
 # Prettier would reformat code blocks and break the `highlight://` line links
 /libs/resource/infra/resources
+/libs/resource/infra/generated

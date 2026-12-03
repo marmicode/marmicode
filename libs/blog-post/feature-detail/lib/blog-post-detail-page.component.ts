@@ -8,7 +8,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Analytics, logEvent } from '@angular/fire/analytics';
 import { ActivatedRoute } from '@angular/router';
 import { BlogPostArticle } from '@marmicode/blog-post/ui';
-import { ResourceRow } from '@marmicode/resource/ui';
+import { ResourceRepository } from '@marmicode/resource/infra';
+import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
   blogPostDetailRouterHelper,
   resourceSearchRouterHelper,
@@ -23,8 +24,9 @@ import {
   shareReplayWithRefCount,
   TransferStateHelper,
 } from '@marmicode/shared/utils';
+import { throwError } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
-import { BlogPostRepository } from './blog-post-repository.service';
+import { articleToBlogPost } from './article-to-blog-post';
 import { blogPostToPageInfo } from './blog-post-to-page-info';
 
 @Component({
@@ -118,7 +120,7 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
 export class BlogPostDetailPageComponent {
   /* Optional: not provided in tests. */
   private _analytics = inject(Analytics, { optional: true });
-  private _blogPostRepository = inject(BlogPostRepository);
+  private _resourceRepository = inject(ResourceRepository);
   private _route = inject(ActivatedRoute);
   private _transferStateHelper = inject(TransferStateHelper);
 
@@ -134,9 +136,14 @@ export class BlogPostDetailPageComponent {
 
   blogPost$ = this._blogPostSlug$.pipe(
     switchMap((blogPostSlug) =>
-      this._blogPostRepository
-        .getBlogPost(blogPostSlug)
-        .pipe(this._transferStateHelper.transfer(`blog-post-${blogPostSlug}`)),
+      this._resourceRepository.getArticle(blogPostSlug).pipe(
+        switchMap((article) =>
+          article != null
+            ? [articleToBlogPost(article)]
+            : throwError(() => new Error(`No blog post "${blogPostSlug}".`)),
+        ),
+        this._transferStateHelper.transfer(`blog-post-${blogPostSlug}`),
+      ),
     ),
     shareReplayWithRefCount(),
   );
@@ -144,13 +151,17 @@ export class BlogPostDetailPageComponent {
   /** The 3 newest other resources. */
   latestResources$ = this._blogPostSlug$.pipe(
     switchMap((blogPostSlug) =>
-      this._blogPostRepository
-        .getLatestResources({ excludeSlug: blogPostSlug, limit: 3 })
-        .pipe(
-          this._transferStateHelper.transfer(
-            `blog-post-latest-resources-${blogPostSlug}`,
-          ),
+      this._resourceRepository.getResources().pipe(
+        map((resources) =>
+          resources
+            .filter((resource) => resource.slug !== blogPostSlug)
+            .slice(0, 3)
+            .map(toResourceRowData),
         ),
+        this._transferStateHelper.transfer(
+          `blog-post-latest-resources-${blogPostSlug}`,
+        ),
+      ),
     ),
   );
 
