@@ -25,7 +25,7 @@ const ARTICLE: ResourceRowData = {
   kind: 'article',
   releasedAt: new Date('2019-03-11'),
   duration: 4,
-  pictureUri: 'https://images.ctfassets.net/scam.png',
+  pictureUri: 'https://marmicode.io/media/scam.png',
   topicLabels: ['Architecture', 'Angular'],
   link: { route: ['/', 'blog', 'your-angular-module-is-a-scam'] },
 };
