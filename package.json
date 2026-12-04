@@ -47,7 +47,7 @@
     "@angular/ssr": "21.1.5",
     "@firebase/app": "0.11.5",
     "@jscutlery/operators": "3.2.10",
-    "@jscutlery/rx-computed": "0.7.5",
+    "@jscutlery/rx-computed": "0.7.16",
     "@nx/angular": "22.5.3",
     "@rx-angular/cdk": "^19.0.0",
     "@rx-angular/state": "^15.0.0",
