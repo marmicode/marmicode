@@ -78,7 +78,7 @@
     "@angular/language-service": "21.1.6",
     "@babel/runtime": "7.29.15",
     "@jest/globals": "30.0.5",
-    "@jscutlery/cypress-harness": "0.8.5",
+    "@jscutlery/cypress-harness": "0.8.17",
     "@nx/cypress": "22.5.3",
     "@nx/devkit": "22.5.3",
     "@nx/eslint": "22.5.3",
