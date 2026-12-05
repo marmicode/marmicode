@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ContentEntry, ContentType } from '@marmicode/content/infra';
 import {
@@ -9,6 +9,7 @@ import {
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { describe, expect, it } from 'vitest';
 import { BlogPostDetailPageComponent } from './blog-post-detail-page.component';
+import { routes } from './blog-post-feature-detail.routing.module';
 
 describe(BlogPostDetailPageComponent.name, () => {
   it('shares the post with its own url and title', async () => {
@@ -108,9 +109,10 @@ async function mountBlogPostDetailPage({
 }) {
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([
-        { path: 'blog/:blogPostSlug', component: BlogPostDetailPageComponent },
-      ]),
+      provideRouter(
+        [{ path: 'blog', children: routes }],
+        withComponentInputBinding(),
+      ),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
       provideContentRepositoryFake(),
     ],

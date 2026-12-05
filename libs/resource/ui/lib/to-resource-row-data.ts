@@ -1,6 +1,7 @@
 import {
   getResourceKind,
   getResourceLink,
+  getResourceViewTransitionName,
   RESOURCE_TOPICS,
   Resource,
 } from '@marmicode/resource/core';
@@ -15,6 +16,7 @@ export function toResourceRowData(resource: Resource): ResourceRowData {
     releasedAt: new Date(resource.releasedAt),
     duration: resource.duration,
     pictureUri: resource.pictureUri,
+    viewTransitionName: getResourceViewTransitionName(resource),
     topicLabels: RESOURCE_TOPICS.filter(({ value }) =>
       resource.topics.includes(value),
     ).map(({ label }) => label),
