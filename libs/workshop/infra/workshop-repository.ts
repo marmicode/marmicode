@@ -13,6 +13,10 @@ import { pragmaticUiTestingWithPlaywrightFullCourseFr } from './workshops/pragma
 import { trustingAgenticAngularFullCourseEn } from './workshops/trusting-agentic-angular/trusting-agentic-angular.en';
 import { trustingAgenticAngularFullCourseFr } from './workshops/trusting-agentic-angular/trusting-agentic-angular.fr';
 
+/**
+ * One group per workshop, holding its language versions.
+ * The first version gives the group its id.
+ */
 const WORKSHOPS: Workshop[][] = [
   [chartedCodingFullCourseEn, chartedCodingFullCourseFr],
   [trustingAgenticAngularFullCourseEn, trustingAgenticAngularFullCourseFr],
@@ -37,6 +41,7 @@ export class WorkshopRepository {
           id: w.id,
           language: w.language,
         })),
+      groupId: group[0].id,
       pictureUri: this._fixPictureUri(workshop.pictureUri),
       shareImageUri: this._fixPictureUri(workshop.shareImageUri),
       thumbnailUri: this._fixPictureUri(workshop.thumbnailUri),

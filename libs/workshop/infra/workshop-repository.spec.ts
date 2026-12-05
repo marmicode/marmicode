@@ -38,6 +38,20 @@ describe(WorkshopRepository.name, () => {
     ]);
   });
 
+  it('gives the language versions of a workshop the same group id', () => {
+    const repository = TestBed.inject(WorkshopRepository);
+
+    expect(repository.findWorkshop('pragmatic-angular-testing')?.groupId).toBe(
+      'pragmatic-angular-testing',
+    );
+    expect(repository.findWorkshop('test-angular-pragmatique')?.groupId).toBe(
+      'pragmatic-angular-testing',
+    );
+    expect(repository.findWorkshop('charted-coding-fr')?.groupId).toBe(
+      'charted-coding',
+    );
+  });
+
   it('only has sessions with valid YYYY-MM-DD dates', () => {
     const invalidSessions = TestBed.inject(WorkshopRepository)
       .getWorkshops()

@@ -8,6 +8,15 @@ export interface Workshop extends Training {
    */
   alternates?: Array<{ id: string; language: WorkshopLanguage }>;
 
+  /**
+   * The key shared by all the language versions of the same workshop,
+   * e.g. 'pragmatic-angular-testing' for both the English and the French one.
+   * Used to group their sessions on the home page.
+   *
+   * This field is populated by `WorkshopRepository`.
+   */
+  groupId?: string;
+
   type: 'tapas' | 'full';
 
   /**

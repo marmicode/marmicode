@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { FROM_DRIFT_TO_TRUST_FOR_ANGULAR } from '@marmicode/cohort/core';
 import {
   coachingRouterHelper,
   resourceSearchRouterHelper,
@@ -11,6 +10,7 @@ import { Badge } from '@marmicode/shared/ui';
 
 /**
  * Three equal tiles in nav order: Library, Training (highlighted) and Coaching.
+ * Each tile is one link with one sentence.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,10 +31,6 @@ import { Badge } from '@marmicode/shared/ui';
       </div>
       <h3>The Library</h3>
       <p>Articles, videos and the free cookbooks.</p>
-      <ul class="list">
-        <li>Articles & videos<small>Testing, Angular, agentic dev…</small></li>
-        <li>The Cookbook<small>Free</small></li>
-      </ul>
       <span class="go"
         >Open the library <ng-container *ngTemplateOutlet="arrow"
       /></span>
@@ -55,20 +51,6 @@ import { Badge } from '@marmicode/shared/ui';
       </div>
       <h3>Training</h3>
       <p>Hands-on courses for code you can trust.</p>
-      <ul class="list">
-        <li>
-          {{ cohort.shortTitle }}
-          <small class="hl">{{ cohortWeekCount }}-week cohort</small>
-        </li>
-        <li>
-          Workshops<small
-            >Public & in-house · Agentic Angular, Testing, Nx…</small
-          >
-        </li>
-        <li>
-          Video course<small>Pragmatic Angular Testing · from 120€</small>
-        </li>
-      </ul>
       <span class="go"
         >See all trainings <ng-container *ngTemplateOutlet="arrow"
       /></span>
@@ -91,10 +73,8 @@ import { Badge } from '@marmicode/shared/ui';
       <h3>Coaching</h3>
       <p>
         Stuck on architecture or testing strategy? Get a focused monthly
-        partnership that charts a steadier path to predictable delivery. Keeping
-        the bar high while agents write the code.
+        partnership that charts a steadier path to predictable delivery.
       </p>
-      <span class="price">from €2 500 / month</span>
       <span class="go"
         >How it works <ng-container *ngTemplateOutlet="arrow"
       /></span>
@@ -192,40 +172,6 @@ import { Badge } from '@marmicode/shared/ui';
       color: var(--mc-dark-muted);
     }
 
-    .list {
-      display: grid;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .list li {
-      padding: 11px 0;
-      border-top: 1px solid var(--mc-dark-line);
-      font-size: 15px;
-    }
-
-    .list small {
-      display: block;
-      margin-top: 2px;
-      color: var(--mc-dark-muted);
-      font-size: 12.5px;
-    }
-
-    .list small.hl,
-    .price {
-      color: var(--mc-accent);
-      font-family: var(--mc-font-mono);
-    }
-
-    .list small.hl {
-      font-size: 12px;
-    }
-
-    .price {
-      font-size: 13px;
-    }
-
     .go {
       display: inline-flex;
       align-items: center;
@@ -242,9 +188,6 @@ import { Badge } from '@marmicode/shared/ui';
   `,
 })
 export class HomeTiles {
-  protected readonly cohort = FROM_DRIFT_TO_TRUST_FOR_ANGULAR;
-  protected readonly cohortWeekCount =
-    FROM_DRIFT_TO_TRUST_FOR_ANGULAR.schedule.weeks.length;
   protected readonly coachingRouterHelper = coachingRouterHelper;
   protected readonly resourceSearchRouterHelper = resourceSearchRouterHelper;
   protected readonly workshopRouterHelper = workshopRouterHelper;
