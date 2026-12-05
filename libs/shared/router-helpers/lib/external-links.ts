@@ -14,4 +14,5 @@ export const externalLinks = {
     'https://courses.marmicode.io/courses/pragmatic-angular-testing',
   scheduleCallUrl: 'https://calendar.app.google/tH1xrNptrZqZBTTU7',
   servicesUrl: 'https://courses.marmicode.io',
+  skillsUrl: 'https://github.com/marmicode/skills',
 };
