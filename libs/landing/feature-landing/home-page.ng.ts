@@ -36,7 +36,6 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       <mc-home-hero class="wrap" />
 
       <section class="wrap tiles-section">
-        <span class="mc-eyebrow">// what's cooking</span>
         <h2>Pick what you're hungry for.</h2>
         <mc-home-tiles />
       </section>
