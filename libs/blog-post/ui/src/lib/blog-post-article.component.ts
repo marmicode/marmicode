@@ -96,10 +96,18 @@ import { CopyLinkButton } from './social/copy-link-button.component';
 
     <div class="cover">
       @if (blogPost.pictureUri; as pictureUri) {
-        <img [alt]="blogPost.title" [src]="pictureUri" />
+        <img
+          [alt]="blogPost.title"
+          [src]="pictureUri"
+          [style.view-transition-name]="coverViewTransitionName()"
+        />
       } @else {
         <!-- Decorative gradient, as on library rows without a picture. -->
-        <div class="placeholder" aria-hidden="true"></div>
+        <div
+          class="placeholder"
+          aria-hidden="true"
+          [style.view-transition-name]="coverViewTransitionName()"
+        ></div>
       }
     </div>
 
@@ -439,6 +447,8 @@ export class BlogPostArticle {
   blogPost = input.required<BlogPost>();
   /** Library link, built by the page: `blog-post/ui` can't import `shared/router-helpers`. */
   backLink = input.required<Link>();
+  /** Shared with the library thumbnail, so it morphs into the cover. */
+  coverViewTransitionName = input<string>();
   /** The reader copied the post's link, so the page can track it. */
   readonly linkCopied = output<void>();
 

@@ -6,3 +6,4 @@ export {
   ResourceType,
   getResourceKind,
 } from './lib/resource-type';
+export { getResourceViewTransitionName } from './lib/resource-view-transition-name';

@@ -3,12 +3,12 @@ import {
   Component,
   computed,
   inject,
+  input,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Analytics, logEvent } from '@angular/fire/analytics';
 import { ActivatedRoute } from '@angular/router';
-import { BlogPostArticle } from '@marmicode/blog-post/ui';
-import { ContentRepository } from '@marmicode/content/infra';
+import { BlogPost, BlogPostArticle } from '@marmicode/blog-post/ui';
+import { getResourceViewTransitionName } from '@marmicode/resource/core';
 import { ResourceRepository } from '@marmicode/resource/infra';
 import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
@@ -16,18 +16,14 @@ import {
   resourceSearchRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import {
+  ErrorComponent,
   Link,
   NewsletterBand,
   PageComponent,
   SuspenseComponent,
 } from '@marmicode/shared/ui';
-import {
-  shareReplayWithRefCount,
-  TransferStateHelper,
-} from '@marmicode/shared/utils';
-import { throwError } from 'rxjs';
+import { TransferStateHelper } from '@marmicode/shared/utils';
 import { map, switchMap } from 'rxjs/operators';
-import { articleToBlogPost } from './article-to-blog-post';
 import { blogPostToPageInfo } from './blog-post-to-page-info';
 
 @Component({
@@ -35,15 +31,16 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
   selector: 'mc-blog-post-detail-page',
   template: `
     <mc-page [info]="pageInfo()">
-      <mc-suspense [data$]="blogPost$">
-        <ng-template #data let-blogPost>
-          <mc-blog-post-article
-            [backLink]="libraryLink"
-            [blogPost]="blogPost"
-            (linkCopied)="trackLinkCopy()"
-          />
-        </ng-template>
-      </mc-suspense>
+      @if (blogPost(); as blogPost) {
+        <mc-blog-post-article
+          [backLink]="libraryLink"
+          [blogPost]="blogPost"
+          [coverViewTransitionName]="coverViewTransitionName()"
+          (linkCopied)="trackLinkCopy()"
+        />
+      } @else {
+        <mc-error>Oups! Something went wrong.</mc-error>
+      }
 
       <div class="wrap end">
         <!-- Right after the article: readers who just finished it are the likeliest to subscribe. -->
@@ -112,6 +109,7 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
   `,
   imports: [
     BlogPostArticle,
+    ErrorComponent,
     NewsletterBand,
     PageComponent,
     ResourceRow,
@@ -121,7 +119,6 @@ import { blogPostToPageInfo } from './blog-post-to-page-info';
 export class BlogPostDetailPageComponent {
   /* Optional: not provided in tests. */
   private _analytics = inject(Analytics, { optional: true });
-  private _contentRepository = inject(ContentRepository);
   private _resourceRepository = inject(ResourceRepository);
   private _route = inject(ActivatedRoute);
   private _transferStateHelper = inject(TransferStateHelper);
@@ -136,19 +133,13 @@ export class BlogPostDetailPageComponent {
     ),
   );
 
-  blogPost$ = this._blogPostSlug$.pipe(
-    switchMap((blogPostSlug) =>
-      this._contentRepository.getArticle(blogPostSlug).pipe(
-        switchMap((article) =>
-          article != null
-            ? [articleToBlogPost(article)]
-            : throwError(() => new Error(`No blog post "${blogPostSlug}".`)),
-        ),
-        this._transferStateHelper.transfer(`blog-post-${blogPostSlug}`),
-      ),
-    ),
-    shareReplayWithRefCount(),
-  );
+  /** Resolved by the route, `undefined` when no article has this slug. */
+  readonly blogPost = input<BlogPost>();
+
+  protected readonly coverViewTransitionName = computed(() => {
+    const blogPost = this.blogPost();
+    return blogPost ? getResourceViewTransitionName(blogPost) : undefined;
+  });
 
   /** The 3 newest other resources. */
   latestResources$ = this._blogPostSlug$.pipe(
@@ -167,12 +158,10 @@ export class BlogPostDetailPageComponent {
     ),
   );
 
-  private _blogPost = toSignal(this.blogPost$);
-
   /* Derived from the post only, so the path (canonical & og:url) and the metadata
    * always describe the same post, even while the next one is loading. */
   protected readonly pageInfo = computed(() => {
-    const blogPost = this._blogPost();
+    const blogPost = this.blogPost();
     return blogPost ? blogPostToPageInfo(blogPost) : undefined;
   });
 

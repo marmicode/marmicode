@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   input,
+  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ResourceKind } from '@marmicode/resource/core';
@@ -21,6 +22,12 @@ export interface ResourceRowData {
    * Cover picture; a gradient placeholder with the kind icon when missing.
    */
   pictureUri?: string;
+  /**
+   * Shared with the resource's page, so the thumbnail morphs into its cover.
+   * Only applied to the row being opened: other rows on the next page (e.g. "keep cooking")
+   * would otherwise morph from their own thumbnail on this page.
+   */
+  viewTransitionName?: string;
   topicLabels: string[];
   /**
    * Internal route or external URL (new tab), as `resource-card-action` does today.
@@ -38,7 +45,12 @@ export interface ResourceRowData {
   imports: [RouterLink],
   template: `
     <article class="mc-surface mc-surface-interactive">
-      <div class="thumb">
+      <div
+        class="thumb"
+        [style.view-transition-name]="
+          isOpening() ? resource().viewTransitionName : null
+        "
+      >
         @if (resource().pictureUri; as pictureUri) {
           <img alt="" [src]="pictureUri" />
         } @else {
@@ -96,7 +108,11 @@ export interface ResourceRowData {
               {{ resource().title }}
             </a>
           } @else {
-            <a class="title-link" [routerLink]="route()">
+            <a
+              class="title-link"
+              [routerLink]="route()"
+              (click)="isOpening.set(true)"
+            >
               {{ resource().title }}
             </a>
           }
@@ -347,6 +363,8 @@ export interface ResourceRowData {
 })
 export class ResourceRow {
   resource = input.required<ResourceRowData>();
+
+  protected readonly isOpening = signal(false);
 
   protected readonly labels = computed(() => KIND_LABELS[this.resource().kind]);
 
