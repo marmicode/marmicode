@@ -11,7 +11,7 @@ export const chartedCodingFullCourseEn = createWorkshop({
   subheading: `Two days to move from fast-but-fragile AI coding to approaches you can sustain.
 Map the landscape, chart a method your architecture can live with, then engineer the harness that keeps the agents on course.`,
   pictureAltText:
-    'Visual metaphor for charted AI-assisted development: a cooking pot with a compass on it, with Claude Code, GitHub Copilot, Vitest, a design doc and a loop arrow going in as ingredients.',
+    'Visual metaphor for charted AI-assisted development: a cooking pot with the Charted Coding logo on it, with Vitest, Claude Code, GitHub Copilot and Antigravity going in as ingredients.',
   pictureUri,
   shareImageUri,
   shareSubtitle: 'Agentic Engineering Without the Drift',
