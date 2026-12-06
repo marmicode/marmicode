@@ -6,21 +6,20 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { workshopRouterHelper } from '@marmicode/shared/router-helpers';
-import {
-  Session,
-  UpcomingSession,
-  WorkshopLanguage,
-} from '@marmicode/workshop/core';
-import { formatSessionDates, formatSessionTimes } from '@marmicode/workshop/ui';
+import { Badge } from '@marmicode/shared/ui';
+import { UpcomingSession } from '@marmicode/workshop/core';
+import { formatSessionDates } from '@marmicode/workshop/ui';
 
 /**
- * One row per session: "DEC 08" date tile, workshop title (with `lang`), "Workshop · Online · 🇬🇧 English · Dec 8–9 · 9:30–18:00 CET".
- * Each row links to the workshop page. Empty list: "No public session scheduled right now." + link to /trainings.
+ * One row per workshop: its title, then one chip per session ("Jan 5–7 [FR]", "Jan 12–14 [EN]").
+ * Language versions of the same workshop share a row thanks to `Workshop.groupId`,
+ * and each chip links to the page of its own language version.
+ * Empty list: "No public session scheduled right now." + link to /trainings.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-upcoming-session-list',
-  imports: [RouterLink],
+  imports: [Badge, RouterLink],
   template: `
     @if (rows().length === 0) {
       <p class="empty">
@@ -30,15 +29,23 @@ import { formatSessionDates, formatSessionTimes } from '@marmicode/workshop/ui';
     } @else {
       <ul>
         @for (row of rows(); track row.key) {
-          <li>
-            <a class="row" [routerLink]="row.route" [attr.lang]="row.language">
-              <time [attr.datetime]="row.startDate">{{ row.dateTile }}</time>
-              <div>
-                <h3>{{ row.title }}</h3>
-                <small>{{ row.details }}</small>
-              </div>
-              <span class="go">{{ row.goLabel }} →</span>
-            </a>
+          <li class="row">
+            <h3 [attr.lang]="row.language">{{ row.title }}</h3>
+            <div class="sessions">
+              @for (session of row.sessions; track session.key) {
+                <a
+                  class="session"
+                  [attr.aria-label]="session.label"
+                  [attr.hreflang]="session.language"
+                  [routerLink]="session.route"
+                >
+                  <time [attr.datetime]="session.startDate">{{
+                    session.dates
+                  }}</time>
+                  <mc-badge>{{ session.languageCode }}</mc-badge>
+                </a>
+              }
+            </div>
           </li>
         }
       </ul>
@@ -87,28 +94,11 @@ import { formatSessionDates, formatSessionTimes } from '@marmicode/workshop/ui';
 
     .row {
       display: grid;
-      grid-template-columns: 110px 1fr auto;
-      gap: 20px;
+      grid-template-columns: 1fr auto;
+      gap: 12px 20px;
       align-items: center;
       padding: 18px 24px;
       color: var(--mc-dark-text);
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .row:hover {
-      background: var(--mc-dark-surface);
-    }
-
-    .row:focus-visible {
-      outline: 2px solid var(--mc-accent);
-      outline-offset: -2px;
-    }
-
-    time {
-      color: var(--mc-accent);
-      font-family: var(--mc-font-mono);
-      font-size: 13px;
     }
 
     h3 {
@@ -117,23 +107,43 @@ import { formatSessionDates, formatSessionTimes } from '@marmicode/workshop/ui';
       font-weight: 600;
     }
 
-    small {
-      color: var(--mc-dark-muted);
+    .sessions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .go {
-      color: var(--mc-dark-muted);
-      font-size: 14px;
+    .session {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 14px;
+      border: 1px solid var(--mc-dark-line-strong);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+      transition: border-color 0.2s;
     }
 
-    .row:hover .go {
-      color: var(--mc-dark-text);
+    .session:hover {
+      border-color: rgba(var(--mc-accent-rgb), 0.6);
+    }
+
+    .session:focus-visible {
+      outline: 2px solid var(--mc-accent);
+      outline-offset: 2px;
+    }
+
+    time {
+      color: var(--mc-accent);
+      font-family: var(--mc-font-mono);
+      font-size: 13px;
+      white-space: nowrap;
     }
 
     @media (max-width: 600px) {
       .row {
         grid-template-columns: 1fr;
-        gap: 4px;
       }
     }
   `,
@@ -144,64 +154,51 @@ export class UpcomingSessionList {
   protected readonly workshopRouterHelper = workshopRouterHelper;
 
   protected readonly rows = computed(() =>
-    this.sessions().map(({ workshop, session }) => {
-      const labels = LABELS[workshop.language];
+    groupByWorkshop(this.sessions()).map(({ groupId, sessions }) => {
+      /* The page is in English: prefer the English title when that version has a session. */
+      const { workshop: titleWorkshop } =
+        sessions.find(({ workshop }) => workshop.language === 'en') ??
+        sessions[0];
       return {
-        key: `${workshop.id}-${session.startDate}`,
-        dateTile: formatDateTile(session),
-        details: [
-          labels.workshop,
-          labels.location[workshop.location],
-          labels.language,
-          formatSessionDates({
+        key: groupId,
+        language: titleWorkshop.language,
+        title: titleWorkshop.shortTitle,
+        sessions: sessions.map(({ workshop, session }) => {
+          const dates = formatSessionDates({
             session,
-            language: workshop.language,
+            language: 'en',
             short: true,
-          }),
-          formatSessionTimes(session),
-        ].join(' · '),
-        goLabel: labels.details,
-        language: workshop.language,
-        route: workshopRouterHelper.detail(workshop.id),
-        startDate: session.startDate,
-        title: workshop.shortTitle,
+          });
+          const languageCode = workshop.language.toUpperCase();
+          return {
+            key: `${workshop.id}-${session.startDate}`,
+            dates,
+            /* Starts like the visible text, then tells which workshop page the chip opens. */
+            label: `${dates} ${languageCode} · ${workshop.shortTitle}`,
+            language: workshop.language,
+            languageCode,
+            route: workshopRouterHelper.detail(workshop.id),
+            startDate: session.startDate,
+          };
+        }),
       };
     }),
   );
 }
 
-const LABELS: Record<
-  WorkshopLanguage,
-  {
-    details: string;
-    language: string;
-    location: Record<'online', string>;
-    workshop: string;
-  }
-> = {
-  en: {
-    details: 'Details',
-    language: '🇬🇧 English',
-    location: { online: 'Online' },
-    workshop: 'Workshop',
-  },
-  fr: {
-    details: 'Détails',
-    language: '🇫🇷 Français',
-    location: { online: 'En ligne' },
-    workshop: 'Formation',
-  },
-};
-
 /**
- * "DEC 08": the same short English tile for every language, like a calendar.
+ * Groups the sessions of the language versions of the same workshop (same `groupId`),
+ * keeping the order of the sessions: groups are ordered by their first session.
+ * A workshop without a `groupId` is its own group.
  */
-function formatDateTile(session: Session): string {
-  return new Intl.DateTimeFormat('en-US', {
-    day: '2-digit',
-    month: 'short',
-    timeZone: 'UTC',
-  })
-    .format(new Date(`${session.startDate}T00:00:00Z`))
-    .toUpperCase();
+function groupByWorkshop(
+  upcomingSessions: UpcomingSession[],
+): Array<{ groupId: string; sessions: UpcomingSession[] }> {
+  const groups = new Map<string, UpcomingSession[]>();
+  for (const upcomingSession of upcomingSessions) {
+    const { workshop } = upcomingSession;
+    const groupId = workshop.groupId ?? workshop.id;
+    groups.set(groupId, [...(groups.get(groupId) ?? []), upcomingSession]);
+  }
+  return Array.from(groups, ([groupId, sessions]) => ({ groupId, sessions }));
 }

@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import {
-  Button,
-  ClosingSection,
   CookCard,
+  CookMotto,
   createBasicPageInfo,
-  NewsletterBand,
+  NewsletterForm,
   PageComponent,
 } from '@marmicode/shared/ui';
 import { TODAY } from '@marmicode/shared/utils';
@@ -16,24 +15,28 @@ import { HomeTiles } from './home-tiles.ng';
 import { UpcomingSessionList } from './upcoming-session-list.ng';
 
 /**
- * Dark home page: hero, tiles, upcoming events, the cook and the contact section.
+ * Dark home page, five sections: hero, what I believe, tiles, upcoming events,
+ * and the closing block (the cook card with the newsletter form and the contact link).
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-home-page',
   imports: [
-    Button,
-    ClosingSection,
     CookCard,
+    CookMotto,
     HomeHero,
     HomeTiles,
-    NewsletterBand,
+    NewsletterForm,
     PageComponent,
     UpcomingSessionList,
   ],
   template: `
     <mc-page [info]="pageInfo">
       <mc-home-hero class="wrap" />
+
+      <section class="wrap belief-section">
+        <mc-cook-motto />
+      </section>
 
       <section class="wrap tiles-section">
         <h2>Pick what you're hungry for.</h2>
@@ -45,38 +48,28 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
         <mc-upcoming-session-list [sessions]="upcomingSessions" />
       </section>
 
-      <section class="wrap">
-        <mc-cook-card />
-      </section>
-
-      <section class="wrap">
-        <mc-newsletter-band
-          description="New articles, videos and workshop dates. No spam, just the sauce."
-          heading="Fresh recipes in your inbox."
-          source="home"
-        />
-      </section>
-
-      <section class="wrap contact-section">
-        <mc-closing-section
-          eyebrow="// contact"
-          description="Workshop, coaching, or just a question?"
-        >
-          Let's cook something <span class="mc-gradient-text">together.</span>
-          <a
-            mcButton
-            slot="actions"
-            [href]="externalLinks.contactFormUrl"
-            rel="noopener"
-            target="_blank"
-          >
-            Contact me
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
-        </mc-closing-section>
+      <section class="wrap closing-section">
+        <mc-cook-card>
+          <div class="newsletter">
+            <div>
+              <h2>Fresh recipes in your inbox.</h2>
+              <p>
+                New articles, videos and workshop dates. No spam, just the
+                sauce.
+              </p>
+            </div>
+            <mc-newsletter-form source="home" />
+            <p class="contact">
+              Workshop, coaching, or just a question?
+              <a
+                [href]="externalLinks.contactFormUrl"
+                rel="noopener"
+                target="_blank"
+                >Contact me →</a
+              >
+            </p>
+          </div>
+        </mc-cook-card>
       </section>
     </mc-page>
   `,
@@ -90,23 +83,16 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       padding: 72px 0;
     }
 
+    .belief-section {
+      padding: 24px 0;
+    }
+
     .tiles-section {
       padding-top: 48px;
     }
 
-    .contact-section {
+    .closing-section {
       padding-bottom: 120px;
-    }
-
-    svg {
-      flex: none;
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     h2 {
@@ -115,6 +101,47 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.08;
+    }
+
+    /* Like the newsletter band: text left, form right, then the contact line. */
+    .newsletter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .newsletter h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .newsletter p {
+      margin: 0;
+      color: var(--mc-dark-muted);
+    }
+
+    .contact {
+      flex-basis: 100%;
+    }
+
+    .contact a {
+      color: var(--mc-dark-text);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .contact a:hover {
+      color: var(--mc-accent-bright);
+    }
+
+    .contact a:focus-visible {
+      outline: 2px solid var(--mc-accent);
+      outline-offset: 2px;
     }
   `,
 })

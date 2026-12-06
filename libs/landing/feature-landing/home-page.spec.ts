@@ -23,30 +23,106 @@ describe(HomePage.name, () => {
     ]);
   });
 
-  it('hero chip points to the cohort', async () => {
-    const { getHeroLink } = await mountHomePage();
+  it('has five sections: hero, what I believe, tiles, upcoming events and closing block', async () => {
+    const { getSectionLabels } = await mountHomePage();
 
-    const chip = getHeroLink('From Drift to Trust');
-
-    expect(chip?.text).toContain('6-week');
-    expect(chip?.href).toBe('/cohorts/from-drift-to-trust-for-angular');
+    expect(getSectionLabels()).toEqual([
+      'Trust, baked in.',
+      '// what I believe',
+      "Pick what you're hungry for.",
+      'Upcoming events',
+      '// the cook',
+    ]);
   });
 
-  it('upcoming events list the workshop sessions', async () => {
+  it('hero has one button to the cohort and one text link to the library', async () => {
+    const { getHeroLinks } = await mountHomePage();
+
+    expect(getHeroLinks()).toEqual([
+      {
+        text: 'Join the cohort',
+        href: '/cohorts/from-drift-to-trust-for-angular',
+        isButton: true,
+      },
+      { text: 'Browse the library →', href: '/library', isButton: false },
+    ]);
+  });
+
+  it('upcoming events group the sessions of the same workshop in one row', async () => {
     const { getEventRows } = await mountHomePage({
       today: '2026-11-27',
       workshops: [
         createFakeWorkshop({
-          id: 'cooking-en',
+          id: 'cooking',
+          groupId: 'cooking',
           shortTitle: 'Cooking',
           language: 'en',
           sessions: [
-            createFakeSession({ startDate: '2026-12-08' }),
+            createFakeSession({
+              startDate: '2026-12-08',
+              endDate: '2026-12-09',
+            }),
             createFakeSession({ startDate: '2026-11-20' }),
           ],
         }),
         createFakeWorkshop({
-          id: 'cuisine-fr',
+          id: 'cuisine',
+          groupId: 'cooking',
+          shortTitle: 'Cuisine',
+          language: 'fr',
+          sessions: [
+            createFakeSession({
+              startDate: '2026-12-01',
+              endDate: '2026-12-02',
+            }),
+          ],
+        }),
+        createFakeWorkshop({
+          id: 'baking',
+          groupId: 'baking',
+          shortTitle: 'Baking',
+          language: 'en',
+          sessions: [createFakeSession({ startDate: '2026-12-03' })],
+        }),
+      ],
+    });
+
+    expect(getEventRows()).toEqual([
+      {
+        title: 'Cooking',
+        sessions: [
+          {
+            dates: 'Dec 1 – 2',
+            language: 'FR',
+            href: '/trainings/cuisine',
+          },
+          {
+            dates: 'Dec 8 – 9',
+            language: 'EN',
+            href: '/trainings/cooking',
+          },
+        ],
+      },
+      {
+        title: 'Baking',
+        sessions: [
+          { dates: 'Dec 3', language: 'EN', href: '/trainings/baking' },
+        ],
+      },
+    ]);
+  });
+
+  it('upcoming events keep workshops without a group in their own row', async () => {
+    const { getEventRows } = await mountHomePage({
+      today: '2026-11-27',
+      workshops: [
+        createFakeWorkshop({
+          id: 'cooking',
+          shortTitle: 'Cooking',
+          sessions: [createFakeSession({ startDate: '2026-12-08' })],
+        }),
+        createFakeWorkshop({
+          id: 'cuisine',
           shortTitle: 'Cuisine',
           language: 'fr',
           sessions: [createFakeSession({ startDate: '2026-12-01' })],
@@ -54,19 +130,9 @@ describe(HomePage.name, () => {
       ],
     });
 
-    expect(getEventRows()).toEqual([
-      {
-        date: 'DEC 01',
-        title: 'Cuisine',
-        href: '/trainings/cuisine-fr',
-        lang: 'fr',
-      },
-      {
-        date: 'DEC 08',
-        title: 'Cooking',
-        href: '/trainings/cooking-en',
-        lang: 'en',
-      },
+    expect(getEventRows().map(({ title }) => title)).toEqual([
+      'Cuisine',
+      'Cooking',
     ]);
   });
 
@@ -85,6 +151,25 @@ describe(HomePage.name, () => {
     expect(getEventRows()).toEqual([]);
     expect(getEventsText()).toContain('No public session scheduled right now.');
     expect(getEventsLinks()).toEqual(['/trainings']);
+  });
+
+  it('closing block is the cook card with the newsletter form and a contact link', async () => {
+    const { getClosing } = await mountHomePage();
+
+    expect(getClosing()).toEqual({
+      text: expect.stringContaining('Software Cook'),
+      chips: ['Angular GDE', 'Nx Champion', 'XP coach', 'Mediocre sailor ⛵'],
+      newsletterFormAction: expect.stringContaining('list-manage.com'),
+      links: [
+        { text: 'Contact me →', href: 'https://forms.gle/EAUNbXtXQFCapQCd8' },
+      ],
+    });
+  });
+
+  it('shows the motto under the hero only, not in the cook card', async () => {
+    const { getMottoCount } = await mountHomePage();
+
+    expect(getMottoCount()).toEqual({ page: 1, cookCard: 0 });
   });
 });
 
@@ -109,18 +194,36 @@ async function mountHomePage({
   const host: HTMLElement = fixture.nativeElement;
 
   return {
-    /* Each upcoming session is a link with a date tile and a heading. */
+    getClosing() {
+      const closing = host.querySelector('.closing-section');
+      return {
+        text: getTextContent(closing),
+        chips: Array.from(
+          closing?.querySelectorAll('mc-cook-card li') ?? [],
+        ).map(getTextContent),
+        newsletterFormAction: closing
+          ?.querySelector('mc-newsletter-form form')
+          ?.getAttribute('action'),
+        links: Array.from(closing?.querySelectorAll('a') ?? []).map(
+          (anchor) => ({
+            text: getTextContent(anchor),
+            href: anchor.getAttribute('href'),
+          }),
+        ),
+      };
+    },
+    /* Each row is a workshop title followed by one link per session. */
     getEventRows() {
       return Array.from(
-        host.querySelectorAll<HTMLAnchorElement>('mc-upcoming-session-list a'),
-      )
-        .filter((anchor) => anchor.querySelector('h3'))
-        .map((anchor) => ({
-          date: getTextContent(anchor.querySelector('time')),
-          title: getTextContent(anchor.querySelector('h3')),
+        host.querySelectorAll('mc-upcoming-session-list li'),
+      ).map((row) => ({
+        title: getTextContent(row.querySelector('h3')),
+        sessions: Array.from(row.querySelectorAll('a')).map((anchor) => ({
+          dates: getTextContent(anchor.querySelector('time')),
+          language: getTextContent(anchor.querySelector('mc-badge')),
           href: anchor.getAttribute('href'),
-          lang: anchor.getAttribute('lang'),
-        }));
+        })),
+      }));
     },
     getEventsLinks() {
       return Array.from(
@@ -130,15 +233,30 @@ async function mountHomePage({
     getEventsText() {
       return getTextContent(host.querySelector('mc-upcoming-session-list'));
     },
-    /* First link of the hero that contains `text`. */
-    getHeroLink(text: string) {
-      const anchor = Array.from(
+    getHeroLinks() {
+      return Array.from(
         host.querySelectorAll<HTMLAnchorElement>('mc-home-hero a'),
-      ).find((anchor) => getTextContent(anchor)?.includes(text));
-
-      return anchor
-        ? { text: getTextContent(anchor), href: anchor.getAttribute('href') }
-        : undefined;
+      ).map((anchor) => ({
+        text: getTextContent(anchor),
+        href: anchor.getAttribute('href'),
+        isButton: anchor.hasAttribute('mcButton'),
+      }));
+    },
+    getMottoCount() {
+      return {
+        page: host.querySelectorAll('mc-cook-motto').length,
+        cookCard: host.querySelectorAll('mc-cook-card mc-cook-motto').length,
+      };
+    },
+    /* The hero and each section, labelled by its heading or else its eyebrow. */
+    getSectionLabels() {
+      return Array.from(host.querySelectorAll('mc-home-hero, section')).map(
+        (section) =>
+          getTextContent(
+            section.querySelector('h1, :scope > h2') ??
+              section.querySelector('.mc-eyebrow'),
+          ),
+      );
     },
     /* Each tile is a link with a heading. */
     getTiles() {

@@ -3,6 +3,7 @@ export { Badge } from './lib/badge.ng';
 export { Button } from './lib/button.ng';
 export { ClosingSection } from './lib/closing-section.ng';
 export { CookCard } from './lib/cook-card.ng';
+export { CookMotto } from './lib/cook-motto.ng';
 export { cookPicture } from './lib/cook-picture';
 export { CookPortrait } from './lib/cook-portrait.ng';
 export { CtaBand } from './lib/cta-band.ng';

@@ -1,12 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CookMotto } from './cook-motto.ng';
 import { cookPicture } from './cook-picture';
 
 /**
  * Dark horizontal block: photo left, bio right, credential chips (home, workshop, cohort).
+ * Under a separator: the motto, or the projected content when there is some
+ * (the home page shows the motto under its hero and projects its newsletter form here).
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-cook-card',
+  imports: [CookMotto],
   template: `
     <div class="banner">
       <img
@@ -39,16 +43,8 @@ import { cookPicture } from './cook-picture';
           <li>Mediocre sailor ⛵</li>
         </ul>
       </div>
-      <div class="motto">
-        <span class="mc-eyebrow">// what I believe</span>
-        <p>
-          It's easy to build software that works, and agents made it even
-          easier.<br />
-          It's harder to keep it working.<br />
-          The real challenge is doing so at a predictable cost.<br />
-          That takes <b>trust</b>: in your agents, in your tests, in your
-          software, and in each other.
-        </p>
+      <div class="footer">
+        <ng-content><mc-cook-motto /></ng-content>
       </div>
     </div>
   `,
@@ -92,22 +88,10 @@ import { cookPicture } from './cook-picture';
       font-weight: 600;
     }
 
-    .motto {
+    .footer {
       grid-column: 1 / -1;
       padding: 28px 4px 8px;
       border-top: 1px solid var(--mc-dark-line);
-    }
-
-    .banner .motto p {
-      margin: 10px 0 0;
-      color: var(--mc-dark-text);
-      font-size: 18px;
-      font-style: italic;
-      line-height: 1.6;
-    }
-
-    .banner .motto b {
-      color: var(--mc-accent-bright);
     }
 
     .spice code {
