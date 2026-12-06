@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { cookPicture } from './cook-picture';
 
 /**
- * Younes's photo card, shared by the home and coaching heroes so both show the same picture.
- * The overlapping name tag is on by default; the home hero turns it off as its byline already names him.
+ * Younes's photo card with an overlapping name tag, shared by the home and coaching heroes
+ * so both show exactly the same card.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,12 +18,10 @@ import { cookPicture } from './cook-picture';
         [width]="cookPicture.width"
         sizes="(max-width: 900px) calc(100vw - 32px), 480px"
       />
-      @if (nameTag()) {
-        <figcaption class="name-tag">
-          <b>Younes Jaaidi</b>
-          <small>Software Cook · Angular GDE · Nx Champion</small>
-        </figcaption>
-      }
+      <figcaption class="name-tag">
+        <b>Younes Jaaidi</b>
+        <small>Software Cook · Angular GDE · Nx Champion</small>
+      </figcaption>
     </figure>
   `,
   styles: `
@@ -91,7 +89,5 @@ import { cookPicture } from './cook-picture';
   `,
 })
 export class CookPortrait {
-  nameTag = input(true);
-
   protected readonly cookPicture = cookPicture;
 }

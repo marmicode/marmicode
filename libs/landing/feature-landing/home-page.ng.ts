@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { externalLinks } from '@marmicode/shared/router-helpers';
 import {
-  CookBio,
+  CookCard,
   CookMotto,
   createBasicPageInfo,
   NewsletterForm,
@@ -16,13 +16,13 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
 
 /**
  * Dark home page, five sections: hero, what I believe, tiles, upcoming events,
- * and the closing block (short bio, newsletter form and contact link).
+ * and the closing block (the cook card with the newsletter form and the contact link).
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'mc-home-page',
   imports: [
-    CookBio,
+    CookCard,
     CookMotto,
     HomeHero,
     HomeTiles,
@@ -50,13 +50,15 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       </section>
 
       <section class="wrap closing-section">
-        <div class="closing mc-surface">
-          <mc-cook-bio />
+        <mc-cook-card>
           <div class="newsletter">
-            <h2>Fresh recipes in your inbox.</h2>
-            <p>
-              New articles, videos and workshop dates. No spam, just the sauce.
-            </p>
+            <div>
+              <h2>Fresh recipes in your inbox.</h2>
+              <p>
+                New articles, videos and workshop dates. No spam, just the
+                sauce.
+              </p>
+            </div>
             <mc-newsletter-form source="home" />
             <p class="contact">
               Workshop, coaching, or just a question?
@@ -68,7 +70,7 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
               >
             </p>
           </div>
-        </div>
+        </mc-cook-card>
       </section>
     </mc-page>
   `,
@@ -102,14 +104,13 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
       line-height: 1.08;
     }
 
-    .closing {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 420px);
-      gap: 32px 48px;
+    /* Like the newsletter band: text left, form right, then the contact line. */
+    .newsletter {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      padding: 28px;
-      border-radius: 24px;
-      color: var(--mc-dark-text);
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .newsletter h2 {
@@ -120,12 +121,12 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
     }
 
     .newsletter p {
-      margin: 0 0 20px;
+      margin: 0;
       color: var(--mc-dark-muted);
     }
 
-    .newsletter .contact {
-      margin: 20px 0 0;
+    .contact {
+      flex-basis: 100%;
     }
 
     .contact a {
@@ -142,12 +143,6 @@ import { UpcomingSessionList } from './upcoming-session-list.ng';
     .contact a:focus-visible {
       outline: 2px solid var(--mc-accent);
       outline-offset: 2px;
-    }
-
-    @media (max-width: 860px) {
-      .closing {
-        grid-template-columns: 1fr;
-      }
     }
   `,
 })

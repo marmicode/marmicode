@@ -8,10 +8,10 @@ import {
 import { Button, cookPicture, CookPortrait } from '@marmicode/shared/ui';
 
 /**
- * Dark hero: "Trust, baked in.", first-person pitch, "by Younes Jaaidi" byline,
- * then one button (**Join the cohort**) and one text link (**Browse the library**).
- * Desktop: copy left, Younes's photo right, without its name tag as the byline already names him.
- * Mobile: no photo, a small avatar in the byline instead.
+ * Dark hero: "Trust, baked in.", first-person pitch, then one button (**Join the cohort**)
+ * and one text link (**Browse the library**).
+ * Desktop: copy left, Younes's photo card right with a name tag.
+ * Mobile: no photo card, a "by Younes Jaaidi" byline with a small avatar instead.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,7 +42,7 @@ import { Button, cookPicture, CookPortrait } from '@marmicode/shared/ui';
       </div>
     </div>
 
-    <mc-cook-portrait class="portrait" [nameTag]="false" />
+    <mc-cook-portrait class="portrait" />
   `,
   styles: `
     :host {
@@ -119,8 +119,9 @@ import { Button, cookPicture, CookPortrait } from '@marmicode/shared/ui';
       stroke-linejoin: round;
     }
 
+    /* Byline: mobile only, where the photo card is hidden. */
     .byline {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 10px;
       margin: -16px 0 28px;
@@ -133,9 +134,7 @@ import { Button, cookPicture, CookPortrait } from '@marmicode/shared/ui';
       font-weight: 600;
     }
 
-    /* Avatar: mobile only, where the photo is hidden. */
     .face {
-      display: none;
       flex: none;
       width: 28px;
       height: 28px;
@@ -147,8 +146,8 @@ import { Button, cookPicture, CookPortrait } from '@marmicode/shared/ui';
         display: block;
       }
 
-      .face {
-        display: block;
+      .byline {
+        display: flex;
       }
 
       .portrait {

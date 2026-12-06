@@ -2,7 +2,6 @@ export { Accordion } from './lib/accordion.ng';
 export { Badge } from './lib/badge.ng';
 export { Button } from './lib/button.ng';
 export { ClosingSection } from './lib/closing-section.ng';
-export { CookBio } from './lib/cook-bio.ng';
 export { CookCard } from './lib/cook-card.ng';
 export { CookMotto } from './lib/cook-motto.ng';
 export { cookPicture } from './lib/cook-picture';

@@ -9,6 +9,12 @@ describe(CookCard.name, () => {
     expect(getText()).toContain('Software Cook');
     expect(getText()).toContain('Angular GDE');
   });
+
+  it('cook card shows the motto by default', async () => {
+    const { getText } = await mountCookCard();
+
+    expect(getText()).toContain('// what I believe');
+  });
 });
 
 async function mountCookCard() {

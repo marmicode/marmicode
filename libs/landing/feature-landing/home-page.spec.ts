@@ -48,14 +48,6 @@ describe(HomePage.name, () => {
     ]);
   });
 
-  it('shows the cook picture once and names him twice at most', async () => {
-    const { getCookNameCount, getPictureCount } = await mountHomePage();
-
-    /* The hero holds the picture and its small avatar crop: CSS shows one or the other. */
-    expect(getPictureCount()).toEqual({ hero: 2, rest: 0 });
-    expect(getCookNameCount()).toBe(2);
-  });
-
   it('upcoming events group the sessions of the same workshop in one row', async () => {
     const { getEventRows } = await mountHomePage({
       today: '2026-11-27',
@@ -161,7 +153,7 @@ describe(HomePage.name, () => {
     expect(getEventsLinks()).toEqual(['/trainings']);
   });
 
-  it('closing block has the bio, the newsletter form and a contact link', async () => {
+  it('closing block is the cook card with the newsletter form and a contact link', async () => {
     const { getClosing } = await mountHomePage();
 
     expect(getClosing()).toEqual({
@@ -172,7 +164,12 @@ describe(HomePage.name, () => {
         { text: 'Contact me →', href: 'https://forms.gle/EAUNbXtXQFCapQCd8' },
       ],
     });
-    expect(getClosing().text).not.toContain('favorite spice');
+  });
+
+  it('shows the motto under the hero only, not in the cook card', async () => {
+    const { getMottoCount } = await mountHomePage();
+
+    expect(getMottoCount()).toEqual({ page: 1, cookCard: 0 });
   });
 });
 
@@ -202,7 +199,7 @@ async function mountHomePage({
       return {
         text: getTextContent(closing),
         chips: Array.from(
-          closing?.querySelectorAll('mc-cook-bio li') ?? [],
+          closing?.querySelectorAll('mc-cook-card li') ?? [],
         ).map(getTextContent),
         newsletterFormAction: closing
           ?.querySelector('mc-newsletter-form form')
@@ -214,9 +211,6 @@ async function mountHomePage({
           }),
         ),
       };
-    },
-    getCookNameCount() {
-      return (getTextContent(host) ?? '').split('Younes Jaaidi').length - 1;
     },
     /* Each row is a workshop title followed by one link per session. */
     getEventRows() {
@@ -248,14 +242,10 @@ async function mountHomePage({
         isButton: anchor.hasAttribute('mcButton'),
       }));
     },
-    getPictureCount() {
-      const images = Array.from(host.querySelectorAll('img'));
-      const heroImages = images.filter((image) =>
-        image.closest('mc-home-hero'),
-      );
+    getMottoCount() {
       return {
-        hero: heroImages.length,
-        rest: images.length - heroImages.length,
+        page: host.querySelectorAll('mc-cook-motto').length,
+        cookCard: host.querySelectorAll('mc-cook-card mc-cook-motto').length,
       };
     },
     /* The hero and each section, labelled by its heading or else its eyebrow. */
