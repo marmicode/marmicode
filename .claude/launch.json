@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "marmicode",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["nx", "serve", "marmicode"],
+      "port": 4200
+    }
+  ]
+}

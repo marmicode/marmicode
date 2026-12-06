@@ -18,9 +18,12 @@ import {
   SegmentedControl,
   SegmentedControlOption,
 } from '@marmicode/shared/ui';
-import { resourceSearchRouterHelper } from '@marmicode/shared/router-helpers';
+import {
+  externalLinks,
+  resourceSearchRouterHelper,
+} from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
-import { CookbookBanner } from './cookbook-banner.ng';
+import { FreeResourceBanner } from './free-resource-banner.ng';
 import { TopicFilter } from './topic-filter.ng';
 
 /**
@@ -32,7 +35,7 @@ import { TopicFilter } from './topic-filter.ng';
   selector: 'mc-library-page',
   imports: [
     Button,
-    CookbookBanner,
+    FreeResourceBanner,
     NewsletterBand,
     PageComponent,
     PageHeader,
@@ -44,13 +47,28 @@ import { TopicFilter } from './topic-filter.ng';
     <mc-page [info]="pageInfo">
       <mc-page-header
         class="wrap"
-        description="Articles, videos and the cookbook. Search by what you want to learn, or just browse what's fresh."
+        description="Articles, videos, the cookbook and agent skills. Search by what you want to learn, or just browse what's fresh."
       >
         Recipes, talks &amp; tips,
         <span class="mc-gradient-text">on&nbsp;the&nbsp;house.</span>
       </mc-page-header>
 
-      <mc-cookbook-banner class="wrap cookbook" />
+      <div class="wrap free-resources">
+        <mc-free-resource-banner
+          emoji="📖"
+          heading="The Cookbook"
+          description="The sauce (the why), the ingredients (the tools) and the recipes (the how) for testing, Angular and Nx."
+          cta="Open the cookbook"
+          [href]="externalLinks.cookbookUrl"
+        />
+        <mc-free-resource-banner
+          emoji="🧑‍🍳"
+          heading="Agent Skills"
+          description="Charted Coding and Angular testing skills for your coding agent."
+          cta="Get the skills"
+          [href]="externalLinks.skillsUrl"
+        />
+      </div>
 
       <div class="wrap tools">
         <h2>
@@ -112,7 +130,10 @@ import { TopicFilter } from './topic-filter.ng';
       margin-inline: auto;
     }
 
-    .cookbook {
+    .free-resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 14px;
       margin-top: 8px;
     }
 
@@ -215,6 +236,7 @@ import { TopicFilter } from './topic-filter.ng';
   `,
 })
 export class LibraryPage {
+  protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Library',
     description: 'JavaScript, Angular & Testing Resources',

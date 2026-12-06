@@ -30,7 +30,7 @@ import { Badge } from '@marmicode/shared/ui';
         </div>
       </div>
       <h3>The Library</h3>
-      <p>Articles, videos and the free cookbooks.</p>
+      <p>Articles, videos, the cookbook and agent skills.</p>
       <span class="go"
         >Open the library <ng-container *ngTemplateOutlet="arrow"
       /></span>
