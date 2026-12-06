@@ -85,10 +85,20 @@ describe(LibraryPage.name, () => {
   });
 
   it('cookbook banner links to the cookbook', async () => {
-    const { getCookbookLink, isAboveTheList } = await mountLibraryPage();
+    const { getLink, isAboveTheList } = await mountLibraryPage();
 
-    const link = getCookbookLink();
+    const link = getLink('https://cookbook.marmicode.io');
 
+    expect(link?.getAttribute('target')).toBe('_blank');
+    expect(isAboveTheList(link)).toBe(true);
+  });
+
+  it('skills banner links to the agent skills', async () => {
+    const { getLink, isAboveTheList } = await mountLibraryPage();
+
+    const link = getLink('https://github.com/marmicode/skills');
+
+    expect(link?.textContent).toContain('Agent Skills');
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(isAboveTheList(link)).toBe(true);
   });
@@ -190,8 +200,7 @@ async function mountLibraryPage({
         ?.click();
       await harness.fixture.whenStable();
     },
-    getCookbookLink: () =>
-      host.querySelector('a[href="https://cookbook.marmicode.io"]'),
+    getLink: (href: string) => host.querySelector(`a[href="${href}"]`),
     /* Whether the element comes before the first resource row. */
     isAboveTheList: (element: Element | null) => {
       const firstRow = host.querySelector('mc-resource-row');

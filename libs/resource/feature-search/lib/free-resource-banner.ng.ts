@@ -1,25 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { externalLinks } from '@marmicode/shared/router-helpers';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Banner linking to the cookbook in a new tab.
+ * "Free" banner linking to an external resource (the cookbook, the agent skills…) in a new tab.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'mc-cookbook-banner',
+  selector: 'mc-free-resource-banner',
   template: `
-    <a [href]="cookbookUrl" rel="noopener" target="_blank">
-      <span class="emoji" aria-hidden="true">📖</span>
+    <a [href]="href()" rel="noopener" target="_blank">
+      <span class="emoji" aria-hidden="true">{{ emoji() }}</span>
       <span class="text">
-        <b>The Cookbook</b>
+        <b>{{ heading() }}</b>
         <span class="tag">Free</span>
-        <small>
-          The sauce (the why), the ingredients (the tools) and the recipes (the
-          how) for testing, Angular and Nx.
-        </small>
+        <small>{{ description() }}</small>
       </span>
       <span class="go">
-        Open the cookbook
+        {{ cta() }}
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -36,7 +32,9 @@ import { externalLinks } from '@marmicode/shared/router-helpers';
 
     a {
       position: relative;
+      box-sizing: border-box;
       display: flex;
+      height: 100%;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px 18px;
@@ -130,6 +128,10 @@ import { externalLinks } from '@marmicode/shared/router-helpers';
     }
   `,
 })
-export class CookbookBanner {
-  protected readonly cookbookUrl = externalLinks.cookbookUrl;
+export class FreeResourceBanner {
+  readonly emoji = input.required<string>();
+  readonly heading = input.required<string>();
+  readonly description = input.required<string>();
+  readonly href = input.required<string>();
+  readonly cta = input.required<string>();
 }

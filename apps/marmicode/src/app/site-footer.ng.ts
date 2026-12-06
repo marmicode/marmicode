@@ -107,6 +107,7 @@ export class SiteFooter {
     { label: 'Bluesky', href: 'https://bsky.app/profile/younesjd.dev' },
     { label: 'X', href: 'https://x.com/yjaaidi' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/yjaaidi' },
+    { label: 'GitHub', href: 'https://github.com/marmicode' },
   ];
   protected readonly legalLinks = [
     { label: 'Legal', href: 'https://courses.marmicode.io/pages/legal' },
