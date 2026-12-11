@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import {
   blogPostDetailRouterHelper,
   coachingRouterHelper,
@@ -122,7 +123,11 @@ export const routes: Routes = [
   /* Workshop pages moved from `/trainings/:workshopId` to `/workshops/:workshopId`. */
   {
     path: `${trainingRouterHelper.TRAINING_LIST_PATH}/${workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH}`,
-    redirectTo: workshopRouterHelper.WORKSHOP_DETAIL_PATH,
+    redirectTo: ({ params, queryParams, fragment }) =>
+      inject(Router).createUrlTree(
+        workshopRouterHelper.detail(params['workshopId']),
+        { queryParams, fragment: fragment ?? undefined },
+      ),
   },
 
   /* Trainings. */
