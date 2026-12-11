@@ -205,8 +205,8 @@ export class SiteNav {
       label: 'Training',
       route: workshopRouterHelper.list(),
       sectionPaths: [
+        workshopRouterHelper.TRAINING_LIST_PATH,
         workshopRouterHelper.WORKSHOP_LIST_PATH,
-        workshopRouterHelper.WORKSHOPS_PATH,
         cohortRouterHelper.COHORT_LIST_PATH,
       ],
     },

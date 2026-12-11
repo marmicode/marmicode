@@ -100,7 +100,7 @@ export const routes: Routes = [
 
   /* Workshops. */
   {
-    path: workshopRouterHelper.WORKSHOPS_PATH,
+    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
     providers: [provideChatWidget()],
     children: [
       /* Trainings moved from `/workshops` to `/trainings`. */
@@ -119,7 +119,7 @@ export const routes: Routes = [
 
   /* Trainings. */
   {
-    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    path: workshopRouterHelper.TRAINING_LIST_PATH,
     providers: [provideChatWidget()],
     children: [
       /* Training list. */
