@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
 import { MarkdownBlockComponent } from '@marmicode/block/ui';
 import {
   externalLinks,
+  trainingRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import {
@@ -630,7 +631,7 @@ export class WorkshopPage {
   protected breadcrumb = computed(() => [
     {
       label: this.labels().breadcrumbTraining,
-      link: { route: workshopRouterHelper.list() },
+      link: { route: trainingRouterHelper.list() },
     },
     { label: this.labels().breadcrumbWorkshops },
   ]);

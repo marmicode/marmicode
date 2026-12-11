@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import {
   coachingRouterHelper,
   resourceSearchRouterHelper,
-  workshopRouterHelper,
+  trainingRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { Badge } from '@marmicode/shared/ui';
 
@@ -38,7 +38,7 @@ import { Badge } from '@marmicode/shared/ui';
 
     <a
       class="tile mc-surface mc-surface-interactive mc-surface-highlighted"
-      [routerLink]="workshopRouterHelper.list()"
+      [routerLink]="trainingRouterHelper.list()"
     >
       <div class="head">
         <div class="ico" aria-hidden="true">
@@ -190,5 +190,5 @@ import { Badge } from '@marmicode/shared/ui';
 export class HomeTiles {
   protected readonly coachingRouterHelper = coachingRouterHelper;
   protected readonly resourceSearchRouterHelper = resourceSearchRouterHelper;
-  protected readonly workshopRouterHelper = workshopRouterHelper;
+  protected readonly trainingRouterHelper = trainingRouterHelper;
 }

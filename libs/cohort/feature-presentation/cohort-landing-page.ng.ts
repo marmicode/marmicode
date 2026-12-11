@@ -8,7 +8,7 @@ import {
 } from '@marmicode/cohort/core';
 import {
   cohortRouterHelper,
-  workshopRouterHelper,
+  trainingRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import {
   Accordion,
@@ -366,7 +366,7 @@ export class CohortLandingPage {
   protected breadcrumb = [
     {
       label: this.labels.breadcrumbTraining,
-      link: { route: workshopRouterHelper.list() },
+      link: { route: trainingRouterHelper.list() },
     },
     { label: this.labels.breadcrumbCohort },
   ];

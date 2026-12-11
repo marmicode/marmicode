@@ -4,6 +4,7 @@ import {
   coachingRouterHelper,
   cohortRouterHelper,
   resourceSearchRouterHelper,
+  trainingRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { provideChatWidget } from './chat/chat';
@@ -107,7 +108,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: workshopRouterHelper.listUrl(),
+        redirectTo: trainingRouterHelper.listUrl(),
       },
       /* Workshop page. */
       {
@@ -119,7 +120,7 @@ export const routes: Routes = [
 
   /* Trainings. */
   {
-    path: workshopRouterHelper.TRAINING_LIST_PATH,
+    path: trainingRouterHelper.TRAINING_LIST_PATH,
     providers: [provideChatWidget()],
     children: [
       /* Training list. */
