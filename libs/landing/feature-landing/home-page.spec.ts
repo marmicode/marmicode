@@ -94,19 +94,19 @@ describe(HomePage.name, () => {
           {
             dates: 'Dec 1 – 2',
             language: 'FR',
-            href: '/trainings/cuisine',
+            href: '/workshops/cuisine',
           },
           {
             dates: 'Dec 8 – 9',
             language: 'EN',
-            href: '/trainings/cooking',
+            href: '/workshops/cooking',
           },
         ],
       },
       {
         title: 'Baking',
         sessions: [
-          { dates: 'Dec 3', language: 'EN', href: '/trainings/baking' },
+          { dates: 'Dec 3', language: 'EN', href: '/workshops/baking' },
         ],
       },
     ]);

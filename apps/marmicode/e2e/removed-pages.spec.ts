@@ -15,8 +15,8 @@ test.describe('removed pages', () => {
     { from: '/learn/angular-signals', to: '/library' },
     { from: '/workshops', to: '/trainings' },
     {
-      from: '/workshops/pragmatic-angular-testing',
-      to: '/trainings/pragmatic-angular-testing',
+      from: '/trainings/pragmatic-angular-testing',
+      to: '/workshops/pragmatic-angular-testing',
     },
   ]) {
     test(`${from} redirects to ${to}`, async ({ glove }) => {

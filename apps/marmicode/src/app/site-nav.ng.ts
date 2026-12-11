@@ -206,6 +206,7 @@ export class SiteNav {
       route: workshopRouterHelper.list(),
       sectionPaths: [
         workshopRouterHelper.WORKSHOP_LIST_PATH,
+        workshopRouterHelper.WORKSHOPS_PATH,
         cohortRouterHelper.COHORT_LIST_PATH,
       ],
     },

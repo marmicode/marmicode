@@ -43,7 +43,7 @@
         },
         {
           "source": "/workshops/pragmatic-angular-testing-full-course",
-          "destination": "/trainings/pragmatic-angular-testing",
+          "destination": "/workshops/pragmatic-angular-testing",
           "type": 301
         },
         {
@@ -52,8 +52,8 @@
           "type": 301
         },
         {
-          "source": "/workshops/:workshopId",
-          "destination": "/trainings/:workshopId",
+          "source": "/trainings/:workshopId",
+          "destination": "/workshops/:workshopId",
           "type": 301
         },
         {
