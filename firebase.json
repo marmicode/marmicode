@@ -14,8 +14,14 @@
             }
           ]
         },
+        // Matches only the `/trainings/:workshopId` -> `/workshops/:workshopId/?source=marmicode`
+        // redirect destination (Firebase matches `headers` against post-redirect paths), so stale
+        // cached `301 /workshops/:id -> /trainings/:id` entries are evicted without clearing cache
+        // on normal `/workshops/:workshopId` visits.
+        // TODO(2027-01-01): Remove this rule and replace the `/trainings/:workshopId` 302 below
+        // with a clean 301 to `/workshops/:workshopId`.
         {
-          "source": "/workshops/*",
+          "source": "/workshops/*/",
           "headers": [
             {
               "key": "Clear-Site-Data",
@@ -60,6 +66,12 @@
           "destination": "/trainings",
           "type": 301
         },
+        // Temporary 302 with `/?source=marmicode` to avoid a 301 loop for visitors who cached the
+        // old `301 /workshops/:id -> /trainings/:id` redirect (the `/` before `?` avoids Firebase's
+        // `:workshopId?` optional-param parsing and matches the `/workshops/*/` Clear-Site-Data
+        // header above).
+        // TODO(2027-01-01): Replace with a 301 to `/workshops/:workshopId` and remove the
+        // `/workshops/*/` Clear-Site-Data header above.
         {
           "source": "/trainings/:workshopId",
           "destination": "/workshops/:workshopId/?source=marmicode",
