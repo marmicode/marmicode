@@ -99,23 +99,30 @@ export const routes: Routes = [
     ],
   },
 
+  /* Trainings moved from `/workshops` to `/trainings`. */
+  {
+    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    pathMatch: 'full',
+    redirectTo: trainingRouterHelper.TRAINING_LIST_PATH,
+  },
+
   /* Workshops. */
   {
     path: workshopRouterHelper.WORKSHOP_LIST_PATH,
     providers: [provideChatWidget()],
     children: [
-      /* Trainings moved from `/workshops` to `/trainings`. */
-      {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: trainingRouterHelper.listUrl(),
-      },
       /* Workshop page. */
       {
         path: workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH,
         loadComponent: () => import('@marmicode/workshop/feature-detail'),
       },
     ],
+  },
+
+  /* Workshop pages moved from `/trainings/:workshopId` to `/workshops/:workshopId`. */
+  {
+    path: `${trainingRouterHelper.TRAINING_LIST_PATH}/${workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH}`,
+    redirectTo: workshopRouterHelper.WORKSHOP_DETAIL_PATH,
   },
 
   /* Trainings. */
@@ -128,12 +135,6 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('@marmicode/catalog/feature-list'),
-      },
-      /* Workshop pages moved from `/trainings/:workshopId` to `/workshops/:workshopId`. */
-      {
-        path: workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH,
-        redirectTo: ({ params }) =>
-          workshopRouterHelper.detailUrl(params['workshopId']),
       },
     ],
   },
