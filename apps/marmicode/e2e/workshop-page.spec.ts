@@ -32,7 +32,7 @@ class WorkshopPageGlove {
    * it depends on third parties (e.g. chat widget).
    */
   async goto(workshopId: string) {
-    await this._page.goto(`/trainings/${workshopId}`, {
+    await this._page.goto(`/workshops/${workshopId}`, {
       waitUntil: 'domcontentloaded',
     });
   }

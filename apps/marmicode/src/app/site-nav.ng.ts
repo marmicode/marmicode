@@ -12,6 +12,7 @@ import {
   cohortRouterHelper,
   externalLinks,
   resourceSearchRouterHelper,
+  trainingRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { filter, map } from 'rxjs';
@@ -203,8 +204,9 @@ export class SiteNav {
     },
     {
       label: 'Training',
-      route: workshopRouterHelper.list(),
+      route: trainingRouterHelper.list(),
       sectionPaths: [
+        trainingRouterHelper.TRAINING_LIST_PATH,
         workshopRouterHelper.WORKSHOP_LIST_PATH,
         cohortRouterHelper.COHORT_LIST_PATH,
       ],

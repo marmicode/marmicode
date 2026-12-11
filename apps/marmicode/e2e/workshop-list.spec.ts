@@ -78,6 +78,6 @@ class WorkshopListGlove {
   workshopCardTitle(title: string) {
     return this._page
       .getByRole('heading', { level: 3, name: title, exact: true })
-      .filter({ has: this._page.locator('a[href^="/trainings/"]') });
+      .filter({ has: this._page.locator('a[href^="/workshops/"]') });
   }
 }

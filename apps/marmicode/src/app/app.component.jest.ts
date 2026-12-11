@@ -38,6 +38,9 @@ describe(AppComponent.name, () => {
     await navigate('/cohorts/from-drift-to-trust-for-angular');
     expect(getCurrentNavLinks()).toEqual(['Training']);
 
+    await navigate('/workshops/pragmatic-angular-testing');
+    expect(getCurrentNavLinks()).toEqual(['Training']);
+
     await navigate('/blog/some-post');
     expect(getCurrentNavLinks()).toEqual(['Library']);
   });

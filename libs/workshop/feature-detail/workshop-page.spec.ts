@@ -33,7 +33,7 @@ describe(WorkshopPage.name, () => {
     expect(frenchRows).toEqual([
       expect.objectContaining({
         text: expect.stringContaining('janvier 2027'),
-        href: '/trainings/test-angular-pragmatique',
+        href: '/workshops/test-angular-pragmatique',
       }),
     ]);
   });

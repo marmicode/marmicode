@@ -15,8 +15,8 @@ test.describe('removed pages', () => {
     { from: '/learn/angular-signals', to: '/library' },
     { from: '/workshops', to: '/trainings' },
     {
-      from: '/workshops/pragmatic-angular-testing',
-      to: '/trainings/pragmatic-angular-testing',
+      from: '/trainings/pragmatic-angular-testing',
+      to: '/workshops/pragmatic-angular-testing',
     },
   ]) {
     test(`${from} redirects to ${to}`, async ({ glove }) => {
@@ -24,6 +24,15 @@ test.describe('removed pages', () => {
       await expect.poll(() => glove.pathname()).toBe(to);
     });
   }
+
+  test('/trainings/pragmatic-angular-testing#upcoming-sessions preserves fragment', async ({
+    glove,
+  }) => {
+    await glove.goto('/trainings/pragmatic-angular-testing#upcoming-sessions');
+    await expect
+      .poll(() => glove.pathnameAndHash())
+      .toBe('/workshops/pragmatic-angular-testing#upcoming-sessions');
+  });
 });
 
 class RemovedPagesGlove {
@@ -39,5 +48,10 @@ class RemovedPagesGlove {
 
   pathname() {
     return new URL(this._page.url()).pathname;
+  }
+
+  pathnameAndHash() {
+    const url = new URL(this._page.url());
+    return `${url.pathname}${url.hash}`;
   }
 }

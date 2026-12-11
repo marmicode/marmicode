@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import {
   coachingRouterHelper,
   resourceSearchRouterHelper,
-  workshopRouterHelper,
+  trainingRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import {
   Button,
@@ -207,7 +207,7 @@ export class NotFoundPage {
       icon: 'training',
       title: 'Training',
       description: 'Cohort, workshops & course',
-      route: workshopRouterHelper.list(),
+      route: trainingRouterHelper.list(),
     },
     {
       icon: 'coaching',

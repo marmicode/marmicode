@@ -5,7 +5,10 @@ import {
   input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { workshopRouterHelper } from '@marmicode/shared/router-helpers';
+import {
+  trainingRouterHelper,
+  workshopRouterHelper,
+} from '@marmicode/shared/router-helpers';
 import { Badge } from '@marmicode/shared/ui';
 import { UpcomingSession } from '@marmicode/workshop/core';
 import { formatSessionDates } from '@marmicode/workshop/ui';
@@ -24,7 +27,7 @@ import { formatSessionDates } from '@marmicode/workshop/ui';
     @if (rows().length === 0) {
       <p class="empty">
         No public session scheduled right now.
-        <a [routerLink]="workshopRouterHelper.list()">See all trainings →</a>
+        <a [routerLink]="trainingRouterHelper.list()">See all trainings →</a>
       </p>
     } @else {
       <ul>
@@ -151,7 +154,7 @@ import { formatSessionDates } from '@marmicode/workshop/ui';
 export class UpcomingSessionList {
   sessions = input.required<UpcomingSession[]>();
 
-  protected readonly workshopRouterHelper = workshopRouterHelper;
+  protected readonly trainingRouterHelper = trainingRouterHelper;
 
   protected readonly rows = computed(() =>
     groupByWorkshop(this.sessions()).map(({ groupId, sessions }) => {

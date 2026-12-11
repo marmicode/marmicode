@@ -1,9 +1,11 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import {
   blogPostDetailRouterHelper,
   coachingRouterHelper,
   cohortRouterHelper,
   resourceSearchRouterHelper,
+  trainingRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { provideChatWidget } from './chat/chat';
@@ -100,24 +102,37 @@ export const routes: Routes = [
 
   /* Trainings moved from `/workshops` to `/trainings`. */
   {
-    path: workshopRouterHelper.LEGACY_WORKSHOP_LIST_PATH,
+    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    pathMatch: 'full',
+    redirectTo: trainingRouterHelper.TRAINING_LIST_PATH,
+  },
+
+  /* Workshops. */
+  {
+    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    providers: [provideChatWidget()],
     children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: workshopRouterHelper.listUrl(),
-      },
+      /* Workshop page. */
       {
         path: workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH,
-        redirectTo: ({ params }) =>
-          workshopRouterHelper.detailUrl(params['workshopId']),
+        loadComponent: () => import('@marmicode/workshop/feature-detail'),
       },
     ],
   },
 
+  /* Workshop pages moved from `/trainings/:workshopId` to `/workshops/:workshopId`. */
+  {
+    path: `${trainingRouterHelper.TRAINING_LIST_PATH}/${workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH}`,
+    redirectTo: ({ params, queryParams, fragment }) =>
+      inject(Router).createUrlTree(
+        workshopRouterHelper.detail(params['workshopId']),
+        { queryParams, fragment: fragment ?? undefined },
+      ),
+  },
+
   /* Trainings. */
   {
-    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    path: trainingRouterHelper.TRAINING_LIST_PATH,
     providers: [provideChatWidget()],
     children: [
       /* Training list. */
@@ -125,11 +140,6 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('@marmicode/catalog/feature-list'),
-      },
-      /* Workshop page. */
-      {
-        path: workshopRouterHelper.WORKSHOP_DETAIL_RELATIVE_PATH,
-        loadComponent: () => import('@marmicode/workshop/feature-detail'),
       },
     ],
   },

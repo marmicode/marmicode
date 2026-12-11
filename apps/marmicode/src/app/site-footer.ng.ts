@@ -4,7 +4,7 @@ import {
   coachingRouterHelper,
   externalLinks,
   resourceSearchRouterHelper,
-  workshopRouterHelper,
+  trainingRouterHelper,
 } from '@marmicode/shared/router-helpers';
 
 /**
@@ -99,7 +99,7 @@ export class SiteFooter {
   protected readonly externalLinks = externalLinks;
   protected readonly sections = [
     { label: 'Library', route: resourceSearchRouterHelper.library() },
-    { label: 'Training', route: workshopRouterHelper.list() },
+    { label: 'Training', route: trainingRouterHelper.list() },
     { label: 'Coaching', route: coachingRouterHelper.coaching() },
   ];
   protected readonly socials = [

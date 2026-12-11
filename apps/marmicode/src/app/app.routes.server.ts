@@ -5,6 +5,7 @@ import {
   coachingRouterHelper,
   cohortRouterHelper,
   resourceSearchRouterHelper,
+  trainingRouterHelper,
   workshopRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { ContentRepository } from '@marmicode/content/infra';
@@ -31,9 +32,9 @@ export const serverRoutes: ServerRoute[] = [
     path: cohortRouterHelper.FROM_DRIFT_TO_TRUST_FOR_ANGULAR_PATH,
     renderMode: RenderMode.Prerender,
   },
-  /* Workshops list */
+  /* Trainings list */
   {
-    path: workshopRouterHelper.WORKSHOP_LIST_PATH,
+    path: trainingRouterHelper.TRAINING_LIST_PATH,
     renderMode: RenderMode.Prerender,
   },
   /* Workshop detail */
