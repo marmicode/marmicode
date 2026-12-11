@@ -76,7 +76,7 @@
     "@angular/cli": "21.1.5",
     "@angular/compiler-cli": "21.1.6",
     "@angular/language-service": "21.1.6",
-    "@babel/runtime": "7.29.15",
+    "@babel/runtime": "7.29.17",
     "@jest/globals": "30.5.2",
     "@jscutlery/cypress-harness": "0.8.17",
     "@nx/cypress": "22.5.3",
@@ -153,7 +153,7 @@
     "zx": "8.8.5"
   },
   "dependenciesMeta": {
-    "@babel/runtime@7.29.15": {
+    "@babel/runtime@7.29.17": {
       "unplugged": true
     },
     "ts-node@10.9.2": {
