@@ -15,7 +15,7 @@
           ]
         },
         {
-          "source": "/workshops/*",
+          "source": "/trainings/*",
           "headers": [
             {
               "key": "Clear-Site-Data",
@@ -62,7 +62,7 @@
         },
         {
           "source": "/trainings/:workshopId",
-          "destination": "/workshops/:workshopId?source=marmicode",
+          "destination": "/workshops/:workshopId\\?source=marmicode",
           "type": 302
         },
         {
