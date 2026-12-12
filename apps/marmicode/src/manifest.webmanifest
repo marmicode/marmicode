@@ -3,7 +3,7 @@
   "short_name": "Marmicode",
   "theme_color": "#110a13",
   "background_color": "#110a13",
-  "display": "standalone",
+  "display": "browser",
   "scope": "/",
   "start_url": "/",
   "icons": [
