@@ -121,7 +121,7 @@
     "cypress-pipe": "^2.0.0",
     "dotenv": "16.6.1",
     "eslint": "8.57.1",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-cypress": "4.3.0",
     "eslint-plugin-playwright": "^1.6.2",
     "eslint-plugin-storybook": "10.2.17",
