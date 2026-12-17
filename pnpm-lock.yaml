@@ -57,8 +57,8 @@ importers:
         specifier: 3.2.10
         version: 3.2.10(rxjs@7.8.2)
       '@jscutlery/rx-computed':
-        specifier: 0.7.16
-        version: 0.7.16(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)(zone.js@0.15.1))(@jscutlery/operators@3.2.10(rxjs@7.8.2))
+        specifier: 0.7.17
+        version: 0.7.17(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)(zone.js@0.15.1))(@jscutlery/operators@3.2.10(rxjs@7.8.2))
       '@nx/angular':
         specifier: 22.5.3
         version: 22.5.3(0718e587381c39a05ddac89ec3c8a510)
@@ -3249,8 +3249,8 @@ packages:
     peerDependencies:
       rxjs: '>=6.0.0'
 
-  '@jscutlery/rx-computed@0.7.16':
-    resolution: {integrity: sha512-ftJ1yuUssfCaf/Bx841SUkP1muxynXmsFrwq48ccVLSO+jF60hR8lFE10E4s6nT8Tr+iNMHURbxQ+IGaKWgefw==}
+  '@jscutlery/rx-computed@0.7.17':
+    resolution: {integrity: sha512-0/y6axAI7n9piyQdVfG5ZkqxkznAjv3I3jX0dBMqT40BVWEUfyQiqVN7/BbEe4VgZyb84ZKeHlGBe8xd59L7OQ==}
     peerDependencies:
       '@angular/core': '>=16.0.0 <22.0.0'
       '@jscutlery/operators': ^3.0.0
@@ -18042,7 +18042,7 @@ snapshots:
     dependencies:
       rxjs: 7.8.2
 
-  '@jscutlery/rx-computed@0.7.16(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)(zone.js@0.15.1))(@jscutlery/operators@3.2.10(rxjs@7.8.2))':
+  '@jscutlery/rx-computed@0.7.17(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)(zone.js@0.15.1))(@jscutlery/operators@3.2.10(rxjs@7.8.2))':
     dependencies:
       '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)(zone.js@0.15.1)
       '@jscutlery/operators': 3.2.10(rxjs@7.8.2)
