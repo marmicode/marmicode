@@ -1,9 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { ContentEntry, ContentRepository } from '@marmicode/content/infra';
 import {
+  isResourceTopic,
   Resource,
-  RESOURCE_TOPICS,
-  ResourceTopic,
   ResourceType,
 } from '@marmicode/resource/core';
 import { Observable, of } from 'rxjs';
@@ -36,8 +35,6 @@ const RESOURCE_TYPES: Record<ContentEntry['type'], ResourceType> = {
   show: ResourceType.Show,
 };
 
-const TOPICS = new Set<string>(RESOURCE_TOPICS.map(({ value }) => value));
-
 function toResource(entry: ContentEntry): Resource {
   return {
     slug: entry.slug,
@@ -50,8 +47,6 @@ function toResource(entry: ContentEntry): Resource {
     url: entry.url,
     language: entry.language,
     /* Unknown topics have no filter, so they are left out. */
-    topics: entry.topics.filter((topic): topic is ResourceTopic =>
-      TOPICS.has(topic),
-    ),
+    topics: entry.topics.filter(isResourceTopic),
   };
 }

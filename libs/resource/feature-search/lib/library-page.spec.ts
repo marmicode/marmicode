@@ -106,6 +106,37 @@ describe(LibraryPage.name, () => {
     expect(getRowTitles()).toEqual([]);
   });
 
+  it('filters by topic when clicking the tag of a row', async () => {
+    const { clickTopicTag, getHeading, getPressedFilters, getRowTitles } =
+      await mountLibraryPage();
+
+    await clickTopicTag({ row: APR_2023_ARTICLE.title, topic: 'Reactivity' });
+
+    expect(getRowTitles()).toEqual([
+      APR_2023_ARTICLE.title,
+      JUL_2020_VIDEO.title,
+    ]);
+    expect(getHeading()).toBe('2 results');
+    expect(getPressedFilters()).toEqual(['All', 'Reactivity', 'All languages']);
+  });
+
+  it('filters by the topic of the URL', async () => {
+    const { getRowTitles } = await mountLibraryPage({
+      url: '/library?topic=ai',
+    });
+
+    expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
+  });
+
+  it('ignores an unknown topic in the URL', async () => {
+    const { getPressedFilters, getRowTitles } = await mountLibraryPage({
+      url: '/library?topic=unknown',
+    });
+
+    expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
+    expect(getPressedFilters()).toEqual(['All', 'All topics', 'All languages']);
+  });
+
   it('filters by language', async () => {
     const { click, getHeading, getRowTitles } = await mountLibraryPage();
 
@@ -302,6 +333,16 @@ async function mountLibraryPage({
     async click(name: string) {
       Array.from(host.querySelectorAll('button'))
         .find((button) => getAccessibleText(button) === name)
+        ?.click();
+      await harness.fixture.whenStable();
+    },
+    async clickTopicTag({ row, topic }: { row: string; topic: string }) {
+      Array.from(host.querySelectorAll('mc-resource-row'))
+        .filter((el) => getTextContent(el.querySelector('h3')) === row)
+        .flatMap((el) =>
+          Array.from(el.querySelectorAll<HTMLElement>('.topic-tag')),
+        )
+        .find((tag) => getTextContent(tag) === topic)
         ?.click();
       await harness.fixture.whenStable();
     },

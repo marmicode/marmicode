@@ -3,10 +3,16 @@ import {
   Component,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ResourceKind, ResourceTopic } from '@marmicode/resource/core';
+import { Router } from '@angular/router';
+import {
+  isResourceTopic,
+  ResourceKind,
+  ResourceTopic,
+} from '@marmicode/resource/core';
 import { ResourceRepository } from '@marmicode/resource/infra';
 import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
@@ -29,6 +35,7 @@ import { TopicFilter } from './topic-filter.ng';
 /**
  * Dark library: every resource, one per row,
  * filtered by kind, topic, language and search.
+ * The topic is in the URL, as the tags of each row link to it.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,7 +77,7 @@ import { TopicFilter } from './topic-filter.ng';
         />
       </div>
 
-      <div class="wrap tools">
+      <div class="wrap tools" [id]="resourcesFragment">
         <h2>
           <span role="status">{{ heading() }}</span>
         </h2>
@@ -95,7 +102,10 @@ import { TopicFilter } from './topic-filter.ng';
       </div>
 
       <div class="wrap topics">
-        <mc-topic-filter [(value)]="topicFilter" />
+        <mc-topic-filter
+          [value]="topicFilter()"
+          (valueChange)="setTopicFilter($event)"
+        />
         <mc-segmented-control
           ariaLabel="Filter by language"
           [options]="languageOptions"
@@ -246,6 +256,9 @@ import { TopicFilter } from './topic-filter.ng';
   `,
 })
 export class LibraryPage {
+  /** Bound to the `topic` query param: anything but a known topic is ignored. */
+  readonly topic = input<string>();
+
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Library',
@@ -263,7 +276,10 @@ export class LibraryPage {
       { value: 'music', label: 'Music' },
       { value: 'show', label: 'Podcasts & shows' },
     ];
-  protected readonly topicFilter = signal<ResourceTopic | null>(null);
+  protected readonly topicFilter = computed<ResourceTopic | null>(() => {
+    const topic = this.topic();
+    return isResourceTopic(topic) ? topic : null;
+  });
   protected readonly languageFilter = signal<'fr' | null>(null);
   protected readonly languageOptions: SegmentedControlOption<'fr' | null>[] = [
     { value: null, label: 'All languages' },
@@ -271,7 +287,11 @@ export class LibraryPage {
   ];
   protected readonly query = signal('');
 
+  protected readonly resourcesFragment =
+    resourceSearchRouterHelper.RESOURCES_FRAGMENT;
+
   private readonly _resourceRepository = inject(ResourceRepository);
+  private readonly _router = inject(Router);
   private readonly _transferStateHelper = inject(TransferStateHelper);
 
   private readonly _resources = rxResource({
@@ -316,7 +336,7 @@ export class LibraryPage {
       .filter(
         ({ data }) =>
           query === '' ||
-          [data.title, data.summary, ...data.topicLabels]
+          [data.title, data.summary, ...data.topics.map(({ label }) => label)]
             .join(' ')
             .toLowerCase()
             .includes(query),
@@ -335,9 +355,17 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
+  protected setTopicFilter(topic: ResourceTopic | null) {
+    this._router.navigate(resourceSearchRouterHelper.library(), {
+      queryParams: resourceSearchRouterHelper.topicQueryParams(topic),
+      /* The filters are already in sight. */
+      scroll: 'manual',
+    });
+  }
+
   protected resetFilters() {
     this.kindFilter.set(null);
-    this.topicFilter.set(null);
+    this.setTopicFilter(null);
     this.languageFilter.set(null);
     this.query.set('');
   }

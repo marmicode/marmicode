@@ -16,6 +16,15 @@ describe(ResourceRow.name, () => {
       getThumbnail()?.querySelector(':scope > [aria-hidden="true"]'),
     ).not.toBeNull();
   });
+
+  it('topic tags link to the library filtered by topic', async () => {
+    const { getTopicLinks } = await mountResourceRow(ARTICLE);
+
+    expect(getTopicLinks()).toEqual([
+      { text: 'Angular', href: '/library?topic=angular#resources' },
+      { text: 'Architecture', href: '/library?topic=architecture#resources' },
+    ]);
+  });
 });
 
 const ARTICLE: ResourceRowData = {
@@ -26,7 +35,10 @@ const ARTICLE: ResourceRowData = {
   releasedAt: new Date('2019-03-11'),
   duration: 4,
   pictureUri: 'https://marmicode.io/media/scam.png',
-  topicLabels: ['Architecture', 'Angular'],
+  topics: [
+    { value: 'angular', label: 'Angular' },
+    { value: 'architecture', label: 'Architecture' },
+  ],
   link: { route: ['/', 'blog', 'your-angular-module-is-a-scam'] },
 };
 
@@ -48,5 +60,10 @@ async function mountResourceRow(resource: ResourceRowData) {
 
   return {
     getThumbnail: () => host.querySelector('.thumb'),
+    getTopicLinks: () =>
+      Array.from(host.querySelectorAll('.topic-tags a')).map((link) => ({
+        text: link.textContent?.trim(),
+        href: link.getAttribute('href'),
+      })),
   };
 }

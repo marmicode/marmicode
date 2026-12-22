@@ -6,7 +6,8 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ResourceKind } from '@marmicode/resource/core';
+import { ResourceKind, ResourceTopic } from '@marmicode/resource/core';
+import { resourceSearchRouterHelper } from '@marmicode/shared/router-helpers';
 import { Link } from '@marmicode/shared/ui';
 
 export interface ResourceRowData {
@@ -28,7 +29,10 @@ export interface ResourceRowData {
    * would otherwise morph from their own thumbnail on this page.
    */
   viewTransitionName?: string;
-  topicLabels: string[];
+  /**
+   * Each one links to the library, filtered by this topic.
+   */
+  topics: Array<{ value: ResourceTopic; label: string }>;
   /**
    * Internal route or external URL (new tab), as `resource-card-action` does today.
    */
@@ -37,7 +41,7 @@ export interface ResourceRowData {
 
 /**
  * One resource per full-width row; the whole row is the link.
- * As in `TrainingTile`, the title link covers the whole row.
+ * As in `TrainingTile`, the title link covers the whole row, except the topic tags.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -118,10 +122,21 @@ export interface ResourceRowData {
           }
         </h3>
         <p>{{ resource().summary }}</p>
-        @if (resource().topicLabels.length > 0) {
+        @if (resource().topics.length > 0) {
           <ul class="topic-tags" aria-label="Topics">
-            @for (label of resource().topicLabels; track label) {
-              <li class="topic-tag">{{ label }}</li>
+            @for (topic of resource().topics; track topic.value) {
+              <li>
+                <a
+                  class="topic-tag"
+                  [fragment]="libraryRouterHelper.RESOURCES_FRAGMENT"
+                  [queryParams]="
+                    libraryRouterHelper.topicQueryParams(topic.value)
+                  "
+                  [routerLink]="libraryRouterHelper.library()"
+                >
+                  {{ topic.label }}
+                </a>
+              </li>
             }
           </ul>
         }
@@ -307,12 +322,30 @@ export interface ResourceRowData {
     }
 
     .topic-tag {
+      /* Above the title link, which covers the whole row. */
+      position: relative;
+      z-index: 1;
+      display: block;
       padding: 3px 10px;
       border: 1px solid rgba(var(--mc-accent-rgb), 0.25);
       border-radius: 999px;
       background: rgba(var(--mc-accent-rgb), 0.1);
       color: var(--mc-accent-bright);
       font-size: 12px;
+      text-decoration: none;
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+
+      &:hover {
+        border-color: var(--mc-accent);
+        background: rgba(var(--mc-accent-rgb), 0.2);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--mc-accent);
+        outline-offset: 1px;
+      }
     }
 
     .read {
@@ -363,6 +396,8 @@ export interface ResourceRowData {
 })
 export class ResourceRow {
   resource = input.required<ResourceRowData>();
+
+  protected readonly libraryRouterHelper = resourceSearchRouterHelper;
 
   protected readonly isOpening = signal(false);
 

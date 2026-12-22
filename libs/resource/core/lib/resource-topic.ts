@@ -19,3 +19,7 @@ export const RESOURCE_TOPICS: Array<{ value: ResourceTopic; label: string }> = [
   { value: 'practices', label: 'Team practices' },
   { value: 'testing', label: 'Testing' },
 ];
+
+export function isResourceTopic(value: unknown): value is ResourceTopic {
+  return RESOURCE_TOPICS.some((topic) => topic.value === value);
+}
