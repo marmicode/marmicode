@@ -6,5 +6,5 @@ releasedAt: 2025-05-15T12:00+00:00
 duration: 1
 picture: ./angular-20-removes-testbed-flush-effects.webp
 url: https://www.youtube.com/watch?v=6ub_NCWTuQA
-topics: [testing, angular, signals]
+topics: [testing, angular, reactivity]
 ---

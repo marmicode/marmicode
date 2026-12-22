@@ -6,5 +6,6 @@ releasedAt: 2020-11-25T12:00+00:00
 duration: 7
 picture: ./caching-et-optimisation-de-build-vuejs-avec-nx.webp
 url: https://www.youtube.com/watch?v=NIAISFfb7s4
+language: fr
 topics: [nx]
 ---

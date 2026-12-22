@@ -6,5 +6,6 @@ releasedAt: 2026-10-16T12:00+00:00
 duration: 77
 picture: ./charted-coding-sans-perdre-le-cap.webp
 url: https://www.youtube.com/watch?v=Jtt8J7Fv-u4
+language: fr
 topics: [ai, testing, practices]
 ---

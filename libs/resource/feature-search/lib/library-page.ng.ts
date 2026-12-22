@@ -28,7 +28,7 @@ import { TopicFilter } from './topic-filter.ng';
 
 /**
  * Dark library: every resource, one per row,
- * filtered by kind, topic and search.
+ * filtered by kind, topic, language and search.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -96,6 +96,11 @@ import { TopicFilter } from './topic-filter.ng';
 
       <div class="wrap topics">
         <mc-topic-filter [(value)]="topicFilter" />
+        <mc-segmented-control
+          ariaLabel="Filter by language"
+          [options]="languageOptions"
+          [(value)]="languageFilter"
+        />
       </div>
 
       <main class="wrap">
@@ -208,6 +213,11 @@ import { TopicFilter } from './topic-filter.ng';
     .topics {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-top: 16px;
       margin-bottom: 24px;
     }
@@ -250,9 +260,15 @@ export class LibraryPage {
       { value: 'article', label: 'Articles' },
       { value: 'talk', label: 'Talks' },
       { value: 'video', label: 'Videos' },
+      { value: 'music', label: 'Music' },
       { value: 'show', label: 'Podcasts & shows' },
     ];
   protected readonly topicFilter = signal<ResourceTopic | null>(null);
+  protected readonly languageFilter = signal<'fr' | null>(null);
+  protected readonly languageOptions: SegmentedControlOption<'fr' | null>[] = [
+    { value: null, label: 'All languages' },
+    { value: 'fr', label: 'French', emoji: '🇫🇷' },
+  ];
   protected readonly query = signal('');
 
   private readonly _resourceRepository = inject(ResourceRepository);
@@ -279,6 +295,7 @@ export class LibraryPage {
     () =>
       this.kindFilter() != null ||
       this.topicFilter() != null ||
+      this.languageFilter() != null ||
       this.query().trim() !== '',
   );
 
@@ -286,9 +303,11 @@ export class LibraryPage {
   protected readonly rows = computed(() => {
     const kind = this.kindFilter();
     const topic = this.topicFilter();
+    const language = this.languageFilter();
     const query = this.query().trim().toLowerCase();
     return this._loadedResources()
       .filter((resource) => topic == null || resource.topics.includes(topic))
+      .filter((resource) => language == null || resource.language === language)
       .map((resource) => ({
         id: resource.slug,
         data: toResourceRowData(resource),
@@ -319,6 +338,7 @@ export class LibraryPage {
   protected resetFilters() {
     this.kindFilter.set(null);
     this.topicFilter.set(null);
+    this.languageFilter.set(null);
     this.query.set('');
   }
 }

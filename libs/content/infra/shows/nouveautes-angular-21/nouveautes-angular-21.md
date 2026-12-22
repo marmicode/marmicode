@@ -6,5 +6,6 @@ releasedAt: 2025-12-05T12:00+00:00
 duration: 67
 picture: ./nouveautes-angular-21.webp
 url: https://www.youtube.com/watch?v=TYkLhQFOosE
-topics: [angular, signals, testing]
+language: fr
+topics: [angular, reactivity, testing]
 ---

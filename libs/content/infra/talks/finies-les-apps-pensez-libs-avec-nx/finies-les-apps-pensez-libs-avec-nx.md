@@ -6,5 +6,6 @@ releasedAt: 2023-10-20T12:00+00:00
 duration: 51
 picture: ./finies-les-apps-pensez-libs-avec-nx.webp
 url: https://www.youtube.com/watch?v=K8wYtBGzmsI&t=96s
+language: fr
 topics: [nx, architecture]
 ---

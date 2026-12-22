@@ -22,7 +22,7 @@ describe(ContentRepository.name, () => {
       shareImageUri:
         '/content/infra/talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg',
       url: 'https://youtu.be/EpOdHEvZQ4w?t=180',
-      topics: ['rxjs'],
+      topics: ['reactivity'],
     });
   });
 

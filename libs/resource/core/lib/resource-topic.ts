@@ -2,8 +2,7 @@ export type ResourceTopic =
   | 'testing'
   | 'ai'
   | 'angular'
-  | 'signals'
-  | 'rxjs'
+  | 'reactivity'
   | 'nx'
   | 'architecture'
   | 'practices';
@@ -13,10 +12,9 @@ export type ResourceTopic =
  */
 export const RESOURCE_TOPICS: Array<{ value: ResourceTopic; label: string }> = [
   { value: 'testing', label: 'Testing' },
-  { value: 'ai', label: 'AI & agents' },
+  { value: 'ai', label: 'AI' },
   { value: 'angular', label: 'Angular' },
-  { value: 'signals', label: 'Signals' },
-  { value: 'rxjs', label: 'RxJS' },
+  { value: 'reactivity', label: 'Reactivity' },
   { value: 'nx', label: 'Nx' },
   { value: 'architecture', label: 'Architecture' },
   { value: 'practices', label: 'Team practices' },

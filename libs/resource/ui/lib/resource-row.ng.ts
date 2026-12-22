@@ -401,5 +401,6 @@ const KIND_LABELS: Record<ResourceKind, { type: string; action: string }> = {
   article: { type: 'Article', action: 'Read' },
   talk: { type: 'Talk', action: 'Watch' },
   video: { type: 'Video', action: 'Watch' },
+  music: { type: 'Music', action: 'Listen' },
   show: { type: 'Show', action: 'Tune in' },
 };

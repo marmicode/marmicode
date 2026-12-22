@@ -1,5 +1,5 @@
 ---
-type: external-video
+type: music
 title: "Ahead of Her Time – An Angular Ballad by Lyz & Younes"
 summary: "A song for a framework that gets younger as it ages."
 releasedAt: 2025-05-20T12:00+00:00

@@ -4,7 +4,7 @@ import type { ContentEntry } from '../content-entry';
 import { toContentUri } from '../content-uri';
 import aNewSyntaxForAngularTemplatesPicture from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.webp';
 import aNewSyntaxForAngularTemplatesShareImage from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.og.jpg';
-import aheadOfHerTimeAnAngularBalladPicture from '../videos/ahead-of-her-time-an-angular-ballad/ahead-of-her-time-an-angular-ballad.webp';
+import aheadOfHerTimeAnAngularBalladPicture from '../music/ahead-of-her-time-an-angular-ballad/ahead-of-her-time-an-angular-ballad.webp';
 import aiAssistedTddInAngularFromChaosToConfidencePicture from '../talks/ai-assisted-tdd-in-angular-from-chaos-to-confidence/ai-assisted-tdd-in-angular-from-chaos-to-confidence.webp';
 import aiPoweredTddWithCursorWallabyAndVitestPicture from '../videos/ai-powered-tdd-with-cursor-wallaby-and-vitest/ai-powered-tdd-with-cursor-wallaby-and-vitest.webp';
 import anIntroductionToTimeboxedTestDrivenDevelopmentPicture from '../videos/an-introduction-to-timeboxed-test-driven-development/an-introduction-to-timeboxed-test-driven-development.webp';
@@ -35,7 +35,6 @@ import componentTestingWithPlaywrightNgPolandPicture from '../talks/component-te
 import cookingAnAngularContributionPicture from '../videos/cooking-an-angular-contribution/cooking-an-angular-contribution.webp';
 import cypressComponentTestingTheDisappearanceOfMrButtonNgdePicture from '../talks/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.jpg';
 import cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage from '../talks/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.og.jpg';
-import dataMockingWithDaveCooperPicture from '../shows/data-mocking-with-dave-cooper/data-mocking-with-dave-cooper.webp';
 import dontForgetToTestYourAngularAppsPicture from '../shows/dont-forget-to-test-your-angular-apps/dont-forget-to-test-your-angular-apps.webp';
 import endToEndHttpRequestCancelationWithRxjsAndNestjsPicture from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
 import endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
@@ -44,8 +43,6 @@ import fakeItTillYouMockItAngularTlvPicture from '../talks/fake-it-till-you-mock
 import fakeItTillYouMockItNgDePicture from '../talks/fake-it-till-you-mock-it-ng-de/fake-it-till-you-mock-it-ng-de.webp';
 import finiesLesAppsPensezLibsAvecNxPicture from '../talks/finies-les-apps-pensez-libs-avec-nx/finies-les-apps-pensez-libs-avec-nx.webp';
 import fromMockSpaghettiToGourmetFakesPicture from '../videos/from-mock-spaghetti-to-gourmet-fakes/from-mock-spaghetti-to-gourmet-fakes.webp';
-import fromZeroToTopOfTheAppStoreOnIonicPicture from '../shows/from-zero-to-top-of-the-app-store-on-ionic/from-zero-to-top-of-the-app-store-on-ionic.webp';
-import gettingYourComponentsToCommunicatePicture from '../shows/getting-your-components-to-communicate/getting-your-components-to-communicate.webp';
 import howToKeepAiGeneratedCodeMaintainablePicture from '../talks/how-to-keep-ai-generated-code-maintainable/how-to-keep-ai-generated-code-maintainable.webp';
 import immunisezVosTestsAvecLeDomDistancingPicture from '../talks/immunisez-vos-tests-avec-le-dom-distancing/immunisez-vos-tests-avec-le-dom-distancing.webp';
 import introductionAuTestDrivenDevelopmentJavascriptPicture from '../videos/introduction-au-test-driven-development-javascript/introduction-au-test-driven-development-javascript.webp';
@@ -63,7 +60,6 @@ import nxImplicitLibrariesPicture from '../videos/nx-implicit-libraries/nx-impli
 import onCauseAngular1Picture from '../shows/on-cause-angular-1/on-cause-angular-1.webp';
 import pragmaticAngularTestingPodcastPicture from '../shows/pragmatic-angular-testing-podcast/pragmatic-angular-testing-podcast.webp';
 import profilingAngularAppsPicture from '../shows/profiling-angular-apps/profiling-angular-apps.webp';
-import progressiveWebAppsUsingAngularPicture from '../shows/progressive-web-apps-using-angular/progressive-web-apps-using-angular.webp';
 import rxAngularStateTastingSessionPicture from '../videos/rx-angular-state-tasting-session/rx-angular-state-tasting-session.webp';
 import spiceUpYourCachingWithConvoyrPicture from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
 import spiceUpYourCachingWithConvoyrShareImage from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
@@ -74,7 +70,6 @@ import testingAngularComponentsUsingCypressPicture from '../articles/testing-ang
 import testingAngularComponentsUsingCypressShareImage from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.og.jpg';
 import testingSeriesPart2JestPicture from '../shows/testing-series-part-2-jest/testing-series-part-2-jest.webp';
 import testingWhileZonelessPicture from '../shows/testing-while-zoneless/testing-while-zoneless.webp';
-import the10CommandmentsOfAngularDevelopmentPicture from '../shows/the-10-commandments-of-angular-development/the-10-commandments-of-angular-development.webp';
 import theLandscapeOfAngularTestingPicture from '../shows/the-landscape-of-angular-testing/the-landscape-of-angular-testing.webp';
 import theThinkingLoopTddInTheAgeOfAgentsPicture from '../shows/the-thinking-loop-tdd-in-the-age-of-agents/the-thinking-loop-tdd-in-the-age-of-agents.webp';
 import timeboxedTddAndTcrLyonjsPicture from '../talks/timeboxed-tdd-and-tcr-lyonjs/timeboxed-tdd-and-tcr-lyonjs.webp';
@@ -104,7 +99,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "ahead-of-her-time-an-angular-ballad",
-    type: "external-video",
+    type: "music",
     title: "Ahead of Her Time – An Angular Ballad by Lyz & Younes",
     summary: "A song for a framework that gets younger as it ages.",
     releasedAt: new Date("2025-05-20T12:00+00:00"),
@@ -155,7 +150,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 1,
     pictureUri: toContentUri(angular20RemovesTestbedFlushEffectsPicture),
     url: "https://www.youtube.com/watch?v=6ub_NCWTuQA",
-    topics: ["testing","angular","signals"],
+    topics: ["testing","angular","reactivity"],
   },
   {
     slug: "angular-air-marmicode-tasting-session",
@@ -177,7 +172,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 112,
     pictureUri: toContentUri(angularDevsFrance3NxAndSignalsPicture),
     url: "https://www.youtube.com/watch?v=yYGk058Q4fU",
-    topics: ["nx","signals","angular","architecture"],
+    language: "fr",
+    topics: ["nx","reactivity","angular","architecture"],
   },
   {
     slug: "angular-inject-and-injection-functions",
@@ -188,7 +184,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 12,
     pictureUri: toContentUri(angularInjectAndInjectionFunctionsPicture),
     shareImageUri: toContentUri(angularInjectAndInjectionFunctionsShareImage),
-    topics: ["angular","rxjs","architecture"],
+    topics: ["angular","reactivity","architecture"],
   },
   {
     slug: "angular-private-services",
@@ -209,7 +205,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 8,
     pictureUri: toContentUri(angularSignalsAndCustomRenderStrategiesPicture),
     shareImageUri: toContentUri(angularSignalsAndCustomRenderStrategiesShareImage),
-    topics: ["angular","signals"],
+    topics: ["angular","reactivity"],
   },
   {
     slug: "angular-template-code-coverage-and-future-proof-testing",
@@ -298,6 +294,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 7,
     pictureUri: toContentUri(cachingEtOptimisationDeBuildVuejsAvecNxPicture),
     url: "https://www.youtube.com/watch?v=NIAISFfb7s4",
+    language: "fr",
     topics: ["nx"],
   },
   {
@@ -309,6 +306,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 77,
     pictureUri: toContentUri(chartedCodingSansPerdreLeCapPicture),
     url: "https://www.youtube.com/watch?v=Jtt8J7Fv-u4",
+    language: "fr",
     topics: ["ai","testing","practices"],
   },
   {
@@ -378,17 +376,6 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     topics: ["testing","angular"],
   },
   {
-    slug: "data-mocking-with-dave-cooper",
-    type: "show",
-    title: "Data Mocking with Dave Cooper",
-    summary: "Adventures in Angular #269, as a panelist. The benefits of mock data for rapid prototyping.",
-    releasedAt: new Date("2019-12-17T12:00+00:00"),
-    duration: 44,
-    pictureUri: toContentUri(dataMockingWithDaveCooperPicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-269-data-mocking-with-dave-cooper",
-    topics: ["angular","testing"],
-  },
-  {
     slug: "dont-forget-to-test-your-angular-apps",
     type: "show",
     title: "Don't forget to test your Angular apps",
@@ -408,7 +395,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 6,
     pictureUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsPicture),
     shareImageUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage),
-    topics: ["rxjs"],
+    topics: ["reactivity"],
   },
   {
     slug: "fake-it-til-you-mock-it-angular-community-meetup",
@@ -452,6 +439,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 51,
     pictureUri: toContentUri(finiesLesAppsPensezLibsAvecNxPicture),
     url: "https://www.youtube.com/watch?v=K8wYtBGzmsI&t=96s",
+    language: "fr",
     topics: ["nx","architecture"],
   },
   {
@@ -464,28 +452,6 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     pictureUri: toContentUri(fromMockSpaghettiToGourmetFakesPicture),
     url: "https://www.youtube.com/watch?v=dXyiOUzdmKk",
     topics: ["testing","angular"],
-  },
-  {
-    slug: "from-zero-to-top-of-the-app-store-on-ionic",
-    type: "show",
-    title: "From Zero to Top of the App Store on Ionic with Dale Spoonemore",
-    summary: "Adventures in Angular #275, as a panelist. From no coding experience to a popular gardening app.",
-    releasedAt: new Date("2020-02-11T12:00+00:00"),
-    duration: 57,
-    pictureUri: toContentUri(fromZeroToTopOfTheAppStoreOnIonicPicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-275-from-zero-to-top-of-the-app-store-on-ionic-seed-to-spoon-with-dale-spoonemore",
-    topics: ["angular"],
-  },
-  {
-    slug: "getting-your-components-to-communicate",
-    type: "show",
-    title: "Getting your Components to Communicate with Ravi Veliyat",
-    summary: "Adventures in Angular #288, as a panelist. From inputs and outputs all the way up to NgRx.",
-    releasedAt: new Date("2020-08-25T12:00+00:00"),
-    duration: 52,
-    pictureUri: toContentUri(gettingYourComponentsToCommunicatePicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-288-getting-your-components-to-communicate-with-ravi-veliyat",
-    topics: ["angular","architecture"],
   },
   {
     slug: "how-to-keep-ai-generated-code-maintainable",
@@ -507,6 +473,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 48,
     pictureUri: toContentUri(immunisezVosTestsAvecLeDomDistancingPicture),
     url: "https://www.youtube.com/watch?v=WIrXW4UkvyQ",
+    language: "fr",
     topics: ["testing","angular"],
   },
   {
@@ -518,6 +485,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 8,
     pictureUri: toContentUri(introductionAuTestDrivenDevelopmentJavascriptPicture),
     url: "https://www.youtube.com/watch?v=9tKp9AErIhs",
+    language: "fr",
     topics: ["testing","practices"],
   },
   {
@@ -551,6 +519,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 26,
     pictureUri: toContentUri(lesNouveautesAngular13Picture),
     url: "https://www.youtube.com/watch?v=ZfJCpIw10uE",
+    language: "fr",
     topics: ["angular"],
   },
   {
@@ -562,7 +531,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 112,
     pictureUri: toContentUri(lesNouveautesAngular1415Et16Picture),
     url: "https://www.youtube.com/watch?v=VtOScr1uXzA",
-    topics: ["angular","signals"],
+    language: "fr",
+    topics: ["angular","reactivity"],
   },
   {
     slug: "let-younes-cook-angular-with-vite",
@@ -584,7 +554,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 9,
     pictureUri: toContentUri(managingRxjsTrafficWithSignalsPicture),
     shareImageUri: toContentUri(managingRxjsTrafficWithSignalsShareImage),
-    topics: ["angular","signals","rxjs"],
+    topics: ["angular","reactivity"],
   },
   {
     slug: "mocks-tax-every-change",
@@ -606,6 +576,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 30,
     pictureUri: toContentUri(myCookingTipsAngularDebuggingScamIvyWebstormPicture),
     url: "https://www.youtube.com/watch?v=bhxlYXz2ylc",
+    language: "fr",
     topics: ["angular"],
   },
   {
@@ -617,7 +588,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 67,
     pictureUri: toContentUri(nouveautesAngular21Picture),
     url: "https://www.youtube.com/watch?v=TYkLhQFOosE",
-    topics: ["angular","signals","testing"],
+    language: "fr",
+    topics: ["angular","reactivity","testing"],
   },
   {
     slug: "nx-implicit-libraries",
@@ -639,6 +611,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 110,
     pictureUri: toContentUri(onCauseAngular1Picture),
     url: "https://www.youtube.com/watch?v=51tncS0DPJE",
+    language: "fr",
     topics: ["angular"],
   },
   {
@@ -664,17 +637,6 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     topics: ["angular"],
   },
   {
-    slug: "progressive-web-apps-using-angular",
-    type: "show",
-    title: "Progressive Web Apps using Angular with Maxim Salnikov",
-    summary: "Adventures in Angular #284, as a panelist. Bringing some of the features of native apps to the web.",
-    releasedAt: new Date("2020-06-23T12:00+00:00"),
-    duration: 65,
-    pictureUri: toContentUri(progressiveWebAppsUsingAngularPicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-284-progressive-web-apps-using-angular-with-maxim-salnikov",
-    topics: ["angular"],
-  },
-  {
     slug: "rx-angular-state-tasting-session",
     type: "external-video",
     title: "RxAngular State, The Component Reactive Store | Marmicode Tasting Session #1",
@@ -683,7 +645,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 28,
     pictureUri: toContentUri(rxAngularStateTastingSessionPicture),
     url: "https://www.youtube.com/watch?v=CcQYj4V2IKw",
-    topics: ["angular","rxjs"],
+    topics: ["angular","reactivity"],
   },
   {
     slug: "spice-up-your-caching-with-convoyr",
@@ -694,7 +656,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 5,
     pictureUri: toContentUri(spiceUpYourCachingWithConvoyrPicture),
     shareImageUri: toContentUri(spiceUpYourCachingWithConvoyrShareImage),
-    topics: ["rxjs"],
+    topics: ["reactivity"],
   },
   {
     slug: "tcr-test-commit-revert-thoughts-and-demo",
@@ -763,17 +725,6 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     topics: ["testing","angular"],
   },
   {
-    slug: "the-10-commandments-of-angular-development",
-    type: "show",
-    title: "The 10 Commandments of Angular Development with Christian Lüdemann",
-    summary: "Adventures in Angular #276, as a panelist. Arranging applications, designing components, and best practices.",
-    releasedAt: new Date("2020-02-25T12:00+00:00"),
-    duration: 35,
-    pictureUri: toContentUri(the10CommandmentsOfAngularDevelopmentPicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-276-the-10-commandments-of-angular-development-christian-ludemann",
-    topics: ["angular","architecture","practices"],
-  },
-  {
     slug: "the-landscape-of-angular-testing",
     type: "show",
     title: "The Landscape of Angular Testing",
@@ -804,6 +755,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 89,
     pictureUri: toContentUri(timeboxedTddAndTcrLyonjsPicture),
     url: "https://www.youtube.com/watch?v=p_0T0SCMuOQ",
+    language: "fr",
     topics: ["testing","practices"],
   },
   {
@@ -836,7 +788,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     pictureUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestPicture),
     shareImageUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestShareImage),
     url: "https://youtu.be/EpOdHEvZQ4w?t=180",
-    topics: ["rxjs"],
+    topics: ["reactivity"],
   },
   {
     slug: "what-happens-when-you-cancel-an-http-request-javascript-bangkok",
@@ -847,7 +799,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 29,
     pictureUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestJavascriptBangkokPicture),
     url: "https://www.youtube.com/watch?v=-FQ05VqBmdc",
-    topics: ["rxjs"],
+    topics: ["reactivity"],
   },
   {
     slug: "whats-next-for-angular-google-io-connect-berlin",
@@ -858,7 +810,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     duration: 21,
     pictureUri: toContentUri(whatsNextForAngularGoogleIoConnectBerlinPicture),
     url: "https://www.youtube.com/watch?v=0_NsqGF8gM8",
-    topics: ["angular","signals"],
+    topics: ["angular","reactivity"],
   },
   {
     slug: "white-labeling-and-ab-testing-with-interchangeable-components",

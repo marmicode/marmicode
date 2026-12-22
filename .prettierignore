@@ -9,6 +9,7 @@
 
 # Prettier would reformat code blocks and break the `highlight://` line links
 /libs/content/infra/articles
+/libs/content/infra/music
 /libs/content/infra/shows
 /libs/content/infra/talks
 /libs/content/infra/videos

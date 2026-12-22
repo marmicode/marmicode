@@ -3,6 +3,7 @@ export enum ResourceType {
   Documentation = 'documentation',
   ExternalBlogPost = 'external-blog-post',
   ExternalVideo = 'external-video',
+  Music = 'music',
   Show = 'show',
   Snack = 'snack',
   Talk = 'talk',
@@ -12,7 +13,7 @@ export enum ResourceType {
 /**
  * `show` covers podcasts, livestreams and roundtables.
  */
-export type ResourceKind = 'article' | 'talk' | 'video' | 'show';
+export type ResourceKind = 'article' | 'talk' | 'video' | 'music' | 'show';
 
 /**
  * Types without a kind of their own read as articles.
@@ -23,6 +24,7 @@ export function getResourceKind(type: ResourceType): ResourceKind {
 
 const KINDS: Partial<Record<ResourceType, ResourceKind>> = {
   [ResourceType.ExternalVideo]: 'video',
+  [ResourceType.Music]: 'music',
   [ResourceType.Show]: 'show',
   [ResourceType.Talk]: 'talk',
 };

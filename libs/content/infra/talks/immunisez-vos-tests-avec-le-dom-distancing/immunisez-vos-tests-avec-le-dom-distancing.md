@@ -6,5 +6,6 @@ releasedAt: 2021-12-01T12:00+00:00
 duration: 48
 picture: ./immunisez-vos-tests-avec-le-dom-distancing.webp
 url: https://www.youtube.com/watch?v=WIrXW4UkvyQ
+language: fr
 topics: [testing, angular]
 ---

@@ -50,14 +50,21 @@ describe(LibraryPage.name, () => {
     await click('All');
 
     await click('Talks');
-    expect(getRowTitles()).toEqual([MAR_2026_TALK.title]);
+    expect(getRowTitles()).toEqual([
+      MAR_2026_TALK.title,
+      OCT_2023_FRENCH_TALK.title,
+    ]);
+    await click('All');
+
+    await click('Music');
+    expect(getRowTitles()).toEqual([MAY_2025_SONG.title]);
     await click('All');
 
     await click('Podcasts & shows');
     expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
     await click('All');
 
-    await click('RxJS');
+    await click('Reactivity');
     expect(getRowTitles()).toEqual([
       APR_2023_ARTICLE.title,
       JUL_2020_VIDEO.title,
@@ -83,8 +90,19 @@ describe(LibraryPage.name, () => {
     await click('Podcasts & shows');
     expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
 
-    await click('RxJS');
+    await click('Reactivity');
     expect(getRowTitles()).toEqual([]);
+  });
+
+  it('filters by language', async () => {
+    const { click, getHeading, getRowTitles } = await mountLibraryPage();
+
+    await click('French');
+    expect(getRowTitles()).toEqual([OCT_2023_FRENCH_TALK.title]);
+    expect(getHeading()).toBe('1 result');
+
+    await click('All languages');
+    expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
   });
 
   it('empty search shows the empty state', async () => {
@@ -107,7 +125,7 @@ describe(LibraryPage.name, () => {
 
     expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
     expect(getSearch()).toBe('');
-    expect(getPressedFilters()).toEqual(['All', 'All topics']);
+    expect(getPressedFilters()).toEqual(['All', 'All topics', 'All languages']);
   });
 
   it('cookbook banner links to the cookbook', async () => {
@@ -152,6 +170,17 @@ const JUL_2025_SHOW = aResource({
   topics: ['ai', 'testing'],
 });
 
+const MAY_2025_SONG = aResource({
+  title: 'Ahead of Her Time',
+  summary: 'A song for a framework that gets younger as it ages.',
+  type: ResourceType.Music,
+  slug: 'ahead-of-her-time',
+  url: 'https://www.youtube.com/watch?v=ahead-of-her-time',
+  releasedAt: new Date('2025-05-20'),
+  duration: 2,
+  topics: ['angular'],
+});
+
 const NOV_2024_ARTICLE = aResource({
   title:
     'The Missing Ingredient for Angular Template Code Coverage and Future-Proof Testing',
@@ -164,6 +193,18 @@ const NOV_2024_ARTICLE = aResource({
   topics: ['testing', 'angular'],
 });
 
+const OCT_2023_FRENCH_TALK = aResource({
+  title: 'Finies les apps, pensez libs avec Nx !',
+  summary: 'DevFest Nantes 2023, in French.',
+  type: ResourceType.Talk,
+  slug: 'finies-les-apps-pensez-libs-avec-nx',
+  url: 'https://www.youtube.com/watch?v=finies-les-apps',
+  releasedAt: new Date('2023-10-20'),
+  duration: 51,
+  language: 'fr',
+  topics: ['nx', 'architecture'],
+});
+
 const APR_2023_ARTICLE = aResource({
   title: 'Managing RxJS Traffic with Signals and Suspensify',
   summary:
@@ -172,7 +213,7 @@ const APR_2023_ARTICLE = aResource({
   slug: 'managing-rxjs-traffic-with-signals-and-suspensify',
   releasedAt: new Date('2023-04-20'),
   duration: 9,
-  topics: ['angular', 'signals', 'rxjs'],
+  topics: ['angular', 'reactivity'],
 });
 
 const OCT_2022_VIDEO = aResource({
@@ -195,13 +236,15 @@ const JUL_2020_VIDEO = aResource({
   url: 'https://www.youtube.com/watch?v=cancel-http-request',
   releasedAt: new Date('2020-07-02'),
   duration: 25,
-  topics: ['rxjs'],
+  topics: ['reactivity'],
 });
 
 const RESOURCES = [
   MAR_2026_TALK,
   JUL_2025_SHOW,
+  MAY_2025_SONG,
   NOV_2024_ARTICLE,
+  OCT_2023_FRENCH_TALK,
   APR_2023_ARTICLE,
   OCT_2022_VIDEO,
   JUL_2020_VIDEO,

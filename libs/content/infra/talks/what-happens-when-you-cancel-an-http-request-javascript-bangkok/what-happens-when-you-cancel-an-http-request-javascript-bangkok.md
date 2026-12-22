@@ -6,5 +6,5 @@ releasedAt: 2020-02-08T12:00+00:00
 duration: 29
 picture: ./what-happens-when-you-cancel-an-http-request-javascript-bangkok.webp
 url: https://www.youtube.com/watch?v=-FQ05VqBmdc
-topics: [rxjs]
+topics: [reactivity]
 ---

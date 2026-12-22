@@ -37,6 +37,7 @@ const FOLDERS = [
   { name: 'articles', type: 'blog-post', hasText: true },
   { name: 'talks', type: 'talk', hasText: false },
   { name: 'videos', type: 'external-video', hasText: false },
+  { name: 'music', type: 'music', hasText: false },
   { name: 'shows', type: 'show', hasText: false },
 ] as const;
 
@@ -155,6 +156,10 @@ async function readEntry({
     fail(`"topics" is not a list of strings.`);
   }
   const url = getString('url', { optional: !!folder.hasText });
+  const language = getString('language', { optional: true });
+  if (language != null && language !== 'fr') {
+    fail(`"language" must be "fr", or missing for English.`);
+  }
 
   const text = body.length > 0 ? body : undefined;
   if (folder.hasText && text == null) {
@@ -190,6 +195,7 @@ async function readEntry({
     picture,
     shareImage,
     url,
+    language,
     topics: topics as string[],
     text,
   };
@@ -230,6 +236,9 @@ function renderContentModule(entries: ParsedEntry[]) {
         ? `shareImageUri: toContentUri(${shareImageVar})`
         : null,
       entry.url != null ? `url: ${JSON.stringify(entry.url)}` : null,
+      entry.language != null
+        ? `language: ${JSON.stringify(entry.language)}`
+        : null,
       `topics: ${JSON.stringify(entry.topics)}`,
     ].filter((field) => field != null);
 
@@ -369,6 +378,7 @@ interface ParsedEntry {
   picture: string;
   shareImage?: string;
   url?: string;
+  language?: string;
   topics: string[];
   text?: string;
 }

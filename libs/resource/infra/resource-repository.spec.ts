@@ -35,7 +35,7 @@ describe(ResourceRepository.name, () => {
       pictureUri:
         '/content/infra/articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg',
       url: undefined,
-      topics: ['angular', 'signals', 'rxjs'],
+      topics: ['angular', 'reactivity'],
     });
   });
 

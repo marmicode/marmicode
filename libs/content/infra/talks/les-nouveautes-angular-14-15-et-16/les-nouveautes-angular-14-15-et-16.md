@@ -6,5 +6,6 @@ releasedAt: 2023-05-25T12:00+00:00
 duration: 112
 picture: ./les-nouveautes-angular-14-15-et-16.webp
 url: https://www.youtube.com/watch?v=VtOScr1uXzA
-topics: [angular, signals]
+language: fr
+topics: [angular, reactivity]
 ---
