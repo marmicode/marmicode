@@ -96,7 +96,7 @@ export interface ResourceRowData {
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <polygon points="7 4 20 12 7 20" />
             </svg>
-            {{ resource().duration }} min
+            {{ playTime() }}
           </span>
         }
       </div>
@@ -406,6 +406,10 @@ export class ResourceRow {
     () => this.resource().kind !== 'article',
   );
 
+  protected readonly playTime = computed(() =>
+    formatPlayTime(this.resource().duration),
+  );
+
   protected readonly labels = computed(() => KIND_LABELS[this.resource().kind]);
 
   /** "Nov 2024 · 6 min read" for articles, "Oct 2022" for the other kinds (their duration is on the thumbnail). */
@@ -424,6 +428,17 @@ export class ResourceRow {
     const link = this.resource().link;
     return 'route' in link ? link.route : undefined;
   });
+}
+
+/**
+ * "43 min", "1h", "1h05" or "1h45".
+ */
+function formatPlayTime(minutes: number) {
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+  const rest = minutes % 60;
+  return `${Math.floor(minutes / 60)}h${rest > 0 ? String(rest).padStart(2, '0') : ''}`;
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat('en', {

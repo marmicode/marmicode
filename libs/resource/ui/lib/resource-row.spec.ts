@@ -17,6 +17,24 @@ describe(ResourceRow.name, () => {
     ).not.toBeNull();
   });
 
+  it.each([
+    { duration: 43, playTime: '43 min' },
+    { duration: 60, playTime: '1h' },
+    { duration: 65, playTime: '1h05' },
+    { duration: 105, playTime: '1h45' },
+  ])(
+    'shows $duration minutes as "$playTime"',
+    async ({ duration, playTime }) => {
+      const { getPlayTime } = await mountResourceRow({
+        ...ARTICLE,
+        kind: 'talk',
+        duration,
+      });
+
+      expect(getPlayTime()).toBe(playTime);
+    },
+  );
+
   it('topic tags link to the library filtered by topic', async () => {
     const { getTopicLinks } = await mountResourceRow(ARTICLE);
 
@@ -59,6 +77,7 @@ async function mountResourceRow(resource: ResourceRowData) {
   const host: HTMLElement = fixture.nativeElement;
 
   return {
+    getPlayTime: () => host.querySelector('.play')?.textContent?.trim(),
     getThumbnail: () => host.querySelector('.thumb'),
     getTopicLinks: () =>
       Array.from(host.querySelectorAll('.topic-tags a')).map((link) => ({
