@@ -29,13 +29,25 @@ describe(LibraryPage.name, () => {
     });
   });
 
-  it('rows show topic tags', async () => {
+  it('rows show topic tags in alphabetical order', async () => {
     const { getRows, getText } = await mountLibraryPage({
       resources: [NOV_2024_ARTICLE],
     });
 
-    expect(getRows()[0]?.topicTags).toEqual(['Testing', 'Angular']);
+    expect(getRows()[0]?.topicTags).toEqual(['Angular', 'Testing']);
     expect(getText()).not.toMatch(/you will learn/i);
+  });
+
+  it('lists topics in alphabetical order', async () => {
+    const { getTopicFilters } = await mountLibraryPage();
+
+    const [allTopics, ...topics] = getTopicFilters();
+
+    expect(allTopics).toBe('All topics');
+    expect(topics.length).toBeGreaterThan(1);
+    expect(topics).toEqual(
+      [...topics].sort((a, b) => (a ?? '').localeCompare(b ?? '')),
+    );
   });
 
   it('filters by kind, topic and search', async () => {
@@ -317,6 +329,10 @@ async function mountLibraryPage({
     getSearch: () =>
       host.querySelector<HTMLInputElement>('input[type="search"]')?.value,
     getText: () => getTextContent(host),
+    getTopicFilters: () =>
+      Array.from(host.querySelectorAll('mc-topic-filter button')).map(
+        (button) => getAccessibleText(button),
+      ),
     async search(text: string) {
       const input = host.querySelector<HTMLInputElement>(
         'input[type="search"]',

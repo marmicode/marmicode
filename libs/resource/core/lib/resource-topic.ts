@@ -1,21 +1,21 @@
 export type ResourceTopic =
-  | 'testing'
   | 'ai'
   | 'angular'
-  | 'reactivity'
-  | 'nx'
   | 'architecture'
-  | 'practices';
+  | 'nx'
+  | 'practices'
+  | 'reactivity'
+  | 'testing';
 
 /**
- * In display order: the topic filter and the tags on each row use it.
+ * By alphabetical order of labels: the topic filter and the tags on each row use this order.
  */
 export const RESOURCE_TOPICS: Array<{ value: ResourceTopic; label: string }> = [
-  { value: 'testing', label: 'Testing' },
   { value: 'ai', label: 'AI' },
   { value: 'angular', label: 'Angular' },
-  { value: 'reactivity', label: 'Reactivity' },
-  { value: 'nx', label: 'Nx' },
   { value: 'architecture', label: 'Architecture' },
+  { value: 'nx', label: 'Nx' },
+  { value: 'reactivity', label: 'Reactivity' },
   { value: 'practices', label: 'Team practices' },
+  { value: 'testing', label: 'Testing' },
 ];
