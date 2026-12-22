@@ -59,7 +59,6 @@ import nouveautesAngular21Picture from '../shows/nouveautes-angular-21/nouveaute
 import nxImplicitLibrariesPicture from '../videos/nx-implicit-libraries/nx-implicit-libraries.webp';
 import onCauseAngular1Picture from '../shows/on-cause-angular-1/on-cause-angular-1.webp';
 import pragmaticAngularTestingPodcastPicture from '../shows/pragmatic-angular-testing-podcast/pragmatic-angular-testing-podcast.webp';
-import profilingAngularAppsPicture from '../shows/profiling-angular-apps/profiling-angular-apps.webp';
 import rxAngularStateTastingSessionPicture from '../videos/rx-angular-state-tasting-session/rx-angular-state-tasting-session.webp';
 import spiceUpYourCachingWithConvoyrPicture from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
 import spiceUpYourCachingWithConvoyrShareImage from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
@@ -624,17 +623,6 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     pictureUri: toContentUri(pragmaticAngularTestingPodcastPicture),
     url: "https://www.youtube.com/watch?v=hmzVN7DHWOw",
     topics: ["testing","angular","practices"],
-  },
-  {
-    slug: "profiling-angular-apps",
-    type: "show",
-    title: "Profiling Angular Apps with Gil Fink",
-    summary: "Adventures in Angular #287, as a panelist. Finding bottlenecks and memory leaks.",
-    releasedAt: new Date("2020-08-11T12:00+00:00"),
-    duration: 47,
-    pictureUri: toContentUri(profilingAngularAppsPicture),
-    url: "https://topenddevs.com/podcasts/adventures-in-angular/aia-287-profiling-angular-apps-with-gil-fink",
-    topics: ["angular"],
   },
   {
     slug: "rx-angular-state-tasting-session",
