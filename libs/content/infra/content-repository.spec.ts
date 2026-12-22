@@ -13,14 +13,14 @@ describe(ContentRepository.name, () => {
 
     expect(entry).toEqual({
       slug: 'what-happens-when-you-cancel-an-http-request',
-      type: 'external-video',
+      type: 'talk',
       title: 'What happens when you cancel an HTTP Request?',
       releasedAt: new Date('2020-07-07T00:00+02:00'),
       duration: 25,
       pictureUri:
-        '/content/infra/videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp',
+        '/content/infra/talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp',
       shareImageUri:
-        '/content/infra/videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg',
+        '/content/infra/talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg',
       url: 'https://youtu.be/EpOdHEvZQ4w?t=180',
       topics: ['rxjs'],
     });
@@ -35,7 +35,7 @@ describe(ContentRepository.name, () => {
     expect(article?.text).not.toContain('](./');
   });
 
-  it('has no article for a video', async () => {
+  it('has no article for a talk', async () => {
     expect(
       await getArticle('what-happens-when-you-cancel-an-http-request'),
     ).toBeUndefined();

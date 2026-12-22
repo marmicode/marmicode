@@ -2,7 +2,7 @@ import { ResourceTopic } from './resource-topic';
 import { ResourceType } from './resource-type';
 
 /**
- * A blog post or an external video, as listed in the library.
+ * A blog post, talk, video or show, as listed in the library.
  */
 export interface Resource {
   slug: string;

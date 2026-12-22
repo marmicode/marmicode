@@ -47,7 +47,7 @@ import { TopicFilter } from './topic-filter.ng';
     <mc-page [info]="pageInfo">
       <mc-page-header
         class="wrap"
-        description="Articles, videos, the cookbook and agent skills. Search by what you want to learn, or just browse what's fresh."
+        description="Articles, talks, videos, podcasts, the cookbook and agent skills. Search by what you want to learn, or just browse what's fresh."
       >
         Recipes, talks &amp; tips,
         <span class="mc-gradient-text">on&nbsp;the&nbsp;house.</span>
@@ -81,7 +81,7 @@ import { TopicFilter } from './topic-filter.ng';
           </svg>
           <input
             aria-label="Search the library"
-            placeholder="Search articles and videos"
+            placeholder="Search the library"
             type="search"
             [value]="query()"
             (input)="query.set($any($event.target).value)"
@@ -248,7 +248,9 @@ export class LibraryPage {
     [
       { value: null, label: 'All' },
       { value: 'article', label: 'Articles' },
+      { value: 'talk', label: 'Talks' },
       { value: 'video', label: 'Videos' },
+      { value: 'show', label: 'Podcasts & shows' },
     ];
   protected readonly topicFilter = signal<ResourceTopic | null>(null);
   protected readonly query = signal('');

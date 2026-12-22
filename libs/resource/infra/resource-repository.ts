@@ -30,7 +30,9 @@ export class ResourceRepository {
 
 const RESOURCE_TYPES: Record<ContentEntry['type'], ResourceType> = {
   'blog-post': ResourceType.BlogPost,
+  talk: ResourceType.Talk,
   'external-video': ResourceType.ExternalVideo,
+  show: ResourceType.Show,
 };
 
 const TOPICS = new Set<string>(RESOURCE_TOPICS.map(({ value }) => value));

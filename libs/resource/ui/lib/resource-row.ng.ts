@@ -15,7 +15,7 @@ export interface ResourceRowData {
   kind: ResourceKind;
   releasedAt: Date;
   /**
-   * Minutes. Shown as "6 min read" for articles, as a ▶ badge on the thumbnail for videos.
+   * Minutes. Shown as "6 min read" for articles, as a ▶ badge on the thumbnail for the other kinds.
    */
   duration: number;
   /**
@@ -52,11 +52,11 @@ export interface ResourceRowData {
         "
       >
         @if (resource().pictureUri; as pictureUri) {
-          <img alt="" [src]="pictureUri" />
+          <img alt="" loading="lazy" [src]="pictureUri" />
         } @else {
           <!-- Decorative: the title says it all. -->
           <span class="placeholder" aria-hidden="true">
-            @if (resource().kind === 'video') {
+            @if (isPlayable()) {
               <svg
                 fill="none"
                 stroke="currentColor"
@@ -87,7 +87,7 @@ export interface ResourceRowData {
             }
           </span>
         }
-        @if (resource().kind === 'video') {
+        @if (isPlayable()) {
           <span class="play">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <polygon points="7 4 20 12 7 20" />
@@ -366,9 +366,14 @@ export class ResourceRow {
 
   protected readonly isOpening = signal(false);
 
+  /** Everything but articles is watched or listened to. */
+  protected readonly isPlayable = computed(
+    () => this.resource().kind !== 'article',
+  );
+
   protected readonly labels = computed(() => KIND_LABELS[this.resource().kind]);
 
-  /** "Nov 2024 · 6 min read" for articles, "Oct 2022" for videos (their duration is on the thumbnail). */
+  /** "Nov 2024 · 6 min read" for articles, "Oct 2022" for the other kinds (their duration is on the thumbnail). */
   protected readonly details = computed(() => {
     const { kind, duration, releasedAt } = this.resource();
     const date = DATE_FORMAT.format(new Date(releasedAt));
@@ -394,5 +399,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en', {
 
 const KIND_LABELS: Record<ResourceKind, { type: string; action: string }> = {
   article: { type: 'Article', action: 'Read' },
+  talk: { type: 'Talk', action: 'Watch' },
   video: { type: 'Video', action: 'Watch' },
+  show: { type: 'Show', action: 'Tune in' },
 };

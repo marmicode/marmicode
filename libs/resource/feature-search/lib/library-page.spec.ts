@@ -49,6 +49,14 @@ describe(LibraryPage.name, () => {
     ]);
     await click('All');
 
+    await click('Talks');
+    expect(getRowTitles()).toEqual([MAR_2026_TALK.title]);
+    await click('All');
+
+    await click('Podcasts & shows');
+    expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
+    await click('All');
+
     await click('RxJS');
     expect(getRowTitles()).toEqual([
       APR_2023_ARTICLE.title,
@@ -59,6 +67,24 @@ describe(LibraryPage.name, () => {
 
     await search('signals');
     expect(getRowTitles()).toEqual([APR_2023_ARTICLE.title]);
+  });
+
+  it('combines the kind and topic filters', async () => {
+    const { click, getRowTitles } = await mountLibraryPage();
+
+    await click('Testing');
+    expect(getRowTitles()).toEqual([
+      MAR_2026_TALK.title,
+      JUL_2025_SHOW.title,
+      NOV_2024_ARTICLE.title,
+      OCT_2022_VIDEO.title,
+    ]);
+
+    await click('Podcasts & shows');
+    expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
+
+    await click('RxJS');
+    expect(getRowTitles()).toEqual([]);
   });
 
   it('empty search shows the empty state', async () => {
@@ -102,6 +128,28 @@ describe(LibraryPage.name, () => {
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(isAboveTheList(link)).toBe(true);
   });
+});
+
+const MAR_2026_TALK = aResource({
+  title: 'Ashes to Ashes, Specs to Specs',
+  summary: 'A farewell to old testing tools.',
+  type: ResourceType.Talk,
+  slug: 'ashes-to-ashes-specs-to-specs',
+  url: 'https://www.youtube.com/watch?v=ashes-to-ashes',
+  releasedAt: new Date('2026-03-23'),
+  duration: 43,
+  topics: ['testing'],
+});
+
+const JUL_2025_SHOW = aResource({
+  title: 'The Thinking Loop: TDD in the Age of Agents',
+  summary: 'AngularAir episode introducing Charted Coding.',
+  type: ResourceType.Show,
+  slug: 'the-thinking-loop',
+  url: 'https://www.youtube.com/watch?v=the-thinking-loop',
+  releasedAt: new Date('2025-07-31'),
+  duration: 69,
+  topics: ['ai', 'testing'],
 });
 
 const NOV_2024_ARTICLE = aResource({
@@ -151,6 +199,8 @@ const JUL_2020_VIDEO = aResource({
 });
 
 const RESOURCES = [
+  MAR_2026_TALK,
+  JUL_2025_SHOW,
   NOV_2024_ARTICLE,
   APR_2023_ARTICLE,
   OCT_2022_VIDEO,

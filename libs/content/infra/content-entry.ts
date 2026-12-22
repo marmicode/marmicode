@@ -1,7 +1,9 @@
 /**
- * `blog-post` entries live in `articles/`, `external-video` ones in `videos/`.
+ * `blog-post` entries live in `articles/`, `talk` ones in `talks/`,
+ * `external-video` ones in `videos/`, and `show` ones (podcasts, livestreams
+ * and roundtables) in `shows/`.
  */
-export type ContentType = 'blog-post' | 'external-video';
+export type ContentType = 'blog-post' | 'talk' | 'external-video' | 'show';
 
 /**
  * The frontmatter of `<folder>/<slug>/<slug>.md`, with its pictures published.
@@ -22,7 +24,7 @@ export interface ContentEntry {
    */
   shareImageUri?: string;
   /**
-   * Where an external video lives.
+   * Where an external resource (talk, video or show) lives.
    */
   url?: string;
   topics: string[];
