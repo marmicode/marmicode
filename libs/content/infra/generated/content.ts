@@ -2,33 +2,33 @@
 /* eslint-disable */
 import type { ContentEntry } from '../content-entry';
 import { toContentUri } from '../content-uri';
-import picture0 from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.webp';
-import shareImage0 from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.og.jpg';
-import picture1 from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.webp';
-import shareImage1 from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.og.jpg';
-import picture2 from '../articles/angular-private-services/angular-private-services.webp';
-import shareImage2 from '../articles/angular-private-services/angular-private-services.og.jpg';
-import picture3 from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.jpg';
-import shareImage3 from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.og.jpg';
-import picture4 from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.png';
-import shareImage4 from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.og.jpg';
-import picture5 from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.webp';
-import shareImage5 from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.og.jpg';
-import picture6 from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.jpg';
-import shareImage6 from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.og.jpg';
-import picture7 from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
-import shareImage7 from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
-import picture8 from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg';
-import shareImage8 from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.og.jpg';
-import picture9 from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
-import shareImage9 from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
-import picture10 from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.webp';
-import shareImage10 from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.og.jpg';
-import picture11 from '../articles/versatile-angular/versatile-angular.avif';
-import picture12 from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp';
-import shareImage12 from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg';
-import picture13 from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.webp';
-import shareImage13 from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.og.jpg';
+import aNewSyntaxForAngularTemplatesPicture from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.webp';
+import aNewSyntaxForAngularTemplatesShareImage from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.og.jpg';
+import angularInjectAndInjectionFunctionsPicture from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.webp';
+import angularInjectAndInjectionFunctionsShareImage from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.og.jpg';
+import angularPrivateServicesPicture from '../articles/angular-private-services/angular-private-services.webp';
+import angularPrivateServicesShareImage from '../articles/angular-private-services/angular-private-services.og.jpg';
+import angularSignalsAndCustomRenderStrategiesPicture from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.jpg';
+import angularSignalsAndCustomRenderStrategiesShareImage from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.og.jpg';
+import angularTemplateCodeCoverageAndFutureProofTestingPicture from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.png';
+import angularTemplateCodeCoverageAndFutureProofTestingShareImage from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.og.jpg';
+import boostYourTimeToMarketByDancingTheLimboPicture from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.webp';
+import boostYourTimeToMarketByDancingTheLimboShareImage from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.og.jpg';
+import cypressComponentTestingTheDisappearanceOfMrButtonNgdePicture from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.jpg';
+import cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.og.jpg';
+import endToEndHttpRequestCancelationWithRxjsAndNestjsPicture from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
+import endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
+import managingRxjsTrafficWithSignalsPicture from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg';
+import managingRxjsTrafficWithSignalsShareImage from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.og.jpg';
+import spiceUpYourCachingWithConvoyrPicture from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
+import spiceUpYourCachingWithConvoyrShareImage from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
+import testingAngularComponentsUsingCypressPicture from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.webp';
+import testingAngularComponentsUsingCypressShareImage from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.og.jpg';
+import versatileAngularPicture from '../articles/versatile-angular/versatile-angular.avif';
+import whatHappensWhenYouCancelAnHttpRequestPicture from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp';
+import whatHappensWhenYouCancelAnHttpRequestShareImage from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg';
+import yourAngularModuleIsAScamPicture from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.webp';
+import yourAngularModuleIsAScamShareImage from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.og.jpg';
 
 export const CONTENT_ENTRIES: ContentEntry[] = [
   {
@@ -38,8 +38,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "One of my favorite things about Angular is how the template is just a simple HTML file.\nThis is really great; especially if you care about Collective Ownership. With some basic HTML knowledge, anyone can contribute to the application’s development: other teams, external web designers… or even the Client or Product Owner! Why not!?\nIn other words, using HTML templates reduces the TTFC (Time To First Commit) which is the average time it takes for someone new in your team to make his first change.",
     releasedAt: new Date("2019-03-12T00:00+01:00"),
     duration: 4,
-    pictureUri: toContentUri(picture0),
-    shareImageUri: toContentUri(shareImage0),
+    pictureUri: toContentUri(aNewSyntaxForAngularTemplatesPicture),
+    shareImageUri: toContentUri(aNewSyntaxForAngularTemplatesShareImage),
     topics: ["angular"],
   },
   {
@@ -49,8 +49,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Since Angular 14, \"inject\" function can now be used in components, services, directives, pipes constructors.\nThis allows both interesting and frightning injection patterns, let's dive into them. ",
     releasedAt: new Date("2022-05-20T20:00+02:00"),
     duration: 12,
-    pictureUri: toContentUri(picture1),
-    shareImageUri: toContentUri(shareImage1),
+    pictureUri: toContentUri(angularInjectAndInjectionFunctionsPicture),
+    shareImageUri: toContentUri(angularInjectAndInjectionFunctionsShareImage),
     topics: ["angular","rxjs","architecture"],
   },
   {
@@ -59,8 +59,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     title: "Your Angular Services Might Need Some Privacy ",
     releasedAt: new Date("2022-06-08T00:00+02:00"),
     duration: 9,
-    pictureUri: toContentUri(picture2),
-    shareImageUri: toContentUri(shareImage2),
+    pictureUri: toContentUri(angularPrivateServicesPicture),
+    shareImageUri: toContentUri(angularPrivateServicesShareImage),
     topics: ["angular","architecture"],
   },
   {
@@ -70,8 +70,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "While libraries and frameworks are getting better and better at tracking changes in a fine-grained way and propagating them to the DOM, we might notice that sometimes, the performance bottleneck resides in DOM updates.\n\nLet's explore how Angular Signals could allow us to overcome these performance bottlenecks with custom rendering strategies.",
     releasedAt: new Date("2023-04-07T09:00+02:00"),
     duration: 8,
-    pictureUri: toContentUri(picture3),
-    shareImageUri: toContentUri(shareImage3),
+    pictureUri: toContentUri(angularSignalsAndCustomRenderStrategiesPicture),
+    shareImageUri: toContentUri(angularSignalsAndCustomRenderStrategiesShareImage),
     topics: ["angular","signals"],
   },
   {
@@ -81,8 +81,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "This article presents how turning on Ahead-Of-Time (AOT) compilation for your Angular tests enables accurate template code coverage, faster test execution, production-symmetry, and future-proof tests.",
     releasedAt: new Date("2024-11-18T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture4),
-    shareImageUri: toContentUri(shareImage4),
+    pictureUri: toContentUri(angularTemplateCodeCoverageAndFutureProofTestingPicture),
+    shareImageUri: toContentUri(angularTemplateCodeCoverageAndFutureProofTestingShareImage),
     topics: ["testing","angular"],
   },
   {
@@ -92,8 +92,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Stale or long-lived branches, conflicts & huge code reviews can cause technical and human issues in your team. In this talk, Younes demonstrates some alternative and sometimes extreme approaches promoting single-branch development with techniques like Limbo, Timeboxed TDD and Test && Commit || Revert.",
     releasedAt: new Date("2019-07-05T00:00+00:00"),
     duration: 33,
-    pictureUri: toContentUri(picture5),
-    shareImageUri: toContentUri(shareImage5),
+    pictureUri: toContentUri(boostYourTimeToMarketByDancingTheLimboPicture),
+    shareImageUri: toContentUri(boostYourTimeToMarketByDancingTheLimboShareImage),
     url: "https://www.youtube.com/watch?v=izGz7H-8yIk",
     topics: ["testing","practices"],
   },
@@ -103,8 +103,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     title: "Cypress Component Testing - The Disappearance of Mr. Button @NgDe2022",
     releasedAt: new Date("2022-10-07T12:00+02:00"),
     duration: 40,
-    pictureUri: toContentUri(picture6),
-    shareImageUri: toContentUri(shareImage6),
+    pictureUri: toContentUri(cypressComponentTestingTheDisappearanceOfMrButtonNgdePicture),
+    shareImageUri: toContentUri(cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage),
     url: "https://youtu.be/4p1LLbmIG_k",
     topics: ["testing","angular"],
   },
@@ -115,8 +115,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Life is too short. When searching for something, we can’t afford to type a whole word or sentence in a search field, or filling all the fields then hitting our old keyboard’s half-broken enter key to finally be able to see the first results... or nothing at all because our search criteria were too restrictive.\n\nDon’t look at me like that! We can probably agree that most of us, if not all, are used to features like typeahead and live search results. We get frustrated every time we have to submit a search form.",
     releasedAt: new Date("2020-02-21T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture7),
-    shareImageUri: toContentUri(shareImage7),
+    pictureUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsPicture),
+    shareImageUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage),
     topics: ["rxjs"],
   },
   {
@@ -126,8 +126,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Angular provides useful tools to handle RxJS & Signals interoperability but handling pending status and errors can quickly get tricky. \nLet's see how a simple RxJS operator can simplify things and improve consistency. ",
     releasedAt: new Date("2023-04-28T12:00+02:00"),
     duration: 9,
-    pictureUri: toContentUri(picture8),
-    shareImageUri: toContentUri(shareImage8),
+    pictureUri: toContentUri(managingRxjsTrafficWithSignalsPicture),
+    shareImageUri: toContentUri(managingRxjsTrafficWithSignalsShareImage),
     topics: ["angular","signals","rxjs"],
   },
   {
@@ -137,8 +137,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Most web apps get their value from interacting with HTTP APIs.\nThis is generally done using HTTP clients like the native fetch function, Axios or Angular's HttpClient.\n\nOnce you set up an HTTP client on a web app then sooner or later, you will need to extend its capabilities in order to handle different topics like User Experience (e.g. pending requests indicator), performance (e.g. caching), resilience (e.g. automatic retry), and security (e.g. authentication). Luckily, most HTTP clients can be easily extended using interceptors so you won't have to wrap them or implement your own client.\n\nEven though implementing an interceptor can sound quick and easy, handling edge cases, testing and maintenance can get expensive. Wouldn't it be better if someone else could handle these issues for us?",
     releasedAt: new Date("2020-11-17T00:00+01:00"),
     duration: 5,
-    pictureUri: toContentUri(picture9),
-    shareImageUri: toContentUri(shareImage9),
+    pictureUri: toContentUri(spiceUpYourCachingWithConvoyrPicture),
+    shareImageUri: toContentUri(spiceUpYourCachingWithConvoyrShareImage),
     topics: ["rxjs"],
   },
   {
@@ -148,8 +148,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Whatever framework you are using, and even without frameworks, component testing is a challenging topic as there is no one-size-fits-all approach.\n\nJest and Cypress are gaining traction but do you also feel that something is missing in between? What if we could isolate and test our components in Cypress (with or without Storybook)?",
     releasedAt: new Date("2021-02-19T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture10),
-    shareImageUri: toContentUri(shareImage10),
+    pictureUri: toContentUri(testingAngularComponentsUsingCypressPicture),
+    shareImageUri: toContentUri(testingAngularComponentsUsingCypressShareImage),
     topics: ["testing","angular"],
   },
   {
@@ -159,7 +159,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "As surprising as this might sound, Angular is one of the easiest frameworks to integrate with modern dev tools out of the box (e.g. Vite, Vitest, SWC, Playwright Component Testing)... but only if you follow the Versatile Angular Style.",
     releasedAt: new Date("2022-12-07T15:00+01:00"),
     duration: 12,
-    pictureUri: toContentUri(picture11),
+    pictureUri: toContentUri(versatileAngularPicture),
     topics: ["angular","architecture"],
   },
   {
@@ -168,8 +168,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     title: "What happens when you cancel an HTTP Request?",
     releasedAt: new Date("2020-07-07T00:00+02:00"),
     duration: 25,
-    pictureUri: toContentUri(picture12),
-    shareImageUri: toContentUri(shareImage12),
+    pictureUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestPicture),
+    shareImageUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestShareImage),
     url: "https://youtu.be/EpOdHEvZQ4w?t=180",
     topics: ["rxjs"],
   },
@@ -180,8 +180,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Angular modules can bring some complexity to your app.\nChoosing the right modules architecture is tricky... but wait, do we really need modules?",
     releasedAt: new Date("2019-03-13T00:00+01:00"),
     duration: 4,
-    pictureUri: toContentUri(picture13),
-    shareImageUri: toContentUri(shareImage13),
+    pictureUri: toContentUri(yourAngularModuleIsAScamPicture),
+    shareImageUri: toContentUri(yourAngularModuleIsAScamShareImage),
     topics: ["angular","architecture"],
   },
 ];

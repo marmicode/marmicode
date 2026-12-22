@@ -76,6 +76,16 @@ export async function generateContent() {
     throw new Error(`"${duplicate.slug}" exists twice.`);
   }
 
+  const slugByVarPrefix = new Map<string, string>();
+  for (const { slug } of entries) {
+    const varPrefix = toVarPrefix(slug);
+    const other = slugByVarPrefix.get(varPrefix);
+    if (other != null) {
+      throw new Error(`"${other}" and "${slug}" are too similar.`);
+    }
+    slugByVarPrefix.set(varPrefix, slug);
+  }
+
   const files = new Map<string, string>([
     [join(GENERATED_DIR, 'content.ts'), renderContentModule(entries)],
     ...entries
@@ -189,15 +199,16 @@ function renderContentModule(entries: ParsedEntry[]) {
     `import { toContentUri } from '../content-uri';`,
   ];
 
-  const renderedEntries = entries.map((entry, index) => {
-    const pictureVar = `picture${index}`;
+  const renderedEntries = entries.map((entry) => {
+    const varPrefix = toVarPrefix(entry.slug);
+    const pictureVar = `${varPrefix}Picture`;
     imports.push(
       `import ${pictureVar} from '${toImportPath(GENERATED_DIR, entry.picture)}';`,
     );
 
     let shareImageVar: string | undefined;
     if (entry.shareImage != null) {
-      shareImageVar = `shareImage${index}`;
+      shareImageVar = `${varPrefix}ShareImage`;
       imports.push(
         `import ${shareImageVar} from '${toImportPath(GENERATED_DIR, entry.shareImage)}';`,
       );
@@ -322,6 +333,16 @@ async function resolveLocalFile({
     fail(`"${reference}" does not exist.`);
   }
   return path;
+}
+
+/**
+ * `versatile-angular` => `versatileAngular`
+ */
+function toVarPrefix(slug: string) {
+  const camelCased = slug.replace(/[^a-zA-Z0-9]+(.)?/g, (_, char?: string) =>
+    (char ?? '').toUpperCase(),
+  );
+  return /^\d/.test(camelCased) ? `_${camelCased}` : camelCased;
 }
 
 function toImportPath(fromDir: string, path: string) {
