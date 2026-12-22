@@ -6,7 +6,8 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ResourceKind } from '@marmicode/resource/core';
+import { ResourceKind, ResourceTopic } from '@marmicode/resource/core';
+import { resourceSearchRouterHelper } from '@marmicode/shared/router-helpers';
 import { Link } from '@marmicode/shared/ui';
 
 export interface ResourceRowData {
@@ -15,7 +16,7 @@ export interface ResourceRowData {
   kind: ResourceKind;
   releasedAt: Date;
   /**
-   * Minutes. Shown as "6 min read" for articles, as a ▶ badge on the thumbnail for videos.
+   * Minutes. Shown as "6 min read" for articles, as a ▶ badge on the thumbnail for the other kinds.
    */
   duration: number;
   /**
@@ -28,7 +29,10 @@ export interface ResourceRowData {
    * would otherwise morph from their own thumbnail on this page.
    */
   viewTransitionName?: string;
-  topicLabels: string[];
+  /**
+   * Each one links to the library, filtered by this topic.
+   */
+  topics: Array<{ value: ResourceTopic; label: string }>;
   /**
    * Internal route or external URL (new tab), as `resource-card-action` does today.
    */
@@ -37,7 +41,7 @@ export interface ResourceRowData {
 
 /**
  * One resource per full-width row; the whole row is the link.
- * As in `TrainingTile`, the title link covers the whole row.
+ * As in `TrainingTile`, the title link covers the whole row, except the topic tags.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,11 +56,11 @@ export interface ResourceRowData {
         "
       >
         @if (resource().pictureUri; as pictureUri) {
-          <img alt="" [src]="pictureUri" />
+          <img alt="" loading="lazy" [src]="pictureUri" />
         } @else {
           <!-- Decorative: the title says it all. -->
           <span class="placeholder" aria-hidden="true">
-            @if (resource().kind === 'video') {
+            @if (isPlayable()) {
               <svg
                 fill="none"
                 stroke="currentColor"
@@ -87,12 +91,12 @@ export interface ResourceRowData {
             }
           </span>
         }
-        @if (resource().kind === 'video') {
+        @if (isPlayable()) {
           <span class="play">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <polygon points="7 4 20 12 7 20" />
             </svg>
-            {{ resource().duration }} min
+            {{ playTime() }}
           </span>
         }
       </div>
@@ -118,10 +122,21 @@ export interface ResourceRowData {
           }
         </h3>
         <p>{{ resource().summary }}</p>
-        @if (resource().topicLabels.length > 0) {
+        @if (resource().topics.length > 0) {
           <ul class="topic-tags" aria-label="Topics">
-            @for (label of resource().topicLabels; track label) {
-              <li class="topic-tag">{{ label }}</li>
+            @for (topic of resource().topics; track topic.value) {
+              <li>
+                <a
+                  class="topic-tag"
+                  [fragment]="libraryRouterHelper.RESOURCES_FRAGMENT"
+                  [queryParams]="
+                    libraryRouterHelper.topicQueryParams(topic.value)
+                  "
+                  [routerLink]="libraryRouterHelper.library()"
+                >
+                  {{ topic.label }}
+                </a>
+              </li>
             }
           </ul>
         }
@@ -307,12 +322,30 @@ export interface ResourceRowData {
     }
 
     .topic-tag {
+      /* Above the title link, which covers the whole row. */
+      position: relative;
+      z-index: 1;
+      display: block;
       padding: 3px 10px;
       border: 1px solid rgba(var(--mc-accent-rgb), 0.25);
       border-radius: 999px;
       background: rgba(var(--mc-accent-rgb), 0.1);
       color: var(--mc-accent-bright);
       font-size: 12px;
+      text-decoration: none;
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+
+      &:hover {
+        border-color: var(--mc-accent);
+        background: rgba(var(--mc-accent-rgb), 0.2);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--mc-accent);
+        outline-offset: 1px;
+      }
     }
 
     .read {
@@ -364,11 +397,22 @@ export interface ResourceRowData {
 export class ResourceRow {
   resource = input.required<ResourceRowData>();
 
+  protected readonly libraryRouterHelper = resourceSearchRouterHelper;
+
   protected readonly isOpening = signal(false);
+
+  /** Everything but articles is watched or listened to. */
+  protected readonly isPlayable = computed(
+    () => this.resource().kind !== 'article',
+  );
+
+  protected readonly playTime = computed(() =>
+    formatPlayTime(this.resource().duration),
+  );
 
   protected readonly labels = computed(() => KIND_LABELS[this.resource().kind]);
 
-  /** "Nov 2024 · 6 min read" for articles, "Oct 2022" for videos (their duration is on the thumbnail). */
+  /** "Nov 2024 · 6 min read" for articles, "Oct 2022" for the other kinds (their duration is on the thumbnail). */
   protected readonly details = computed(() => {
     const { kind, duration, releasedAt } = this.resource();
     const date = DATE_FORMAT.format(new Date(releasedAt));
@@ -386,6 +430,17 @@ export class ResourceRow {
   });
 }
 
+/**
+ * "43 min", "1h", "1h05" or "1h45".
+ */
+function formatPlayTime(minutes: number) {
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+  const rest = minutes % 60;
+  return `${Math.floor(minutes / 60)}h${rest > 0 ? String(rest).padStart(2, '0') : ''}`;
+}
+
 const DATE_FORMAT = new Intl.DateTimeFormat('en', {
   month: 'short',
   year: 'numeric',
@@ -394,5 +449,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en', {
 
 const KIND_LABELS: Record<ResourceKind, { type: string; action: string }> = {
   article: { type: 'Article', action: 'Read' },
+  talk: { type: 'Talk', action: 'Watch' },
   video: { type: 'Video', action: 'Watch' },
+  music: { type: 'Music', action: 'Listen' },
+  show: { type: 'Show', action: 'Tune in' },
 };

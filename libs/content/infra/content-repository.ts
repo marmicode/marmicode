@@ -5,7 +5,7 @@ import { Article, ContentEntry } from './content-entry';
 import { ARTICLE_TEXT_LOADERS, CONTENT_ENTRIES } from './generated/content';
 
 /**
- * The articles and videos of `articles/` and `videos/`, through the modules
+ * The content of `articles/`, `talks/`, `videos/`, `music/` and `shows/`, through the modules
  * that `tools/generate-content.ts` generates.
  */
 @Injectable({ providedIn: 'root' })

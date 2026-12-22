@@ -2,33 +2,87 @@
 /* eslint-disable */
 import type { ContentEntry } from '../content-entry';
 import { toContentUri } from '../content-uri';
-import picture0 from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.webp';
-import shareImage0 from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.og.jpg';
-import picture1 from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.webp';
-import shareImage1 from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.og.jpg';
-import picture2 from '../articles/angular-private-services/angular-private-services.webp';
-import shareImage2 from '../articles/angular-private-services/angular-private-services.og.jpg';
-import picture3 from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.jpg';
-import shareImage3 from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.og.jpg';
-import picture4 from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.png';
-import shareImage4 from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.og.jpg';
-import picture5 from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.webp';
-import shareImage5 from '../videos/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.og.jpg';
-import picture6 from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.jpg';
-import shareImage6 from '../videos/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.og.jpg';
-import picture7 from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
-import shareImage7 from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
-import picture8 from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg';
-import shareImage8 from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.og.jpg';
-import picture9 from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
-import shareImage9 from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
-import picture10 from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.webp';
-import shareImage10 from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.og.jpg';
-import picture11 from '../articles/versatile-angular/versatile-angular.avif';
-import picture12 from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp';
-import shareImage12 from '../videos/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg';
-import picture13 from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.webp';
-import shareImage13 from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.og.jpg';
+import aNewSyntaxForAngularTemplatesPicture from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.webp';
+import aNewSyntaxForAngularTemplatesShareImage from '../articles/a-new-syntax-for-angular-templates/a-new-syntax-for-angular-templates.og.jpg';
+import aheadOfHerTimeAnAngularBalladPicture from '../music/ahead-of-her-time-an-angular-ballad/ahead-of-her-time-an-angular-ballad.webp';
+import aiAssistedTddInAngularFromChaosToConfidencePicture from '../talks/ai-assisted-tdd-in-angular-from-chaos-to-confidence/ai-assisted-tdd-in-angular-from-chaos-to-confidence.webp';
+import aiPoweredTddWithCursorWallabyAndVitestPicture from '../videos/ai-powered-tdd-with-cursor-wallaby-and-vitest/ai-powered-tdd-with-cursor-wallaby-and-vitest.webp';
+import anIntroductionToTimeboxedTestDrivenDevelopmentPicture from '../videos/an-introduction-to-timeboxed-test-driven-development/an-introduction-to-timeboxed-test-driven-development.webp';
+import angular20RemovesTestbedFlushEffectsPicture from '../videos/angular-20-removes-testbed-flush-effects/angular-20-removes-testbed-flush-effects.webp';
+import angularAirMarmicodeTastingSessionPicture from '../shows/angular-air-marmicode-tasting-session/angular-air-marmicode-tasting-session.webp';
+import angularDevsFrance3NxAndSignalsPicture from '../talks/angular-devs-france-3-nx-and-signals/angular-devs-france-3-nx-and-signals.webp';
+import angularInjectAndInjectionFunctionsPicture from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.webp';
+import angularInjectAndInjectionFunctionsShareImage from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.og.jpg';
+import angularPrivateServicesPicture from '../articles/angular-private-services/angular-private-services.webp';
+import angularPrivateServicesShareImage from '../articles/angular-private-services/angular-private-services.og.jpg';
+import angularSignalsAndCustomRenderStrategiesPicture from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.jpg';
+import angularSignalsAndCustomRenderStrategiesShareImage from '../articles/angular-signals-and-custom-render-strategies/angular-signals-and-custom-render-strategies.og.jpg';
+import angularTemplateCodeCoverageAndFutureProofTestingPicture from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.png';
+import angularTemplateCodeCoverageAndFutureProofTestingShareImage from '../articles/angular-template-code-coverage-and-future-proof-testing/angular-template-code-coverage-and-future-proof-testing.og.jpg';
+import appsAreOverThinkLibsWithNxJsPolandPicture from '../talks/apps-are-over-think-libs-with-nx-js-poland/apps-are-over-think-libs-with-nx-js-poland.webp';
+import ashesToAshesSpecToSpecReactSummitPicture from '../talks/ashes-to-ashes-spec-to-spec-react-summit/ashes-to-ashes-spec-to-spec-react-summit.webp';
+import ashesToAshesSpecsToSpecsVoxxedDaysZurichPicture from '../talks/ashes-to-ashes-specs-to-specs-voxxed-days-zurich/ashes-to-ashes-specs-to-specs-voxxed-days-zurich.webp';
+import authenticationAngularAirPicture from '../shows/authentication-angular-air/authentication-angular-air.webp';
+import boostYourTimeToMarketByDancingTheLimboPicture from '../talks/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.webp';
+import boostYourTimeToMarketByDancingTheLimboShareImage from '../talks/boost-your-time-to-market-by-dancing-the-limbo/boost-your-time-to-market-by-dancing-the-limbo.og.jpg';
+import boostingCollectiveOwnershipWithTimeboxedTddAndTcrPicture from '../shows/boosting-collective-ownership-with-timeboxed-tdd-and-tcr/boosting-collective-ownership-with-timeboxed-tdd-and-tcr.webp';
+import cachingEtOptimisationDeBuildVuejsAvecNxPicture from '../videos/caching-et-optimisation-de-build-vuejs-avec-nx/caching-et-optimisation-de-build-vuejs-avec-nx.webp';
+import chartedCodingSansPerdreLeCapPicture from '../talks/charted-coding-sans-perdre-le-cap/charted-coding-sans-perdre-le-cap.webp';
+import chartedCodingWithoutTheDriftNgAsiaPicture from '../talks/charted-coding-without-the-drift-ng-asia/charted-coding-without-the-drift-ng-asia.webp';
+import componentTestingThatFeelsLikePlaywrightNgConfPicture from '../talks/component-testing-that-feels-like-playwright-ng-conf/component-testing-that-feels-like-playwright-ng-conf.webp';
+import componentTestingThatFeelsLikePlaywrightNgDePicture from '../talks/component-testing-that-feels-like-playwright-ng-de/component-testing-that-feels-like-playwright-ng-de.webp';
+import componentTestingWithPlaywrightNgPolandPicture from '../talks/component-testing-with-playwright-ng-poland/component-testing-with-playwright-ng-poland.webp';
+import cookingAnAngularContributionPicture from '../videos/cooking-an-angular-contribution/cooking-an-angular-contribution.webp';
+import cypressComponentTestingTheDisappearanceOfMrButtonNgdePicture from '../talks/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.jpg';
+import cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage from '../talks/cypress-component-testing-the-disappearance-of-mr-button-ngde/cypress-component-testing-the-disappearance-of-mr-button-ngde.og.jpg';
+import dontForgetToTestYourAngularAppsPicture from '../shows/dont-forget-to-test-your-angular-apps/dont-forget-to-test-your-angular-apps.webp';
+import endToEndHttpRequestCancelationWithRxjsAndNestjsPicture from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
+import endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
+import fakeItTilYouMockItAngularCommunityMeetupPicture from '../talks/fake-it-til-you-mock-it-angular-community-meetup/fake-it-til-you-mock-it-angular-community-meetup.webp';
+import fakeItTillYouMockItAngularTlvPicture from '../talks/fake-it-till-you-mock-it-angular-tlv/fake-it-till-you-mock-it-angular-tlv.webp';
+import fakeItTillYouMockItNgDePicture from '../talks/fake-it-till-you-mock-it-ng-de/fake-it-till-you-mock-it-ng-de.webp';
+import finiesLesAppsPensezLibsAvecNxPicture from '../talks/finies-les-apps-pensez-libs-avec-nx/finies-les-apps-pensez-libs-avec-nx.webp';
+import fromMockSpaghettiToGourmetFakesPicture from '../videos/from-mock-spaghetti-to-gourmet-fakes/from-mock-spaghetti-to-gourmet-fakes.webp';
+import howToKeepAiGeneratedCodeMaintainablePicture from '../talks/how-to-keep-ai-generated-code-maintainable/how-to-keep-ai-generated-code-maintainable.webp';
+import immunisezVosTestsAvecLeDomDistancingPicture from '../talks/immunisez-vos-tests-avec-le-dom-distancing/immunisez-vos-tests-avec-le-dom-distancing.webp';
+import introductionAuTestDrivenDevelopmentJavascriptPicture from '../videos/introduction-au-test-driven-development-javascript/introduction-au-test-driven-development-javascript.webp';
+import keepYourTestsHealthyWithDomDistancingPicture from '../talks/keep-your-tests-healthy-with-dom-distancing/keep-your-tests-healthy-with-dom-distancing.webp';
+import keepYourTestsHealthyWithDomDistancingAngularCommunityMeetupPicture from '../talks/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup.webp';
+import lesNouveautesAngular13Picture from '../talks/les-nouveautes-angular-13/les-nouveautes-angular-13.webp';
+import lesNouveautesAngular1415Et16Picture from '../talks/les-nouveautes-angular-14-15-et-16/les-nouveautes-angular-14-15-et-16.webp';
+import letYounesCookAngularWithVitePicture from '../shows/let-younes-cook-angular-with-vite/let-younes-cook-angular-with-vite.webp';
+import managingRxjsTrafficWithSignalsPicture from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg';
+import managingRxjsTrafficWithSignalsShareImage from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.og.jpg';
+import mocksTaxEveryChangePicture from '../talks/mocks-tax-every-change/mocks-tax-every-change.webp';
+import myCookingTipsAngularDebuggingScamIvyWebstormPicture from '../talks/my-cooking-tips-angular-debugging-scam-ivy-webstorm/my-cooking-tips-angular-debugging-scam-ivy-webstorm.webp';
+import nouveautesAngular21Picture from '../shows/nouveautes-angular-21/nouveautes-angular-21.webp';
+import nxImplicitLibrariesPicture from '../videos/nx-implicit-libraries/nx-implicit-libraries.webp';
+import onCauseAngular1Picture from '../shows/on-cause-angular-1/on-cause-angular-1.webp';
+import pragmaticAngularTestingPodcastPicture from '../shows/pragmatic-angular-testing-podcast/pragmatic-angular-testing-podcast.webp';
+import rxAngularStateTastingSessionPicture from '../videos/rx-angular-state-tasting-session/rx-angular-state-tasting-session.webp';
+import spiceUpYourCachingWithConvoyrPicture from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.webp';
+import spiceUpYourCachingWithConvoyrShareImage from '../articles/spice-up-your-caching-with-convoyr/spice-up-your-caching-with-convoyr.og.jpg';
+import tcrTestCommitRevertThoughtsAndDemoPicture from '../videos/tcr-test-commit-revert-thoughts-and-demo/tcr-test-commit-revert-thoughts-and-demo.webp';
+import tddWithAnAiAgentPicture from '../videos/tdd-with-an-ai-agent/tdd-with-an-ai-agent.webp';
+import testAngularComponentsWithVitestFullBrowserModePicture from '../videos/test-angular-components-with-vitest-full-browser-mode/test-angular-components-with-vitest-full-browser-mode.webp';
+import testingAngularComponentsUsingCypressPicture from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.webp';
+import testingAngularComponentsUsingCypressShareImage from '../articles/testing-angular-components-using-cypress/testing-angular-components-using-cypress.og.jpg';
+import testingSeriesPart2JestPicture from '../shows/testing-series-part-2-jest/testing-series-part-2-jest.webp';
+import testingWhileZonelessPicture from '../shows/testing-while-zoneless/testing-while-zoneless.webp';
+import theLandscapeOfAngularTestingPicture from '../shows/the-landscape-of-angular-testing/the-landscape-of-angular-testing.webp';
+import theThinkingLoopTddInTheAgeOfAgentsPicture from '../shows/the-thinking-loop-tdd-in-the-age-of-agents/the-thinking-loop-tdd-in-the-age-of-agents.webp';
+import timeboxedTddAndTcrLyonjsPicture from '../talks/timeboxed-tdd-and-tcr-lyonjs/timeboxed-tdd-and-tcr-lyonjs.webp';
+import toVitestAndBeyondPicture from '../talks/to-vitest-and-beyond/to-vitest-and-beyond.webp';
+import versatileAngularPicture from '../articles/versatile-angular/versatile-angular.avif';
+import whatHappensWhenYouCancelAnHttpRequestPicture from '../talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp';
+import whatHappensWhenYouCancelAnHttpRequestShareImage from '../talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg';
+import whatHappensWhenYouCancelAnHttpRequestJavascriptBangkokPicture from '../talks/what-happens-when-you-cancel-an-http-request-javascript-bangkok/what-happens-when-you-cancel-an-http-request-javascript-bangkok.webp';
+import whatsNextForAngularGoogleIoConnectBerlinPicture from '../shows/whats-next-for-angular-google-io-connect-berlin/whats-next-for-angular-google-io-connect-berlin.webp';
+import whiteLabelingAndAbTestingWithInterchangeableComponentsPicture from '../talks/white-labeling-and-ab-testing-with-interchangeable-components/white-labeling-and-ab-testing-with-interchangeable-components.webp';
+import whoAskedForThisFeatureBackKitchenPicture from '../videos/who-asked-for-this-feature-back-kitchen/who-asked-for-this-feature-back-kitchen.webp';
+import writingTestsThatWontCauseHeadachesPicture from '../shows/writing-tests-that-wont-cause-headaches/writing-tests-that-wont-cause-headaches.webp';
+import yourAngularModuleIsAScamPicture from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.webp';
+import yourAngularModuleIsAScamShareImage from '../articles/your-angular-module-is-a-scam/your-angular-module-is-a-scam.og.jpg';
 
 export const CONTENT_ENTRIES: ContentEntry[] = [
   {
@@ -38,9 +92,87 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "One of my favorite things about Angular is how the template is just a simple HTML file.\nThis is really great; especially if you care about Collective Ownership. With some basic HTML knowledge, anyone can contribute to the application’s development: other teams, external web designers… or even the Client or Product Owner! Why not!?\nIn other words, using HTML templates reduces the TTFC (Time To First Commit) which is the average time it takes for someone new in your team to make his first change.",
     releasedAt: new Date("2019-03-12T00:00+01:00"),
     duration: 4,
-    pictureUri: toContentUri(picture0),
-    shareImageUri: toContentUri(shareImage0),
+    pictureUri: toContentUri(aNewSyntaxForAngularTemplatesPicture),
+    shareImageUri: toContentUri(aNewSyntaxForAngularTemplatesShareImage),
     topics: ["angular"],
+  },
+  {
+    slug: "ahead-of-her-time-an-angular-ballad",
+    type: "music",
+    title: "Ahead of Her Time – An Angular Ballad by Lyz & Younes",
+    summary: "A song for a framework that gets younger as it ages.",
+    releasedAt: new Date("2025-05-20T12:00+00:00"),
+    duration: 2,
+    pictureUri: toContentUri(aheadOfHerTimeAnAngularBalladPicture),
+    url: "https://www.youtube.com/watch?v=D-Xc3Uo_s6s",
+    topics: ["angular"],
+  },
+  {
+    slug: "ai-assisted-tdd-in-angular-from-chaos-to-confidence",
+    type: "talk",
+    title: "AI-Assisted TDD in Angular: From Chaos to Confidence",
+    summary: "NgBaguette Conf 2026. Charted Coding, a structured recipe to replace code-and-fix loops with a test-driven workflow for coding agents.",
+    releasedAt: new Date("2026-05-29T12:00+00:00"),
+    duration: 35,
+    pictureUri: toContentUri(aiAssistedTddInAngularFromChaosToConfidencePicture),
+    url: "https://www.youtube.com/watch?v=aLv79ADfooo",
+    topics: ["ai","testing","angular"],
+  },
+  {
+    slug: "ai-powered-tdd-with-cursor-wallaby-and-vitest",
+    type: "external-video",
+    title: "AI-powered TDD with Cursor + WallabyJS + Vitest",
+    summary: "A one-minute glimpse of asking an agent for TDD instead of code-and-fix.",
+    releasedAt: new Date("2025-06-05T12:00+00:00"),
+    duration: 1,
+    pictureUri: toContentUri(aiPoweredTddWithCursorWallabyAndVitestPicture),
+    url: "https://www.youtube.com/watch?v=sSHc5fimn3c",
+    topics: ["ai","testing"],
+  },
+  {
+    slug: "an-introduction-to-timeboxed-test-driven-development",
+    type: "external-video",
+    title: "An Introduction to Timeboxed Test-Driven Development",
+    summary: "Thoughts and demo of timeboxed TDD, with Jest and the Limited WIP plugin.",
+    releasedAt: new Date("2019-03-14T12:00+00:00"),
+    duration: 20,
+    pictureUri: toContentUri(anIntroductionToTimeboxedTestDrivenDevelopmentPicture),
+    url: "https://www.youtube.com/watch?v=4a98KvVJFRw",
+    topics: ["testing","practices"],
+  },
+  {
+    slug: "angular-20-removes-testbed-flush-effects",
+    type: "external-video",
+    title: "Angular 20 removes TestBed.flushEffects() — fix your testing",
+    summary: "A quick tip to fix your tests before migrating to Angular 20.",
+    releasedAt: new Date("2025-05-15T12:00+00:00"),
+    duration: 1,
+    pictureUri: toContentUri(angular20RemovesTestbedFlushEffectsPicture),
+    url: "https://www.youtube.com/watch?v=6ub_NCWTuQA",
+    topics: ["testing","angular","reactivity"],
+  },
+  {
+    slug: "angular-air-marmicode-tasting-session",
+    type: "show",
+    title: "Younes's New Angular Show: Marmicode Tasting Session",
+    summary: "AngularAir episode presenting the Marmicode Tasting Sessions.",
+    releasedAt: new Date("2021-12-17T12:00+00:00"),
+    duration: 66,
+    pictureUri: toContentUri(angularAirMarmicodeTastingSessionPicture),
+    url: "https://www.youtube.com/watch?v=CmspcYY6jjU",
+    topics: ["angular"],
+  },
+  {
+    slug: "angular-devs-france-3-nx-and-signals",
+    type: "talk",
+    title: "🇫🇷 Angular Devs France #3 | Nx & Signals",
+    summary: "Meetup in French, including the talk \"Apps are over, think libs with Nx!\".",
+    releasedAt: new Date("2023-12-04T12:00+00:00"),
+    duration: 112,
+    pictureUri: toContentUri(angularDevsFrance3NxAndSignalsPicture),
+    url: "https://www.youtube.com/watch?v=yYGk058Q4fU",
+    language: "fr",
+    topics: ["nx","reactivity","angular","architecture"],
   },
   {
     slug: "angular-inject-and-injection-functions",
@@ -49,9 +181,9 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Since Angular 14, \"inject\" function can now be used in components, services, directives, pipes constructors.\nThis allows both interesting and frightning injection patterns, let's dive into them. ",
     releasedAt: new Date("2022-05-20T20:00+02:00"),
     duration: 12,
-    pictureUri: toContentUri(picture1),
-    shareImageUri: toContentUri(shareImage1),
-    topics: ["angular","rxjs","architecture"],
+    pictureUri: toContentUri(angularInjectAndInjectionFunctionsPicture),
+    shareImageUri: toContentUri(angularInjectAndInjectionFunctionsShareImage),
+    topics: ["angular","reactivity","architecture"],
   },
   {
     slug: "angular-private-services",
@@ -59,8 +191,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     title: "Your Angular Services Might Need Some Privacy ",
     releasedAt: new Date("2022-06-08T00:00+02:00"),
     duration: 9,
-    pictureUri: toContentUri(picture2),
-    shareImageUri: toContentUri(shareImage2),
+    pictureUri: toContentUri(angularPrivateServicesPicture),
+    shareImageUri: toContentUri(angularPrivateServicesShareImage),
     topics: ["angular","architecture"],
   },
   {
@@ -70,9 +202,9 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "While libraries and frameworks are getting better and better at tracking changes in a fine-grained way and propagating them to the DOM, we might notice that sometimes, the performance bottleneck resides in DOM updates.\n\nLet's explore how Angular Signals could allow us to overcome these performance bottlenecks with custom rendering strategies.",
     releasedAt: new Date("2023-04-07T09:00+02:00"),
     duration: 8,
-    pictureUri: toContentUri(picture3),
-    shareImageUri: toContentUri(shareImage3),
-    topics: ["angular","signals"],
+    pictureUri: toContentUri(angularSignalsAndCustomRenderStrategiesPicture),
+    shareImageUri: toContentUri(angularSignalsAndCustomRenderStrategiesShareImage),
+    topics: ["angular","reactivity"],
   },
   {
     slug: "angular-template-code-coverage-and-future-proof-testing",
@@ -81,32 +213,177 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "This article presents how turning on Ahead-Of-Time (AOT) compilation for your Angular tests enables accurate template code coverage, faster test execution, production-symmetry, and future-proof tests.",
     releasedAt: new Date("2024-11-18T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture4),
-    shareImageUri: toContentUri(shareImage4),
+    pictureUri: toContentUri(angularTemplateCodeCoverageAndFutureProofTestingPicture),
+    shareImageUri: toContentUri(angularTemplateCodeCoverageAndFutureProofTestingShareImage),
     topics: ["testing","angular"],
   },
   {
+    slug: "apps-are-over-think-libs-with-nx-js-poland",
+    type: "talk",
+    title: "Apps Are Over. Think Libs with Nx. @ JS Poland 2024",
+    summary: "What changes when you structure a codebase as libraries instead of applications, with Nx.",
+    releasedAt: new Date("2024-11-07T12:00+00:00"),
+    duration: 21,
+    pictureUri: toContentUri(appsAreOverThinkLibsWithNxJsPolandPicture),
+    url: "https://www.youtube.com/watch?v=u3wL7S8kncM",
+    topics: ["nx","architecture"],
+  },
+  {
+    slug: "ashes-to-ashes-spec-to-spec-react-summit",
+    type: "talk",
+    title: "Ashes to Ashes, Spec to Spec: The Rebirth of Modern Testing @ React Summit 2026",
+    summary: "Bidding farewell to Mocha, Jest and Karma, and migrating gradually to Vitest.",
+    releasedAt: new Date("2026-06-12T12:00+00:00"),
+    duration: 29,
+    pictureUri: toContentUri(ashesToAshesSpecToSpecReactSummitPicture),
+    url: "https://gitnation.com/contents/ashes-to-ashes-spec-to-spec-the-rebirth-of-modern-testing",
+    topics: ["testing"],
+  },
+  {
+    slug: "ashes-to-ashes-specs-to-specs-voxxed-days-zurich",
+    type: "talk",
+    title: "Ashes to Ashes, Specs to Specs: A Farewell to Old Testing Tools @ Voxxed Days Zürich 2026",
+    summary: "Jasmine, Karma and Jest were there when we needed them. Why it is time to move on to Vitest, and how.",
+    releasedAt: new Date("2026-03-23T12:00+00:00"),
+    duration: 43,
+    pictureUri: toContentUri(ashesToAshesSpecsToSpecsVoxxedDaysZurichPicture),
+    url: "https://www.youtube.com/watch?v=pHYmYpumxsM",
+    topics: ["testing"],
+  },
+  {
+    slug: "authentication-angular-air",
+    type: "show",
+    title: "Authentication with Younes Jaaidi",
+    summary: "AngularAir #122. Authentication and security in Angular apps.",
+    releasedAt: new Date("2017-07-18T12:00+00:00"),
+    duration: 68,
+    pictureUri: toContentUri(authenticationAngularAirPicture),
+    url: "https://www.youtube.com/watch?v=wllwLD_HW8k",
+    topics: ["angular"],
+  },
+  {
     slug: "boost-your-time-to-market-by-dancing-the-limbo",
-    type: "external-video",
+    type: "talk",
     title: "Boost Your Time to Market by Dancing the Limbo",
     summary: "Stale or long-lived branches, conflicts & huge code reviews can cause technical and human issues in your team. In this talk, Younes demonstrates some alternative and sometimes extreme approaches promoting single-branch development with techniques like Limbo, Timeboxed TDD and Test && Commit || Revert.",
     releasedAt: new Date("2019-07-05T00:00+00:00"),
     duration: 33,
-    pictureUri: toContentUri(picture5),
-    shareImageUri: toContentUri(shareImage5),
+    pictureUri: toContentUri(boostYourTimeToMarketByDancingTheLimboPicture),
+    shareImageUri: toContentUri(boostYourTimeToMarketByDancingTheLimboShareImage),
     url: "https://www.youtube.com/watch?v=izGz7H-8yIk",
     topics: ["testing","practices"],
   },
   {
-    slug: "cypress-component-testing-the-disappearance-of-mr-button-ngde",
+    slug: "boosting-collective-ownership-with-timeboxed-tdd-and-tcr",
+    type: "show",
+    title: "Boosting Collective Ownership with Timeboxed TDD and TCR",
+    summary: "AngularAir #206. How timeboxed TDD and Test && Commit || Revert help when working on Angular apps.",
+    releasedAt: new Date("2019-05-29T12:00+00:00"),
+    duration: 73,
+    pictureUri: toContentUri(boostingCollectiveOwnershipWithTimeboxedTddAndTcrPicture),
+    url: "https://www.youtube.com/watch?v=dPWabPtaJ9A",
+    topics: ["testing","practices","angular"],
+  },
+  {
+    slug: "caching-et-optimisation-de-build-vuejs-avec-nx",
     type: "external-video",
+    title: "🇫🇷 Caching et optimisation de build VueJS avec Nrwl's NX",
+    summary: "In French. Caching and build optimization for Vue.js with Nx.",
+    releasedAt: new Date("2020-11-25T12:00+00:00"),
+    duration: 7,
+    pictureUri: toContentUri(cachingEtOptimisationDeBuildVuejsAvecNxPicture),
+    url: "https://www.youtube.com/watch?v=NIAISFfb7s4",
+    language: "fr",
+    topics: ["nx"],
+  },
+  {
+    slug: "charted-coding-sans-perdre-le-cap",
+    type: "talk",
+    title: "🇫🇷 Charted Coding: \"AI-Assisted Dev\" sans perdre le cap",
+    summary: "Talk in French at the EnterpriseJS Lyon meetup. The middle ground between dark factories and reviewing every generated line.",
+    releasedAt: new Date("2026-10-16T12:00+00:00"),
+    duration: 77,
+    pictureUri: toContentUri(chartedCodingSansPerdreLeCapPicture),
+    url: "https://www.youtube.com/watch?v=Jtt8J7Fv-u4",
+    language: "fr",
+    topics: ["ai","testing","practices"],
+  },
+  {
+    slug: "charted-coding-without-the-drift-ng-asia",
+    type: "talk",
+    title: "Charted Coding: AI-Assisted Development without the drift",
+    summary: "NG Asia 2026 livestream. Keep AI-assisted development on course with design docs and tests.",
+    releasedAt: new Date("2026-07-09T12:00+00:00"),
+    duration: 105,
+    pictureUri: toContentUri(chartedCodingWithoutTheDriftNgAsiaPicture),
+    url: "https://www.youtube.com/watch?v=VS2ulYn6rV0",
+    topics: ["ai","testing","practices"],
+  },
+  {
+    slug: "component-testing-that-feels-like-playwright-ng-conf",
+    type: "talk",
+    title: "Component Testing That Feels Like Playwright @ ng-conf 2025",
+    summary: "With Rainer Hahnekamp. Stop blindly debugging raw HTML output: Angular component tests with Playwright's ergonomics.",
+    releasedAt: new Date("2025-10-18T12:00+00:00"),
+    duration: 20,
+    pictureUri: toContentUri(componentTestingThatFeelsLikePlaywrightNgConfPicture),
+    url: "https://www.youtube.com/watch?v=gteY1iJARp0",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "component-testing-that-feels-like-playwright-ng-de",
+    type: "talk",
+    title: "Component Testing That Feels Like Playwright — Because It Is @ NG-DE 2025",
+    summary: "With Rainer Hahnekamp. Reliable, visual and easy to debug component tests, without the slow feedback loop of end-to-end tests.",
+    releasedAt: new Date("2025-11-07T12:00+00:00"),
+    duration: 32,
+    pictureUri: toContentUri(componentTestingThatFeelsLikePlaywrightNgDePicture),
+    url: "https://www.youtube.com/watch?v=Po5wX1nsbZk",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "component-testing-with-playwright-ng-poland",
+    type: "talk",
+    title: "Component Testing with Playwright @ NG Poland 2025",
+    summary: "With Rainer Hahnekamp. Test just one Angular component and still enjoy the Playwright experience.",
+    releasedAt: new Date("2025-11-18T12:00+00:00"),
+    duration: 20,
+    pictureUri: toContentUri(componentTestingWithPlaywrightNgPolandPicture),
+    url: "https://www.youtube.com/watch?v=fcPnyY8dzdM",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "cooking-an-angular-contribution",
+    type: "external-video",
+    title: "Cooking an Angular Contribution with Matthieu Riegler",
+    summary: "Pairing on a pull request to Angular, from preparing the tests to implementing provideAppInitializer.",
+    releasedAt: new Date("2024-01-22T12:00+00:00"),
+    duration: 39,
+    pictureUri: toContentUri(cookingAnAngularContributionPicture),
+    url: "https://www.youtube.com/watch?v=zno7FMKXbVQ",
+    topics: ["angular","testing"],
+  },
+  {
+    slug: "cypress-component-testing-the-disappearance-of-mr-button-ngde",
+    type: "talk",
     title: "Cypress Component Testing - The Disappearance of Mr. Button @NgDe2022",
     releasedAt: new Date("2022-10-07T12:00+02:00"),
     duration: 40,
-    pictureUri: toContentUri(picture6),
-    shareImageUri: toContentUri(shareImage6),
+    pictureUri: toContentUri(cypressComponentTestingTheDisappearanceOfMrButtonNgdePicture),
+    shareImageUri: toContentUri(cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage),
     url: "https://youtu.be/4p1LLbmIG_k",
     topics: ["testing","angular"],
+  },
+  {
+    slug: "dont-forget-to-test-your-angular-apps",
+    type: "show",
+    title: "Don't forget to test your Angular apps",
+    summary: "Angular Space livestream on testing Angular apps: the available tools, how to start, and how tests counter low-quality generated code.",
+    releasedAt: new Date("2026-04-23T12:00+00:00"),
+    duration: 124,
+    pictureUri: toContentUri(dontForgetToTestYourAngularAppsPicture),
+    url: "https://www.youtube.com/watch?v=j-4uD5xkJuk",
+    topics: ["testing","angular","ai"],
   },
   {
     slug: "end-to-end-http-request-cancelation-with-rxjs-and-nestjs",
@@ -115,9 +392,157 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Life is too short. When searching for something, we can’t afford to type a whole word or sentence in a search field, or filling all the fields then hitting our old keyboard’s half-broken enter key to finally be able to see the first results... or nothing at all because our search criteria were too restrictive.\n\nDon’t look at me like that! We can probably agree that most of us, if not all, are used to features like typeahead and live search results. We get frustrated every time we have to submit a search form.",
     releasedAt: new Date("2020-02-21T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture7),
-    shareImageUri: toContentUri(shareImage7),
-    topics: ["rxjs"],
+    pictureUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsPicture),
+    shareImageUri: toContentUri(endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage),
+    topics: ["reactivity"],
+  },
+  {
+    slug: "fake-it-til-you-mock-it-angular-community-meetup",
+    type: "talk",
+    title: "Fake It 'Til You Mock It @ Angular Community Meetup 2025",
+    summary: "How much do you trust your mocks, stubs and spies? See how fakes, object mothers and gloves hold up better.",
+    releasedAt: new Date("2025-05-22T12:00+00:00"),
+    duration: 54,
+    pictureUri: toContentUri(fakeItTilYouMockItAngularCommunityMeetupPicture),
+    url: "https://www.youtube.com/watch?v=sbCRbsFs7e8",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "fake-it-till-you-mock-it-angular-tlv",
+    type: "talk",
+    title: "Fake it till you Mock it @ Angular TLV 2024",
+    summary: "Test doubles in Angular: why fakes are cheaper to maintain than mocks.",
+    releasedAt: new Date("2024-11-27T12:00+00:00"),
+    duration: 32,
+    pictureUri: toContentUri(fakeItTillYouMockItAngularTlvPicture),
+    url: "https://www.youtube.com/watch?v=A36miw5MZb0",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "fake-it-till-you-mock-it-ng-de",
+    type: "talk",
+    title: "Fake it till you Mock it @ NG-DE 2024",
+    summary: "Tired of keeping mocks in sync with the real implementation? Meet fakes, object mothers and gloves.",
+    releasedAt: new Date("2024-10-07T12:00+00:00"),
+    duration: 31,
+    pictureUri: toContentUri(fakeItTillYouMockItNgDePicture),
+    url: "https://www.youtube.com/watch?v=YLHXguodICg",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "finies-les-apps-pensez-libs-avec-nx",
+    type: "talk",
+    title: "🇫🇷 Finies les apps, pensez libs avec Nx !",
+    summary: "DevFest Nantes 2023, in French. Why and how to split your apps into libraries with Nx.",
+    releasedAt: new Date("2023-10-20T12:00+00:00"),
+    duration: 51,
+    pictureUri: toContentUri(finiesLesAppsPensezLibsAvecNxPicture),
+    url: "https://www.youtube.com/watch?v=K8wYtBGzmsI&t=96s",
+    language: "fr",
+    topics: ["nx","architecture"],
+  },
+  {
+    slug: "from-mock-spaghetti-to-gourmet-fakes",
+    type: "external-video",
+    title: "From Mock Spaghetti to Gourmet Fakes: Faster, Safer Testing in Angular & Beyond",
+    summary: "Ditch brittle spying stubs for fakes that survive refactoring, in Angular or any other framework.",
+    releasedAt: new Date("2025-05-13T12:00+00:00"),
+    duration: 20,
+    pictureUri: toContentUri(fromMockSpaghettiToGourmetFakesPicture),
+    url: "https://www.youtube.com/watch?v=dXyiOUzdmKk",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "how-to-keep-ai-generated-code-maintainable",
+    type: "talk",
+    title: "How to Keep AI-Generated Code Maintainable",
+    summary: "AI Poland 2025. Use AI without letting it vibe-code your project into chaos, thanks to Charted Coding.",
+    releasedAt: new Date("2025-11-20T12:00+00:00"),
+    duration: 22,
+    pictureUri: toContentUri(howToKeepAiGeneratedCodeMaintainablePicture),
+    url: "https://www.youtube.com/watch?v=TQaTZrOInUk",
+    topics: ["ai","testing","practices"],
+  },
+  {
+    slug: "immunisez-vos-tests-avec-le-dom-distancing",
+    type: "talk",
+    title: "🇫🇷 Immunisez vos Tests avec le \"DOM distancing\"",
+    summary: "Angular Lyon meetup, in French. Keep your tests away from implementation details such as the DOM.",
+    releasedAt: new Date("2021-12-01T12:00+00:00"),
+    duration: 48,
+    pictureUri: toContentUri(immunisezVosTestsAvecLeDomDistancingPicture),
+    url: "https://www.youtube.com/watch?v=WIrXW4UkvyQ",
+    language: "fr",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "introduction-au-test-driven-development-javascript",
+    type: "external-video",
+    title: "🇫🇷 Introduction au Test-Driven Development JavaScript",
+    summary: "In French. An introduction to TDD in JavaScript.",
+    releasedAt: new Date("2019-05-14T12:00+00:00"),
+    duration: 8,
+    pictureUri: toContentUri(introductionAuTestDrivenDevelopmentJavascriptPicture),
+    url: "https://www.youtube.com/watch?v=9tKp9AErIhs",
+    language: "fr",
+    topics: ["testing","practices"],
+  },
+  {
+    slug: "keep-your-tests-healthy-with-dom-distancing",
+    type: "talk",
+    title: "Keep Your Tests Healthy with DOM Distancing @ Angular Global Summit 2021",
+    summary: "From DOM attributes to page objects, gloves and test harnesses: keep the right distance between tests and the DOM.",
+    releasedAt: new Date("2021-06-02T12:00+00:00"),
+    duration: 33,
+    pictureUri: toContentUri(keepYourTestsHealthyWithDomDistancingPicture),
+    url: "https://www.youtube.com/watch?v=ZKBHWcjFufw",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "keep-your-tests-healthy-with-dom-distancing-angular-community-meetup",
+    type: "talk",
+    title: "Keep Your Tests Healthy with DOM Distancing @ Angular Community Meetup 2022",
+    summary: "Meetup recording, also featuring Felix Lemke on Angular forms and Karsten Silz on Flutter.",
+    releasedAt: new Date("2022-06-14T12:00+00:00"),
+    duration: 147,
+    pictureUri: toContentUri(keepYourTestsHealthyWithDomDistancingAngularCommunityMeetupPicture),
+    url: "https://www.youtube.com/watch?v=R0scVA-PsnI",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "les-nouveautes-angular-13",
+    type: "talk",
+    title: "🇫🇷 Les nouveautés Angular 13",
+    summary: "Angular Lyon meetup, in French. What's new in Angular 13.",
+    releasedAt: new Date("2021-12-01T12:00+00:00"),
+    duration: 26,
+    pictureUri: toContentUri(lesNouveautesAngular13Picture),
+    url: "https://www.youtube.com/watch?v=ZfJCpIw10uE",
+    language: "fr",
+    topics: ["angular"],
+  },
+  {
+    slug: "les-nouveautes-angular-14-15-et-16",
+    type: "talk",
+    title: "🇫🇷 Les nouveautés Angular 14, 15 et 16",
+    summary: "Angular Lyon meetup, in French. The main changes, their subtleties, and which ones to adopt first.",
+    releasedAt: new Date("2023-05-25T12:00+00:00"),
+    duration: 112,
+    pictureUri: toContentUri(lesNouveautesAngular1415Et16Picture),
+    url: "https://www.youtube.com/watch?v=VtOScr1uXzA",
+    language: "fr",
+    topics: ["angular","reactivity"],
+  },
+  {
+    slug: "let-younes-cook-angular-with-vite",
+    type: "show",
+    title: "LET YOUNES COOK!!! Serving up Angular with Vite!!",
+    summary: "Nx livestream on building and testing Angular with Vite and Vitest.",
+    releasedAt: new Date("2024-12-20T12:00+00:00"),
+    duration: 99,
+    pictureUri: toContentUri(letYounesCookAngularWithVitePicture),
+    url: "https://www.youtube.com/watch?v=DaSI-MWKWMQ",
+    topics: ["testing","angular","nx"],
   },
   {
     slug: "managing-rxjs-traffic-with-signals",
@@ -126,9 +551,89 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Angular provides useful tools to handle RxJS & Signals interoperability but handling pending status and errors can quickly get tricky. \nLet's see how a simple RxJS operator can simplify things and improve consistency. ",
     releasedAt: new Date("2023-04-28T12:00+02:00"),
     duration: 9,
-    pictureUri: toContentUri(picture8),
-    shareImageUri: toContentUri(shareImage8),
-    topics: ["angular","signals","rxjs"],
+    pictureUri: toContentUri(managingRxjsTrafficWithSignalsPicture),
+    shareImageUri: toContentUri(managingRxjsTrafficWithSignalsShareImage),
+    topics: ["angular","reactivity"],
+  },
+  {
+    slug: "mocks-tax-every-change",
+    type: "talk",
+    title: "Mocks Tax Every Change. Agents Just Hand You the Bill.",
+    summary: "AI Poland online workshop. Why mock-heavy tests make every change harder, especially when agents write the code.",
+    releasedAt: new Date("2026-11-05T12:00+00:00"),
+    duration: 84,
+    pictureUri: toContentUri(mocksTaxEveryChangePicture),
+    url: "https://www.youtube.com/watch?v=ysmNAJYrzsU",
+    topics: ["testing","ai"],
+  },
+  {
+    slug: "my-cooking-tips-angular-debugging-scam-ivy-webstorm",
+    type: "talk",
+    title: "🇫🇷 My Cooking Tips: Angular debugging, SCAM, Ivy, WebStorm",
+    summary: "Angular Lyon meetup, in French. Some random cooking tips.",
+    releasedAt: new Date("2020-02-18T12:00+00:00"),
+    duration: 30,
+    pictureUri: toContentUri(myCookingTipsAngularDebuggingScamIvyWebstormPicture),
+    url: "https://www.youtube.com/watch?v=bhxlYXz2ylc",
+    language: "fr",
+    topics: ["angular"],
+  },
+  {
+    slug: "nouveautes-angular-21",
+    type: "show",
+    title: "🇫🇷 Nouveautés Angular 21",
+    summary: "Angular Devs France live in French. Signal Forms, Angular ARIA, Vitest and zoneless, with experts from the community.",
+    releasedAt: new Date("2025-12-05T12:00+00:00"),
+    duration: 67,
+    pictureUri: toContentUri(nouveautesAngular21Picture),
+    url: "https://www.youtube.com/watch?v=TYkLhQFOosE",
+    language: "fr",
+    topics: ["angular","reactivity","testing"],
+  },
+  {
+    slug: "nx-implicit-libraries",
+    type: "external-video",
+    title: "Nx Implicit Libraries: The Hidden Gem 💎",
+    summary: "Split your apps into libraries without duplicating configuration.",
+    releasedAt: new Date("2024-06-18T12:00+00:00"),
+    duration: 7,
+    pictureUri: toContentUri(nxImplicitLibrariesPicture),
+    url: "https://www.youtube.com/watch?v=aIAKlhrex8c",
+    topics: ["nx","architecture"],
+  },
+  {
+    slug: "on-cause-angular-1",
+    type: "show",
+    title: "🇫🇷 On cause Angular #1",
+    summary: "An open live discussion about Angular in French, with Matthieu Riegler and Nicolas Frizzarin.",
+    releasedAt: new Date("2024-05-07T12:00+00:00"),
+    duration: 110,
+    pictureUri: toContentUri(onCauseAngular1Picture),
+    url: "https://www.youtube.com/watch?v=51tncS0DPJE",
+    language: "fr",
+    topics: ["angular"],
+  },
+  {
+    slug: "pragmatic-angular-testing-podcast",
+    type: "show",
+    title: "Younes Jaaidi on Pragmatic Angular Testing",
+    summary: "Angular Master Podcast #49. Testing strategy, TDD, mocking and keeping a test suite healthy.",
+    releasedAt: new Date("2023-10-25T12:00+00:00"),
+    duration: 59,
+    pictureUri: toContentUri(pragmaticAngularTestingPodcastPicture),
+    url: "https://www.youtube.com/watch?v=hmzVN7DHWOw",
+    topics: ["testing","angular","practices"],
+  },
+  {
+    slug: "rx-angular-state-tasting-session",
+    type: "external-video",
+    title: "RxAngular State, The Component Reactive Store | Marmicode Tasting Session #1",
+    summary: "The main features of @rx-angular/state, the rationale behind it, and some best practices.",
+    releasedAt: new Date("2021-11-23T12:00+00:00"),
+    duration: 28,
+    pictureUri: toContentUri(rxAngularStateTastingSessionPicture),
+    url: "https://www.youtube.com/watch?v=CcQYj4V2IKw",
+    topics: ["angular","reactivity"],
   },
   {
     slug: "spice-up-your-caching-with-convoyr",
@@ -137,9 +642,42 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Most web apps get their value from interacting with HTTP APIs.\nThis is generally done using HTTP clients like the native fetch function, Axios or Angular's HttpClient.\n\nOnce you set up an HTTP client on a web app then sooner or later, you will need to extend its capabilities in order to handle different topics like User Experience (e.g. pending requests indicator), performance (e.g. caching), resilience (e.g. automatic retry), and security (e.g. authentication). Luckily, most HTTP clients can be easily extended using interceptors so you won't have to wrap them or implement your own client.\n\nEven though implementing an interceptor can sound quick and easy, handling edge cases, testing and maintenance can get expensive. Wouldn't it be better if someone else could handle these issues for us?",
     releasedAt: new Date("2020-11-17T00:00+01:00"),
     duration: 5,
-    pictureUri: toContentUri(picture9),
-    shareImageUri: toContentUri(shareImage9),
-    topics: ["rxjs"],
+    pictureUri: toContentUri(spiceUpYourCachingWithConvoyrPicture),
+    shareImageUri: toContentUri(spiceUpYourCachingWithConvoyrShareImage),
+    topics: ["reactivity"],
+  },
+  {
+    slug: "tcr-test-commit-revert-thoughts-and-demo",
+    type: "external-video",
+    title: "TCR (Test && Commit || Revert) Thoughts & Demo",
+    summary: "A TCR demo with live thoughts and questions.",
+    releasedAt: new Date("2019-03-14T12:00+00:00"),
+    duration: 19,
+    pictureUri: toContentUri(tcrTestCommitRevertThoughtsAndDemoPicture),
+    url: "https://www.youtube.com/watch?v=I9lK_eDRt00",
+    topics: ["testing","practices"],
+  },
+  {
+    slug: "tdd-with-an-ai-agent",
+    type: "external-video",
+    title: "TDD with an AI Agent: Whisking Raw Ideas into Tidy Code",
+    summary: "A live coding session introducing Charted Coding, a test-driven workflow where you guide the AI.",
+    releasedAt: new Date("2025-06-20T12:00+00:00"),
+    duration: 58,
+    pictureUri: toContentUri(tddWithAnAiAgentPicture),
+    url: "https://www.youtube.com/watch?v=8z9tUsSoros",
+    topics: ["ai","testing","practices"],
+  },
+  {
+    slug: "test-angular-components-with-vitest-full-browser-mode",
+    type: "external-video",
+    title: "Test Angular Components Like a Real User with Vitest \"Full\" Browser Mode",
+    summary: "Not all browser modes are equal: what \"partial\" and \"full\" browser modes change for your Angular component tests.",
+    releasedAt: new Date("2026-02-11T12:00+00:00"),
+    duration: 41,
+    pictureUri: toContentUri(testAngularComponentsWithVitestFullBrowserModePicture),
+    url: "https://www.youtube.com/watch?v=Pu22JQG6jdg",
+    topics: ["testing","angular"],
   },
   {
     slug: "testing-angular-components-using-cypress",
@@ -148,8 +686,75 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Whatever framework you are using, and even without frameworks, component testing is a challenging topic as there is no one-size-fits-all approach.\n\nJest and Cypress are gaining traction but do you also feel that something is missing in between? What if we could isolate and test our components in Cypress (with or without Storybook)?",
     releasedAt: new Date("2021-02-19T00:00+01:00"),
     duration: 6,
-    pictureUri: toContentUri(picture10),
-    shareImageUri: toContentUri(shareImage10),
+    pictureUri: toContentUri(testingAngularComponentsUsingCypressPicture),
+    shareImageUri: toContentUri(testingAngularComponentsUsingCypressShareImage),
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "testing-series-part-2-jest",
+    type: "show",
+    title: "Testing Series Part 2: Jest",
+    summary: "The Angular Show S1E26. Why you might want to consider Jest for unit testing your Angular project.",
+    releasedAt: new Date("2020-08-14T12:00+00:00"),
+    duration: 76,
+    pictureUri: toContentUri(testingSeriesPart2JestPicture),
+    url: "https://www.spreaker.com/episode/s1-e26-testing-series-part-2-jest--40181198",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "testing-while-zoneless",
+    type: "show",
+    title: "Testing While Zoneless with Andrew Scott & Rainer Hahnekamp",
+    summary: "The Angular Plus Show S11E5. How to test zoneless Angular apps without the zone-based fakeAsync.",
+    releasedAt: new Date("2026-04-01T12:00+00:00"),
+    duration: 79,
+    pictureUri: toContentUri(testingWhileZonelessPicture),
+    url: "https://www.youtube.com/watch?v=wgWCOdeshtE",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "the-landscape-of-angular-testing",
+    type: "show",
+    title: "The Landscape of Angular Testing",
+    summary: "The Angular Plus Show. Narrow vs. wide tests, and how to get started testing Angular apps.",
+    releasedAt: new Date("2024-04-03T12:00+00:00"),
+    duration: 86,
+    pictureUri: toContentUri(theLandscapeOfAngularTestingPicture),
+    url: "https://www.spreaker.com/episode/a-show-the-landscape-of-angular-testing-younes-jaaidi--59270660",
+    topics: ["testing","angular"],
+  },
+  {
+    slug: "the-thinking-loop-tdd-in-the-age-of-agents",
+    type: "show",
+    title: "The Thinking Loop: TDD in the Age of Agents",
+    summary: "AngularAir episode introducing Charted Coding, a test-driven workflow where you guide the AI and not the other way around.",
+    releasedAt: new Date("2025-07-31T12:00+00:00"),
+    duration: 69,
+    pictureUri: toContentUri(theThinkingLoopTddInTheAgeOfAgentsPicture),
+    url: "https://www.youtube.com/watch?v=SYLzMhoIEoA",
+    topics: ["ai","testing","practices"],
+  },
+  {
+    slug: "timeboxed-tdd-and-tcr-lyonjs",
+    type: "talk",
+    title: "🇫🇷 Timeboxed TDD & TCR : Boostez votre Time to Market en dansant le Limbo",
+    summary: "LyonJS #62, in French. Timeboxed TDD, single-branch development and Test && Commit || Revert.",
+    releasedAt: new Date("2019-06-17T12:00+00:00"),
+    duration: 89,
+    pictureUri: toContentUri(timeboxedTddAndTcrLyonjsPicture),
+    url: "https://www.youtube.com/watch?v=p_0T0SCMuOQ",
+    language: "fr",
+    topics: ["testing","practices"],
+  },
+  {
+    slug: "to-vitest-and-beyond",
+    type: "talk",
+    title: "To Vitest & Beyond",
+    summary: "Angular Spring Camp 2026. How Vitest moves Angular testing past the limitations of Jasmine, Karma and Jest.",
+    releasedAt: new Date("2026-05-19T12:00+00:00"),
+    duration: 60,
+    pictureUri: toContentUri(toVitestAndBeyondPicture),
+    url: "https://www.youtube.com/watch?v=uA1lQJPLsHg",
     topics: ["testing","angular"],
   },
   {
@@ -159,19 +764,74 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "As surprising as this might sound, Angular is one of the easiest frameworks to integrate with modern dev tools out of the box (e.g. Vite, Vitest, SWC, Playwright Component Testing)... but only if you follow the Versatile Angular Style.",
     releasedAt: new Date("2022-12-07T15:00+01:00"),
     duration: 12,
-    pictureUri: toContentUri(picture11),
+    pictureUri: toContentUri(versatileAngularPicture),
     topics: ["angular","architecture"],
   },
   {
     slug: "what-happens-when-you-cancel-an-http-request",
-    type: "external-video",
+    type: "talk",
     title: "What happens when you cancel an HTTP Request?",
     releasedAt: new Date("2020-07-07T00:00+02:00"),
     duration: 25,
-    pictureUri: toContentUri(picture12),
-    shareImageUri: toContentUri(shareImage12),
+    pictureUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestPicture),
+    shareImageUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestShareImage),
     url: "https://youtu.be/EpOdHEvZQ4w?t=180",
-    topics: ["rxjs"],
+    topics: ["reactivity"],
+  },
+  {
+    slug: "what-happens-when-you-cancel-an-http-request-javascript-bangkok",
+    type: "talk",
+    title: "What happens when you cancel an HTTP request? @ JavaScript Bangkok 2020",
+    summary: "What really happens on the back-end? Propagating the cancelation through microservices, down to the database query.",
+    releasedAt: new Date("2020-02-08T12:00+00:00"),
+    duration: 29,
+    pictureUri: toContentUri(whatHappensWhenYouCancelAnHttpRequestJavascriptBangkokPicture),
+    url: "https://www.youtube.com/watch?v=-FQ05VqBmdc",
+    topics: ["reactivity"],
+  },
+  {
+    slug: "whats-next-for-angular-google-io-connect-berlin",
+    type: "show",
+    title: "What's Next for Angular? Google I/O Connect Berlin Roundtable",
+    summary: "With Rainer Hahnekamp, Marko Stanimirović and Manfred Steyer, on Angular 22, signals, the router and resources.",
+    releasedAt: new Date("2026-07-07T12:00+00:00"),
+    duration: 21,
+    pictureUri: toContentUri(whatsNextForAngularGoogleIoConnectBerlinPicture),
+    url: "https://www.youtube.com/watch?v=0_NsqGF8gM8",
+    topics: ["angular","reactivity"],
+  },
+  {
+    slug: "white-labeling-and-ab-testing-with-interchangeable-components",
+    type: "talk",
+    title: "White-labeling & A/B testing with interchangeable components",
+    summary: "AngularConnect 2018. Architect your Angular apps to customize their display, features and behavior.",
+    releasedAt: new Date("2018-11-06T12:00+00:00"),
+    duration: 33,
+    pictureUri: toContentUri(whiteLabelingAndAbTestingWithInterchangeableComponentsPicture),
+    url: "https://www.youtube.com/watch?v=nX_HhiqmFAI",
+    topics: ["angular","architecture"],
+  },
+  {
+    slug: "who-asked-for-this-feature-back-kitchen",
+    type: "external-video",
+    title: "Who asked for this feature? 🍪 Coding agents & design docs | The Back Kitchen #1",
+    summary: "Even cookies ride an emotional roller coaster with their kitchen appliances. Pilot episode: the design doc.",
+    releasedAt: new Date("2026-12-01T12:00+00:00"),
+    duration: 1,
+    pictureUri: toContentUri(whoAskedForThisFeatureBackKitchenPicture),
+    url: "https://www.youtube.com/watch?v=kByq25Puxhc",
+    topics: ["ai","practices"],
+  },
+  {
+    slug: "writing-tests-that-wont-cause-headaches",
+    type: "show",
+    title: "Writing Tests That Won't Cause Headaches",
+    summary: "The Angular Plus Show S9E7. A testing strategy that avoids painful refactors.",
+    releasedAt: new Date("2025-05-05T12:00+00:00"),
+    duration: 80,
+    pictureUri: toContentUri(writingTestsThatWontCauseHeadachesPicture),
+    url: "https://getpodcast.com/podcast/the-angular-show/s9e7-writing-tests-that-wont-cause-headaches-younes-jaaidi_817599292f",
+    topics: ["testing","angular"],
   },
   {
     slug: "your-angular-module-is-a-scam",
@@ -180,8 +840,8 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
     summary: "Angular modules can bring some complexity to your app.\nChoosing the right modules architecture is tricky... but wait, do we really need modules?",
     releasedAt: new Date("2019-03-13T00:00+01:00"),
     duration: 4,
-    pictureUri: toContentUri(picture13),
-    shareImageUri: toContentUri(shareImage13),
+    pictureUri: toContentUri(yourAngularModuleIsAScamPicture),
+    shareImageUri: toContentUri(yourAngularModuleIsAScamShareImage),
     topics: ["angular","architecture"],
   },
 ];

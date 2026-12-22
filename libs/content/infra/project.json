@@ -7,7 +7,10 @@
       "cache": true,
       "inputs": [
         "{projectRoot}/articles/**/*",
+        "{projectRoot}/talks/**/*",
         "{projectRoot}/videos/**/*",
+        "{projectRoot}/music/**/*",
+        "{projectRoot}/shows/**/*",
         "{workspaceRoot}/tools/generate-content.ts"
       ],
       "outputs": ["{projectRoot}/generated"]

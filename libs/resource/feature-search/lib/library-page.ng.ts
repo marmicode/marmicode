@@ -3,10 +3,16 @@ import {
   Component,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ResourceKind, ResourceTopic } from '@marmicode/resource/core';
+import { Router } from '@angular/router';
+import {
+  isResourceTopic,
+  ResourceKind,
+  ResourceTopic,
+} from '@marmicode/resource/core';
 import { ResourceRepository } from '@marmicode/resource/infra';
 import { ResourceRow, toResourceRowData } from '@marmicode/resource/ui';
 import {
@@ -28,7 +34,8 @@ import { TopicFilter } from './topic-filter.ng';
 
 /**
  * Dark library: every resource, one per row,
- * filtered by kind, topic and search.
+ * filtered by kind, topic, language and search.
+ * The topic is in the URL, as the tags of each row link to it.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,7 +54,7 @@ import { TopicFilter } from './topic-filter.ng';
     <mc-page [info]="pageInfo">
       <mc-page-header
         class="wrap"
-        description="Articles, videos, the cookbook and agent skills. Search by what you want to learn, or just browse what's fresh."
+        description="Articles, talks, videos, podcasts, the cookbook and agent skills. Search by what you want to learn, or just browse what's fresh."
       >
         Recipes, talks &amp; tips,
         <span class="mc-gradient-text">on&nbsp;the&nbsp;house.</span>
@@ -70,7 +77,7 @@ import { TopicFilter } from './topic-filter.ng';
         />
       </div>
 
-      <div class="wrap tools">
+      <div class="wrap tools" [id]="resourcesFragment">
         <h2>
           <span role="status">{{ heading() }}</span>
         </h2>
@@ -81,7 +88,7 @@ import { TopicFilter } from './topic-filter.ng';
           </svg>
           <input
             aria-label="Search the library"
-            placeholder="Search articles and videos"
+            placeholder="Search the library"
             type="search"
             [value]="query()"
             (input)="query.set($any($event.target).value)"
@@ -95,7 +102,15 @@ import { TopicFilter } from './topic-filter.ng';
       </div>
 
       <div class="wrap topics">
-        <mc-topic-filter [(value)]="topicFilter" />
+        <mc-topic-filter
+          [value]="topicFilter()"
+          (valueChange)="setTopicFilter($event)"
+        />
+        <mc-segmented-control
+          ariaLabel="Filter by language"
+          [options]="languageOptions"
+          [(value)]="languageFilter"
+        />
       </div>
 
       <main class="wrap">
@@ -208,6 +223,11 @@ import { TopicFilter } from './topic-filter.ng';
     .topics {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-top: 16px;
       margin-bottom: 24px;
     }
@@ -236,6 +256,9 @@ import { TopicFilter } from './topic-filter.ng';
   `,
 })
 export class LibraryPage {
+  /** Bound to the `topic` query param: anything but a known topic is ignored. */
+  readonly topic = input<string>();
+
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
     title: 'Library',
@@ -248,12 +271,27 @@ export class LibraryPage {
     [
       { value: null, label: 'All' },
       { value: 'article', label: 'Articles' },
+      { value: 'talk', label: 'Talks' },
       { value: 'video', label: 'Videos' },
+      { value: 'music', label: 'Music' },
+      { value: 'show', label: 'Podcasts & shows' },
     ];
-  protected readonly topicFilter = signal<ResourceTopic | null>(null);
+  protected readonly topicFilter = computed<ResourceTopic | null>(() => {
+    const topic = this.topic();
+    return isResourceTopic(topic) ? topic : null;
+  });
+  protected readonly languageFilter = signal<'fr' | null>(null);
+  protected readonly languageOptions: SegmentedControlOption<'fr' | null>[] = [
+    { value: null, label: 'All languages' },
+    { value: 'fr', label: 'French', emoji: '🇫🇷' },
+  ];
   protected readonly query = signal('');
 
+  protected readonly resourcesFragment =
+    resourceSearchRouterHelper.RESOURCES_FRAGMENT;
+
   private readonly _resourceRepository = inject(ResourceRepository);
+  private readonly _router = inject(Router);
   private readonly _transferStateHelper = inject(TransferStateHelper);
 
   private readonly _resources = rxResource({
@@ -277,6 +315,7 @@ export class LibraryPage {
     () =>
       this.kindFilter() != null ||
       this.topicFilter() != null ||
+      this.languageFilter() != null ||
       this.query().trim() !== '',
   );
 
@@ -284,9 +323,11 @@ export class LibraryPage {
   protected readonly rows = computed(() => {
     const kind = this.kindFilter();
     const topic = this.topicFilter();
+    const language = this.languageFilter();
     const query = this.query().trim().toLowerCase();
     return this._loadedResources()
       .filter((resource) => topic == null || resource.topics.includes(topic))
+      .filter((resource) => language == null || resource.language === language)
       .map((resource) => ({
         id: resource.slug,
         data: toResourceRowData(resource),
@@ -295,7 +336,7 @@ export class LibraryPage {
       .filter(
         ({ data }) =>
           query === '' ||
-          [data.title, data.summary, ...data.topicLabels]
+          [data.title, data.summary, ...data.topics.map(({ label }) => label)]
             .join(' ')
             .toLowerCase()
             .includes(query),
@@ -314,9 +355,18 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
+  protected setTopicFilter(topic: ResourceTopic | null) {
+    this._router.navigate(resourceSearchRouterHelper.library(), {
+      queryParams: resourceSearchRouterHelper.topicQueryParams(topic),
+      /* The filters are already in sight. */
+      scroll: 'manual',
+    });
+  }
+
   protected resetFilters() {
     this.kindFilter.set(null);
-    this.topicFilter.set(null);
+    this.setTopicFilter(null);
+    this.languageFilter.set(null);
     this.query.set('');
   }
 }
