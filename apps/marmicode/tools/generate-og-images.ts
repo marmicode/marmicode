@@ -8,14 +8,21 @@
  * The cards are written next to their source data (e.g. `pragmatic-angular-testing.en.og.jpg`)
  * and committed, so the static build doesn't need a browser.
  *
- * Re-run it whenever a title or a picture changes:
- *   pnpm nx run marmicode:og-images
+ * A hash of each card's inputs (texts, picture, logo and this script) is kept in
+ * `og-images.hashes.json`, and only the cards whose hash changed (or whose JPG is
+ * missing) are rendered. That's what lets `nx sync` (and CI's "Check Sync") catch
+ * stale cards without re-rendering them: Chromium doesn't render fonts the same way
+ * on every OS, so the JPGs themselves can't be compared.
+ *
+ *   pnpm nx run marmicode:sync                     # render stale cards only
+ *   pnpm nx run marmicode:og-images --force        # render all cards
  *   pnpm nx run marmicode:og-images --only=pragmatic-angular-testing.en --only=default
  */
 
 import { chromium } from '@playwright/test';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-import { glob, readFile, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { access, glob, readFile, stat, writeFile } from 'node:fs/promises';
 import { basename, extname, join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import { runnerImport } from 'vite';
@@ -29,6 +36,7 @@ const DEFAULT_CARD_PATH = join(
   WORKSPACE_ROOT,
   'libs/shared/ui/lib/default-share-image.og.jpg',
 );
+const HASHES_PATH = join(import.meta.dirname, 'og-images.hashes.json');
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -83,20 +91,69 @@ main().catch((error: unknown) => {
 
 async function main() {
   const { values } = parseArgs({
-    options: { only: { type: 'string', multiple: true } },
+    options: {
+      only: { type: 'string', multiple: true },
+      force: { type: 'boolean', default: false },
+    },
   });
 
   const allCards = await loadCards();
-  const cards = values.only
-    ? allCards.filter((card) => values.only?.includes(card.id))
-    : allCards;
-
-  if (cards.length === 0) {
-    throw new Error(
-      `No card matches --only. Available ids: ${allCards.map((c) => c.id).join(', ')}`,
-    );
+  const previousHashes = await readHashes();
+  const hashes: Record<string, string> = {};
+  for (const card of allCards) {
+    hashes[relative(WORKSPACE_ROOT, card.outPath)] = await hashCard(card);
   }
 
+  let cards: Card[];
+  if (values.only) {
+    cards = allCards.filter((card) => values.only?.includes(card.id));
+    if (cards.length === 0) {
+      throw new Error(
+        `No card matches --only. Available ids: ${allCards.map((c) => c.id).join(', ')}`,
+      );
+    }
+  } else if (values.force) {
+    cards = allCards;
+  } else {
+    cards = [];
+    for (const card of allCards) {
+      const key = relative(WORKSPACE_ROOT, card.outPath);
+      if (
+        previousHashes[key] !== hashes[key] ||
+        !(await exists(card.outPath))
+      ) {
+        cards.push(card);
+      }
+    }
+  }
+
+  /* Keep the previous hash of the cards we don't render, so that `--only`
+   * doesn't mark the other stale cards as up to date. */
+  const renderedKeys = new Set(
+    cards.map((card) => relative(WORKSPACE_ROOT, card.outPath)),
+  );
+  const nextHashes = Object.fromEntries(
+    Object.keys(hashes)
+      .sort()
+      .flatMap((key) => {
+        const hash = renderedKeys.has(key) ? hashes[key] : previousHashes[key];
+        return hash ? [[key, hash]] : [];
+      }),
+  );
+
+  if (cards.length === 0) {
+    console.info('✅ All share cards are up to date.');
+  } else {
+    console.info(
+      `🖼️ Rendering ${cards.length} share card(s): ${cards.map((c) => c.id).join(', ')}`,
+    );
+    await renderCards(cards);
+  }
+
+  await writeHashes(nextHashes);
+}
+
+async function renderCards(cards: Card[]) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({
@@ -130,6 +187,53 @@ async function main() {
     }
   } finally {
     await browser.close();
+  }
+}
+
+/*
+ * Hashes.
+ */
+
+/**
+ * Hashes everything that ends up in the card: its texts, its picture, the logo and
+ * this script (templates, CSS, fit script).
+ */
+async function hashCard(card: Card): Promise<string> {
+  const hash = createHash('sha256');
+  /* Paths are left out: only the content matters. */
+  hash.update(
+    JSON.stringify({ ...card, outPath: undefined, picturePath: undefined }),
+  );
+  if (card.kind === 'picture') {
+    hash.update(await readFile(card.picturePath));
+  }
+  hash.update(await readFile(LOGO_PATH));
+  hash.update(await readFile(import.meta.filename));
+  return hash.digest('hex');
+}
+
+async function readHashes(): Promise<Record<string, string>> {
+  try {
+    return JSON.parse(await readFile(HASHES_PATH, 'utf-8'));
+  } catch {
+    return {};
+  }
+}
+
+async function writeHashes(hashes: Record<string, string>) {
+  const content = JSON.stringify(hashes, null, 2) + '\n';
+  const previous = await readFile(HASHES_PATH, 'utf-8').catch(() => undefined);
+  if (content !== previous) {
+    await writeFile(HASHES_PATH, content);
+  }
+}
+
+async function exists(path: string): Promise<boolean> {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
   }
 }
 

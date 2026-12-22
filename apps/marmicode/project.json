@@ -118,7 +118,13 @@
     "og-images": {
       "command": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON apps/marmicode/tools/generate-og-images.ts",
       "metadata": {
-        "description": "Generates the 1200×630 JPG share cards (og:image) next to the workshop, cohort and coaching data, plus the default card. Re-run it whenever a title or a picture changes, and commit the JPGs. Use --only=<card-id> to render some cards only."
+        "description": "Generates the 1200×630 JPG share cards (og:image) next to the workshop, cohort and coaching data, plus the default card. Only renders the cards whose inputs changed (cf. apps/marmicode/tools/og-images.hashes.json); commit the JPGs and the hashes. Use --force to render all cards, or --only=<card-id> to render some cards only."
+      }
+    },
+    "sync": {
+      "command": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON apps/marmicode/tools/generate-og-images.ts",
+      "metadata": {
+        "description": "Renders the stale share cards (og:image). CI's \"Check Sync\" fails if this changes anything."
       }
     },
     "extract-i18n": {
