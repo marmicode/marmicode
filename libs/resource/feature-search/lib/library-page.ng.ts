@@ -6,8 +6,12 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import {
+  rxResource,
+  takeUntilDestroyed,
+  toObservable,
+} from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
 import {
   isResourceTopic,
   ResourceKind,
@@ -31,7 +35,7 @@ import {
   resourceSearchRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
-import { debounceTime, Subject } from 'rxjs';
+import { debounceTime, filter, merge, Subject, switchMap, take } from 'rxjs';
 import { FreeResourceBanner } from './free-resource-banner.ng';
 import { TopicFilter } from './topic-filter.ng';
 
@@ -95,6 +99,7 @@ import { TopicFilter } from './topic-filter.ng';
             placeholder="Search the library"
             type="search"
             [value]="query()"
+            (change)="commitQuery()"
             (input)="setQuery($any($event.target).value)"
           />
         </label>
@@ -319,6 +324,10 @@ export class LibraryPage {
   private readonly _transferStateHelper = inject(TransferStateHelper);
 
   private readonly _queryTyped$ = new Subject<void>();
+  private readonly _queryCommitted$ = new Subject<void>();
+  private readonly _isIdle$ = toObservable(
+    computed(() => this._router.currentNavigation() == null),
+  );
 
   private readonly _resources = rxResource({
     stream: () =>
@@ -385,13 +394,31 @@ export class LibraryPage {
   });
 
   constructor() {
-    /* Each navigation is tracked as a page view: wait for a pause in typing. */
-    this._queryTyped$
-      .pipe(debounceTime(300), takeUntilDestroyed())
+    merge(
+      /* Each navigation is tracked as a page view: wait for a pause in typing. */
+      this._queryTyped$.pipe(debounceTime(300)),
+      this._queryCommitted$,
+    )
+      .pipe(
+        /* Don't cancel a navigation in progress: wait for its end. */
+        switchMap(() => this._isIdle$.pipe(filter(Boolean), take(1))),
+        takeUntilDestroyed(),
+      )
       .subscribe(() => {
-        /* Don't cancel a navigation to another page. */
-        if (this._router.currentNavigation() == null) {
+        if (this._typedQuery() != null) {
           this.setFilters({}, { replaceUrl: true });
+        }
+      });
+
+    /* When the URL changes through a link or the back button, it wins over what was typed. */
+    this._router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        if (this._getPendingQueryParams() == null) {
+          this._typedQuery.set(null);
         }
       });
   }
@@ -401,14 +428,20 @@ export class LibraryPage {
     this._queryTyped$.next();
   }
 
+  /** The search lost the focus: don't wait, as a link might be about to be followed. */
+  protected commitQuery() {
+    this._queryCommitted$.next();
+  }
+
   /** Updates the given filters in the URL, and keeps the other ones. */
   protected async setFilters(
     filters: Omit<LibraryQueryParams, 'q'>,
     { replaceUrl = false }: { replaceUrl?: boolean } = {},
   ) {
-    const typedQuery = this._typedQuery();
     await this._router.navigate(resourceSearchRouterHelper.library(), {
       queryParams: resourceSearchRouterHelper.libraryQueryParams({
+        /* This navigation cancels the pending one, so it has to carry its filters. */
+        ...this._getPendingQueryParams(),
         ...filters,
         q: this.query() || null,
       }),
@@ -417,10 +450,19 @@ export class LibraryPage {
       /* The filters are already in sight. */
       scroll: 'manual',
     });
-    /* The URL is up to date, unless something else was typed meanwhile. */
-    if (this._typedQuery() === typedQuery) {
+    /* Keep what was typed, unless it made it to the URL. */
+    const { queryParams } = this._router.parseUrl(this._router.url);
+    if (this._typedQuery() === (queryParams['q'] ?? '')) {
       this._typedQuery.set(null);
     }
+  }
+
+  /**
+   * Query params of the navigation in progress if it comes from `setFilters()`:
+   * links and the back button don't set these extras.
+   */
+  private _getPendingQueryParams() {
+    return this._router.currentNavigation()?.extras.queryParams;
   }
 
   protected resetFilters() {

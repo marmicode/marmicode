@@ -193,6 +193,51 @@ describe(LibraryPage.name, () => {
     expect(getUrl()).toBe('/library?type=talk&q=specs');
   });
 
+  it('keeps every filter when clicking several ones in a row', async () => {
+    const { clickAtOnce, getPressedFilters, getUrl } = await mountLibraryPage();
+
+    await clickAtOnce(['Talks', 'Testing', 'English']);
+
+    expect(getUrl()).toBe('/library?type=talk&topic=testing&language=en');
+    expect(getPressedFilters()).toEqual(['Talks', 'Testing', 'English']);
+  });
+
+  it('keeps what was just typed when leaving the search for the tag of a row', async () => {
+    const { clickTopicTag, getSearch, getUrl, leaveSearch, search } =
+      await mountLibraryPage();
+
+    await search('signals');
+    await leaveSearch();
+    await clickTopicTag({ row: APR_2023_ARTICLE.title, topic: 'Reactivity' });
+
+    expect(getSearch()).toBe('signals');
+    expect(getUrl()).toBe('/library?q=signals&topic=reactivity#resources');
+  });
+
+  it('forgets what was just typed when the URL changes', async () => {
+    const { getSearch, getUrl, navigate, search, waitForSearchDebounce } =
+      await mountLibraryPage({ url: '/library?q=signals' });
+
+    await search('specs');
+    await navigate('/library?topic=reactivity');
+    expect(getSearch()).toBe('');
+
+    await waitForSearchDebounce();
+    expect(getSearch()).toBe('');
+    expect(getUrl()).toBe('/library?topic=reactivity');
+  });
+
+  it('writes the search to the URL once a canceled navigation is over', async () => {
+    const { getSearch, getUrl, navigate, search } = await mountLibraryPage();
+
+    const navigation = navigate(SLOW_FORBIDDEN_URL);
+    await search('specs');
+    await navigation;
+
+    await expect.poll(getUrl).toBe('/library?q=specs');
+    expect(getSearch()).toBe('specs');
+  });
+
   it('follows the URL after searching', async () => {
     const { getRowTitles, getSearch, getUrl, navigate, search } =
       await mountLibraryPage();
@@ -379,6 +424,12 @@ const RESOURCES = [
   JUL_2020_VIDEO,
 ];
 
+/* Longer than the pause in typing that the page waits for. */
+const LONGER_THAN_SEARCH_DEBOUNCE = 400;
+
+/* Navigating there is canceled, but only after the search debounce. */
+const SLOW_FORBIDDEN_URL = '/slow-forbidden';
+
 async function mountLibraryPage({
   url = '/library',
   resources = RESOURCES,
@@ -386,7 +437,19 @@ async function mountLibraryPage({
   TestBed.configureTestingModule({
     providers: [
       provideRouter(
-        [{ path: 'library', component: LibraryPage }],
+        [
+          { path: 'library', component: LibraryPage },
+          {
+            path: SLOW_FORBIDDEN_URL.slice(1),
+            canActivate: [
+              async () => {
+                await wait(LONGER_THAN_SEARCH_DEBOUNCE);
+                return false;
+              },
+            ],
+            children: [],
+          },
+        ],
         withComponentInputBinding(),
       ),
       provideSiteConfig({ origin: 'https://marmicode.io' }),
@@ -414,12 +477,20 @@ async function mountLibraryPage({
       ),
     }));
 
+  const clickButton = (name: string) =>
+    Array.from(host.querySelectorAll('button'))
+      .find((button) => getAccessibleText(button) === name)
+      ?.click();
+
   return {
     /* Clicks a filter or a button by its accessible text. */
     async click(name: string) {
-      Array.from(host.querySelectorAll('button'))
-        .find((button) => getAccessibleText(button) === name)
-        ?.click();
+      clickButton(name);
+      await harness.fixture.whenStable();
+    },
+    /* Clicks without waiting in between, e.g. clicks replayed after hydration. */
+    async clickAtOnce(names: string[]) {
+      names.forEach(clickButton);
       await harness.fixture.whenStable();
     },
     async clickTopicTag({ row, topic }: { row: string; topic: string }) {
@@ -461,6 +532,13 @@ async function mountLibraryPage({
         (button) => getAccessibleText(button),
       ),
     getUrl: () => TestBed.inject(Router).url,
+    /* Browsers dispatch `change` when the edited field loses the focus. */
+    async leaveSearch() {
+      host
+        .querySelector('input[type="search"]')
+        ?.dispatchEvent(new Event('change'));
+      await harness.fixture.whenStable();
+    },
     async navigate(url: string) {
       await harness.navigateByUrl(url);
       await harness.fixture.whenStable();
@@ -476,7 +554,15 @@ async function mountLibraryPage({
       input.dispatchEvent(new Event('input'));
       await harness.fixture.whenStable();
     },
+    async waitForSearchDebounce() {
+      await wait(LONGER_THAN_SEARCH_DEBOUNCE);
+      await harness.fixture.whenStable();
+    },
   };
+}
+
+function wait(duration: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, duration));
 }
 
 function aResource(
