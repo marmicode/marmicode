@@ -32,7 +32,7 @@ export interface ResourceRowData {
   /**
    * Each one links to the library, filtered by this topic.
    */
-  topics: Array<{ value: ResourceTopic; label: string }>;
+  topics: Array<{ value: ResourceTopic; label: string; keywords?: string[] }>;
   /**
    * Internal route or external URL (new tab), as `resource-card-action` does today.
    */

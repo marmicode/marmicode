@@ -84,9 +84,28 @@ describe(LibraryPage.name, () => {
     expect(getHeading()).toBe('2 results');
     await click('All topics');
 
-    await search('signals');
+    await search('suspensify');
     expect(getRowTitles()).toEqual([APR_2023_ARTICLE.title]);
   });
+
+  it.each(['rxjs', 'signals'])(
+    'finds reactivity resources when searching for "%s"',
+    async (text) => {
+      const { getRows, getRowTitles, getTopicFilters, search } =
+        await mountLibraryPage();
+
+      await search(text);
+
+      /* The video doesn't mention any of them. */
+      expect(getRowTitles()).toEqual([
+        APR_2023_ARTICLE.title,
+        JUL_2020_VIDEO.title,
+      ]);
+      expect(getRows()[1]?.topicTags).toEqual(['Reactivity']);
+      expect(getTopicFilters()).not.toContain('RxJS');
+      expect(getTopicFilters()).not.toContain('Signals');
+    },
+  );
 
   it('combines the kind and topic filters', async () => {
     const { click, getRowTitles } = await mountLibraryPage();
