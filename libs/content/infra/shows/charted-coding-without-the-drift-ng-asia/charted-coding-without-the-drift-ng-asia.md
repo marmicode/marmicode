@@ -1,5 +1,5 @@
 ---
-type: talk
+type: show
 title: "Charted Coding: AI-Assisted Development without the drift"
 summary: "NG Asia 2026 livestream. Keep AI-assisted development on course with design docs and tests."
 releasedAt: 2026-07-09T12:00+00:00

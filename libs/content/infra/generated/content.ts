@@ -10,7 +10,7 @@ import aiPoweredTddWithCursorWallabyAndVitestPicture from '../videos/ai-powered-
 import anIntroductionToTimeboxedTestDrivenDevelopmentPicture from '../videos/an-introduction-to-timeboxed-test-driven-development/an-introduction-to-timeboxed-test-driven-development.webp';
 import angular20RemovesTestbedFlushEffectsPicture from '../videos/angular-20-removes-testbed-flush-effects/angular-20-removes-testbed-flush-effects.webp';
 import angularAirMarmicodeTastingSessionPicture from '../shows/angular-air-marmicode-tasting-session/angular-air-marmicode-tasting-session.webp';
-import angularDevsFrance3NxAndSignalsPicture from '../talks/angular-devs-france-3-nx-and-signals/angular-devs-france-3-nx-and-signals.webp';
+import angularDevsFrance3NxAndSignalsPicture from '../shows/angular-devs-france-3-nx-and-signals/angular-devs-france-3-nx-and-signals.webp';
 import angularInjectAndInjectionFunctionsPicture from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.webp';
 import angularInjectAndInjectionFunctionsShareImage from '../articles/angular-inject-and-injection-functions/angular-inject-and-injection-functions.og.jpg';
 import angularPrivateServicesPicture from '../articles/angular-private-services/angular-private-services.webp';
@@ -28,7 +28,7 @@ import boostYourTimeToMarketByDancingTheLimboShareImage from '../talks/boost-you
 import boostingCollectiveOwnershipWithTimeboxedTddAndTcrPicture from '../shows/boosting-collective-ownership-with-timeboxed-tdd-and-tcr/boosting-collective-ownership-with-timeboxed-tdd-and-tcr.webp';
 import cachingEtOptimisationDeBuildVuejsAvecNxPicture from '../videos/caching-et-optimisation-de-build-vuejs-avec-nx/caching-et-optimisation-de-build-vuejs-avec-nx.webp';
 import chartedCodingSansPerdreLeCapPicture from '../talks/charted-coding-sans-perdre-le-cap/charted-coding-sans-perdre-le-cap.webp';
-import chartedCodingWithoutTheDriftNgAsiaPicture from '../talks/charted-coding-without-the-drift-ng-asia/charted-coding-without-the-drift-ng-asia.webp';
+import chartedCodingWithoutTheDriftNgAsiaPicture from '../shows/charted-coding-without-the-drift-ng-asia/charted-coding-without-the-drift-ng-asia.webp';
 import componentTestingThatFeelsLikePlaywrightNgConfPicture from '../talks/component-testing-that-feels-like-playwright-ng-conf/component-testing-that-feels-like-playwright-ng-conf.webp';
 import componentTestingThatFeelsLikePlaywrightNgDePicture from '../talks/component-testing-that-feels-like-playwright-ng-de/component-testing-that-feels-like-playwright-ng-de.webp';
 import componentTestingWithPlaywrightNgPolandPicture from '../talks/component-testing-with-playwright-ng-poland/component-testing-with-playwright-ng-poland.webp';
@@ -38,7 +38,7 @@ import cypressComponentTestingTheDisappearanceOfMrButtonNgdeShareImage from '../
 import dontForgetToTestYourAngularAppsPicture from '../shows/dont-forget-to-test-your-angular-apps/dont-forget-to-test-your-angular-apps.webp';
 import endToEndHttpRequestCancelationWithRxjsAndNestjsPicture from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp';
 import endToEndHttpRequestCancelationWithRxjsAndNestjsShareImage from '../articles/end-to-end-http-request-cancelation-with-rxjs-and-nestjs/end-to-end-http-request-cancelation-with-rxjs-and-nestjs.og.jpg';
-import fakeItTilYouMockItAngularCommunityMeetupPicture from '../talks/fake-it-til-you-mock-it-angular-community-meetup/fake-it-til-you-mock-it-angular-community-meetup.webp';
+import fakeItTilYouMockItAngularCommunityMeetupPicture from '../shows/fake-it-til-you-mock-it-angular-community-meetup/fake-it-til-you-mock-it-angular-community-meetup.webp';
 import fakeItTillYouMockItAngularTlvPicture from '../talks/fake-it-till-you-mock-it-angular-tlv/fake-it-till-you-mock-it-angular-tlv.webp';
 import fakeItTillYouMockItNgDePicture from '../talks/fake-it-till-you-mock-it-ng-de/fake-it-till-you-mock-it-ng-de.webp';
 import finiesLesAppsPensezLibsAvecNxPicture from '../talks/finies-les-apps-pensez-libs-avec-nx/finies-les-apps-pensez-libs-avec-nx.webp';
@@ -47,13 +47,13 @@ import howToKeepAiGeneratedCodeMaintainablePicture from '../talks/how-to-keep-ai
 import immunisezVosTestsAvecLeDomDistancingPicture from '../talks/immunisez-vos-tests-avec-le-dom-distancing/immunisez-vos-tests-avec-le-dom-distancing.webp';
 import introductionAuTestDrivenDevelopmentJavascriptPicture from '../videos/introduction-au-test-driven-development-javascript/introduction-au-test-driven-development-javascript.webp';
 import keepYourTestsHealthyWithDomDistancingPicture from '../talks/keep-your-tests-healthy-with-dom-distancing/keep-your-tests-healthy-with-dom-distancing.webp';
-import keepYourTestsHealthyWithDomDistancingAngularCommunityMeetupPicture from '../talks/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup.webp';
+import keepYourTestsHealthyWithDomDistancingAngularCommunityMeetupPicture from '../shows/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup/keep-your-tests-healthy-with-dom-distancing-angular-community-meetup.webp';
 import lesNouveautesAngular13Picture from '../talks/les-nouveautes-angular-13/les-nouveautes-angular-13.webp';
 import lesNouveautesAngular1415Et16Picture from '../talks/les-nouveautes-angular-14-15-et-16/les-nouveautes-angular-14-15-et-16.webp';
 import letYounesCookAngularWithVitePicture from '../shows/let-younes-cook-angular-with-vite/let-younes-cook-angular-with-vite.webp';
 import managingRxjsTrafficWithSignalsPicture from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.jpg';
 import managingRxjsTrafficWithSignalsShareImage from '../articles/managing-rxjs-traffic-with-signals/managing-rxjs-traffic-with-signals.og.jpg';
-import mocksTaxEveryChangePicture from '../talks/mocks-tax-every-change/mocks-tax-every-change.webp';
+import mocksTaxEveryChangePicture from '../shows/mocks-tax-every-change/mocks-tax-every-change.webp';
 import myCookingTipsAngularDebuggingScamIvyWebstormPicture from '../talks/my-cooking-tips-angular-debugging-scam-ivy-webstorm/my-cooking-tips-angular-debugging-scam-ivy-webstorm.webp';
 import nouveautesAngular21Picture from '../shows/nouveautes-angular-21/nouveautes-angular-21.webp';
 import nxImplicitLibrariesPicture from '../videos/nx-implicit-libraries/nx-implicit-libraries.webp';
@@ -72,7 +72,7 @@ import testingWhileZonelessPicture from '../shows/testing-while-zoneless/testing
 import theLandscapeOfAngularTestingPicture from '../shows/the-landscape-of-angular-testing/the-landscape-of-angular-testing.webp';
 import theThinkingLoopTddInTheAgeOfAgentsPicture from '../shows/the-thinking-loop-tdd-in-the-age-of-agents/the-thinking-loop-tdd-in-the-age-of-agents.webp';
 import timeboxedTddAndTcrLyonjsPicture from '../talks/timeboxed-tdd-and-tcr-lyonjs/timeboxed-tdd-and-tcr-lyonjs.webp';
-import toVitestAndBeyondPicture from '../talks/to-vitest-and-beyond/to-vitest-and-beyond.webp';
+import toVitestAndBeyondPicture from '../shows/to-vitest-and-beyond/to-vitest-and-beyond.webp';
 import versatileAngularPicture from '../articles/versatile-angular/versatile-angular.avif';
 import whatHappensWhenYouCancelAnHttpRequestPicture from '../talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.webp';
 import whatHappensWhenYouCancelAnHttpRequestShareImage from '../talks/what-happens-when-you-cancel-an-http-request/what-happens-when-you-cancel-an-http-request.og.jpg';
@@ -164,7 +164,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "angular-devs-france-3-nx-and-signals",
-    type: "talk",
+    type: "show",
     title: "🇫🇷 Angular Devs France #3 | Nx & Signals",
     summary: "Meetup in French, including the talk \"Apps are over, think libs with Nx!\".",
     releasedAt: new Date("2023-12-04T12:00+00:00"),
@@ -310,7 +310,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "charted-coding-without-the-drift-ng-asia",
-    type: "talk",
+    type: "show",
     title: "Charted Coding: AI-Assisted Development without the drift",
     summary: "NG Asia 2026 livestream. Keep AI-assisted development on course with design docs and tests.",
     releasedAt: new Date("2026-07-09T12:00+00:00"),
@@ -398,7 +398,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "fake-it-til-you-mock-it-angular-community-meetup",
-    type: "talk",
+    type: "show",
     title: "Fake It 'Til You Mock It @ Angular Community Meetup 2025",
     summary: "How much do you trust your mocks, stubs and spies? See how fakes, object mothers and gloves hold up better.",
     releasedAt: new Date("2025-05-22T12:00+00:00"),
@@ -500,7 +500,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "keep-your-tests-healthy-with-dom-distancing-angular-community-meetup",
-    type: "talk",
+    type: "show",
     title: "Keep Your Tests Healthy with DOM Distancing @ Angular Community Meetup 2022",
     summary: "Meetup recording, also featuring Felix Lemke on Angular forms and Karsten Silz on Flutter.",
     releasedAt: new Date("2022-06-14T12:00+00:00"),
@@ -557,7 +557,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "mocks-tax-every-change",
-    type: "talk",
+    type: "show",
     title: "Mocks Tax Every Change. Agents Just Hand You the Bill.",
     summary: "AI Poland online workshop. Why mock-heavy tests make every change harder, especially when agents write the code.",
     releasedAt: new Date("2026-11-05T12:00+00:00"),
@@ -748,7 +748,7 @@ export const CONTENT_ENTRIES: ContentEntry[] = [
   },
   {
     slug: "to-vitest-and-beyond",
-    type: "talk",
+    type: "show",
     title: "To Vitest & Beyond",
     summary: "Angular Spring Camp 2026. How Vitest moves Angular testing past the limitations of Jasmine, Karma and Jest.",
     releasedAt: new Date("2026-05-19T12:00+00:00"),

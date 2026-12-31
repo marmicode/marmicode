@@ -1,5 +1,5 @@
 ---
-type: talk
+type: show
 title: "Keep Your Tests Healthy with DOM Distancing @ Angular Community Meetup 2022"
 summary: "Meetup recording, also featuring Felix Lemke on Angular forms and Karsten Silz on Flutter."
 releasedAt: 2022-06-14T12:00+00:00
