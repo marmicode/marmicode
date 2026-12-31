@@ -4,14 +4,10 @@ import {
   computed,
   inject,
   input,
-  signal,
+  linkedSignal,
 } from '@angular/core';
-import {
-  rxResource,
-  takeUntilDestroyed,
-  toObservable,
-} from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import {
   isResourceTopic,
   ResourceKind,
@@ -35,7 +31,6 @@ import {
   resourceSearchRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
-import { debounceTime, filter, merge, Subject, switchMap, take } from 'rxjs';
 import { FreeResourceBanner } from './free-resource-banner.ng';
 import { TopicFilter } from './topic-filter.ng';
 
@@ -99,7 +94,6 @@ import { TopicFilter } from './topic-filter.ng';
             placeholder="Search the library"
             type="search"
             [value]="query()"
-            (change)="commitQuery()"
             (input)="setQuery($any($event.target).value)"
           />
         </label>
@@ -271,7 +265,10 @@ export class LibraryPage {
   readonly type = input<string>();
   readonly topic = input<string>();
   readonly language = input<string>();
-  readonly q = input<string>();
+  readonly q = input('', {
+    /* A repeated query param is an array. */
+    transform: (value: unknown) => (typeof value === 'string' ? value : ''),
+  });
 
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
@@ -305,16 +302,8 @@ export class LibraryPage {
   protected readonly languageFilter = computed(() =>
     findValue(this.languageOptions, this.language()),
   );
-  /**
-   * What was typed but isn't in the URL yet. It wins over the URL,
-   * otherwise a navigation ending while typing would drop the last characters.
-   */
-  private readonly _typedQuery = signal<string | null>(null);
-  protected readonly query = computed(() => {
-    const query = this._typedQuery() ?? this.q();
-    /* A repeated query param is an array. */
-    return typeof query === 'string' ? query : '';
-  });
+  /** Follows the URL, and changes right away while typing. */
+  protected readonly query = linkedSignal(() => this.q());
 
   protected readonly resourcesFragment =
     resourceSearchRouterHelper.RESOURCES_FRAGMENT;
@@ -322,12 +311,6 @@ export class LibraryPage {
   private readonly _resourceRepository = inject(ResourceRepository);
   private readonly _router = inject(Router);
   private readonly _transferStateHelper = inject(TransferStateHelper);
-
-  private readonly _queryTyped$ = new Subject<void>();
-  private readonly _queryCommitted$ = new Subject<void>();
-  private readonly _isIdle$ = toObservable(
-    computed(() => this._router.currentNavigation() == null),
-  );
 
   private readonly _resources = rxResource({
     stream: () =>
@@ -393,81 +376,27 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
-  constructor() {
-    merge(
-      /* Each navigation is tracked as a page view: wait for a pause in typing. */
-      this._queryTyped$.pipe(debounceTime(300)),
-      this._queryCommitted$,
-    )
-      .pipe(
-        /* Don't cancel a navigation in progress: wait for its end. */
-        switchMap(() => this._isIdle$.pipe(filter(Boolean), take(1))),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() => {
-        if (this._typedQuery() != null) {
-          this.setFilters({}, { replaceUrl: true });
-        }
-      });
-
-    /* When the URL changes through a link or the back button, it wins over what was typed. */
-    this._router.events
-      .pipe(
-        filter((event) => event instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() => {
-        if (this._getPendingQueryParams() == null) {
-          this._typedQuery.set(null);
-        }
-      });
-  }
-
   protected setQuery(query: string) {
-    this._typedQuery.set(query);
-    this._queryTyped$.next();
-  }
-
-  /** The search lost the focus: don't wait, as a link might be about to be followed. */
-  protected commitQuery() {
-    this._queryCommitted$.next();
+    this.query.set(query);
+    this.setFilters({ q: query || null }, { replaceUrl: true });
   }
 
   /** Updates the given filters in the URL, and keeps the other ones. */
-  protected async setFilters(
-    filters: Omit<LibraryQueryParams, 'q'>,
+  protected setFilters(
+    filters: LibraryQueryParams,
     { replaceUrl = false }: { replaceUrl?: boolean } = {},
   ) {
-    await this._router.navigate(resourceSearchRouterHelper.library(), {
-      queryParams: resourceSearchRouterHelper.libraryQueryParams({
-        /* This navigation cancels the pending one, so it has to carry its filters. */
-        ...this._getPendingQueryParams(),
-        ...filters,
-        q: this.query() || null,
-      }),
+    this._router.navigate(resourceSearchRouterHelper.library(), {
+      queryParams: resourceSearchRouterHelper.libraryQueryParams(filters),
       queryParamsHandling: 'merge',
       replaceUrl,
       /* The filters are already in sight. */
       scroll: 'manual',
     });
-    /* Keep what was typed, unless it made it to the URL. */
-    const { queryParams } = this._router.parseUrl(this._router.url);
-    if (this._typedQuery() === (queryParams['q'] ?? '')) {
-      this._typedQuery.set(null);
-    }
-  }
-
-  /**
-   * Query params of the navigation in progress if it comes from `setFilters()`:
-   * links and the back button don't set these extras.
-   */
-  private _getPendingQueryParams() {
-    return this._router.currentNavigation()?.extras.queryParams;
   }
 
   protected resetFilters() {
-    this._typedQuery.set('');
-    this.setFilters({ type: null, topic: null, language: null });
+    this.setFilters({ type: null, topic: null, language: null, q: null });
   }
 }
 
