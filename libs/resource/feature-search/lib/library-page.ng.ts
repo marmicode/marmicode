@@ -4,7 +4,7 @@ import {
   computed,
   inject,
   input,
-  linkedSignal,
+  signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -38,7 +38,7 @@ import { TopicFilter } from './topic-filter.ng';
  * Dark library: every resource, one per row,
  * filtered by kind, topic, language and search.
  * The filters live in the URL, so that a filtered library can be shared
- * and the tags of each row can link to it.
+ * and the tags of each row can link to it. The search doesn't.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -94,7 +94,7 @@ import { TopicFilter } from './topic-filter.ng';
             placeholder="Search the library"
             type="search"
             [value]="query()"
-            (input)="setQuery($any($event.target).value)"
+            (input)="query.set($any($event.target).value)"
           />
         </label>
         <mc-segmented-control
@@ -265,10 +265,6 @@ export class LibraryPage {
   readonly type = input<string>();
   readonly topic = input<string>();
   readonly language = input<string>();
-  readonly q = input('', {
-    /* A repeated query param is an array. */
-    transform: (value: unknown) => (typeof value === 'string' ? value : ''),
-  });
 
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
@@ -302,8 +298,7 @@ export class LibraryPage {
   protected readonly languageFilter = computed(() =>
     findValue(this.languageOptions, this.language()),
   );
-  /** Follows the URL, and changes right away while typing. */
-  protected readonly query = linkedSignal(() => this.q());
+  protected readonly query = signal('');
 
   protected readonly resourcesFragment =
     resourceSearchRouterHelper.RESOURCES_FRAGMENT;
@@ -376,27 +371,19 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
-  protected setQuery(query: string) {
-    this.query.set(query);
-    this.setFilters({ q: query || null }, { replaceUrl: true });
-  }
-
   /** Updates the given filters in the URL, and keeps the other ones. */
-  protected setFilters(
-    filters: LibraryQueryParams,
-    { replaceUrl = false }: { replaceUrl?: boolean } = {},
-  ) {
+  protected setFilters(filters: LibraryQueryParams) {
     this._router.navigate(resourceSearchRouterHelper.library(), {
       queryParams: resourceSearchRouterHelper.libraryQueryParams(filters),
       queryParamsHandling: 'merge',
-      replaceUrl,
       /* The filters are already in sight. */
       scroll: 'manual',
     });
   }
 
   protected resetFilters() {
-    this.setFilters({ type: null, topic: null, language: null, q: null });
+    this.query.set('');
+    this.setFilters({ type: null, topic: null, language: null });
   }
 }
 
