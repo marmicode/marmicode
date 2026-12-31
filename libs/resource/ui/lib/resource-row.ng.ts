@@ -130,8 +130,11 @@ export interface ResourceRowData {
                   class="topic-tag"
                   [fragment]="libraryRouterHelper.RESOURCES_FRAGMENT"
                   [queryParams]="
-                    libraryRouterHelper.topicQueryParams(topic.value)
+                    libraryRouterHelper.libraryQueryParams({
+                      topic: topic.value,
+                    })
                   "
+                  queryParamsHandling="merge"
                   [routerLink]="libraryRouterHelper.library()"
                 >
                   {{ topic.label }}

@@ -6,11 +6,12 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import {
   isResourceTopic,
   ResourceKind,
+  ResourceLanguage,
   ResourceTopic,
 } from '@marmicode/resource/core';
 import { ResourceRepository } from '@marmicode/resource/infra';
@@ -26,16 +27,19 @@ import {
 } from '@marmicode/shared/ui';
 import {
   externalLinks,
+  LibraryQueryParams,
   resourceSearchRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
+import { debounceTime, Subject } from 'rxjs';
 import { FreeResourceBanner } from './free-resource-banner.ng';
 import { TopicFilter } from './topic-filter.ng';
 
 /**
  * Dark library: every resource, one per row,
  * filtered by kind, topic, language and search.
- * The topic is in the URL, as the tags of each row link to it.
+ * The filters live in the URL, so that a filtered library can be shared
+ * and the tags of each row can link to it.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -91,25 +95,27 @@ import { TopicFilter } from './topic-filter.ng';
             placeholder="Search the library"
             type="search"
             [value]="query()"
-            (input)="query.set($any($event.target).value)"
+            (input)="setQuery($any($event.target).value)"
           />
         </label>
         <mc-segmented-control
           ariaLabel="Filter by type"
           [options]="kindOptions"
-          [(value)]="kindFilter"
+          [value]="kindFilter()"
+          (valueChange)="setFilters({ type: $event })"
         />
       </div>
 
       <div class="wrap topics">
         <mc-topic-filter
           [value]="topicFilter()"
-          (valueChange)="setTopicFilter($event)"
+          (valueChange)="setFilters({ topic: $event })"
         />
         <mc-segmented-control
           ariaLabel="Filter by language"
           [options]="languageOptions"
-          [(value)]="languageFilter"
+          [value]="languageFilter()"
+          (valueChange)="setFilters({ language: $event })"
         />
       </div>
 
@@ -256,8 +262,11 @@ import { TopicFilter } from './topic-filter.ng';
   `,
 })
 export class LibraryPage {
-  /** Bound to the `topic` query param: anything but a known topic is ignored. */
+  /* Bound to the query params: unknown values are ignored. */
+  readonly type = input<string>();
   readonly topic = input<string>();
+  readonly language = input<string>();
+  readonly q = input<string>();
 
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
@@ -266,7 +275,6 @@ export class LibraryPage {
     path: resourceSearchRouterHelper.libraryUrl(),
   });
 
-  protected readonly kindFilter = signal<ResourceKind | null>(null);
   protected readonly kindOptions: SegmentedControlOption<ResourceKind | null>[] =
     [
       { value: null, label: 'All' },
@@ -276,16 +284,32 @@ export class LibraryPage {
       { value: 'music', label: 'Music' },
       { value: 'show', label: 'Podcasts & shows' },
     ];
+  protected readonly kindFilter = computed(() =>
+    findValue(this.kindOptions, this.type()),
+  );
   protected readonly topicFilter = computed<ResourceTopic | null>(() => {
     const topic = this.topic();
     return isResourceTopic(topic) ? topic : null;
   });
-  protected readonly languageFilter = signal<'fr' | null>(null);
-  protected readonly languageOptions: SegmentedControlOption<'fr' | null>[] = [
-    { value: null, label: 'All languages' },
-    { value: 'fr', label: 'French', emoji: '🇫🇷' },
-  ];
-  protected readonly query = signal('');
+  protected readonly languageOptions: SegmentedControlOption<ResourceLanguage | null>[] =
+    [
+      { value: null, label: 'All languages' },
+      { value: 'en', label: 'English', emoji: '🇬🇧' },
+      { value: 'fr', label: 'French', emoji: '🇫🇷' },
+    ];
+  protected readonly languageFilter = computed(() =>
+    findValue(this.languageOptions, this.language()),
+  );
+  /**
+   * What was typed but isn't in the URL yet. It wins over the URL,
+   * otherwise a navigation ending while typing would drop the last characters.
+   */
+  private readonly _typedQuery = signal<string | null>(null);
+  protected readonly query = computed(() => {
+    const query = this._typedQuery() ?? this.q();
+    /* A repeated query param is an array. */
+    return typeof query === 'string' ? query : '';
+  });
 
   protected readonly resourcesFragment =
     resourceSearchRouterHelper.RESOURCES_FRAGMENT;
@@ -293,6 +317,8 @@ export class LibraryPage {
   private readonly _resourceRepository = inject(ResourceRepository);
   private readonly _router = inject(Router);
   private readonly _transferStateHelper = inject(TransferStateHelper);
+
+  private readonly _queryTyped$ = new Subject<void>();
 
   private readonly _resources = rxResource({
     stream: () =>
@@ -327,7 +353,10 @@ export class LibraryPage {
     const query = this.query().trim().toLowerCase();
     return this._loadedResources()
       .filter((resource) => topic == null || resource.topics.includes(topic))
-      .filter((resource) => language == null || resource.language === language)
+      .filter(
+        (resource) =>
+          language == null || (resource.language ?? 'en') === language,
+      )
       .map((resource) => ({
         id: resource.slug,
         data: toResourceRowData(resource),
@@ -362,18 +391,51 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
-  protected setTopicFilter(topic: ResourceTopic | null) {
-    this._router.navigate(resourceSearchRouterHelper.library(), {
-      queryParams: resourceSearchRouterHelper.topicQueryParams(topic),
+  constructor() {
+    /* Each navigation is tracked as a page view: wait for a pause in typing. */
+    this._queryTyped$
+      .pipe(debounceTime(300), takeUntilDestroyed())
+      .subscribe(() => {
+        /* Don't cancel a navigation to another page. */
+        if (this._router.currentNavigation() == null) {
+          this.setFilters({}, { replaceUrl: true });
+        }
+      });
+  }
+
+  protected setQuery(query: string) {
+    this._typedQuery.set(query);
+    this._queryTyped$.next();
+  }
+
+  /** Updates the given filters in the URL, and keeps the other ones. */
+  protected async setFilters(
+    filters: Omit<LibraryQueryParams, 'q'>,
+    { replaceUrl = false }: { replaceUrl?: boolean } = {},
+  ) {
+    const typedQuery = this._typedQuery();
+    await this._router.navigate(resourceSearchRouterHelper.library(), {
+      queryParams: resourceSearchRouterHelper.libraryQueryParams({
+        ...filters,
+        q: this.query() || null,
+      }),
+      queryParamsHandling: 'merge',
+      replaceUrl,
       /* The filters are already in sight. */
       scroll: 'manual',
     });
+    /* The URL is up to date, unless something else was typed meanwhile. */
+    if (this._typedQuery() === typedQuery) {
+      this._typedQuery.set(null);
+    }
   }
 
   protected resetFilters() {
-    this.kindFilter.set(null);
-    this.setTopicFilter(null);
-    this.languageFilter.set(null);
-    this.query.set('');
+    this._typedQuery.set('');
+    this.setFilters({ type: null, topic: null, language: null });
   }
+}
+
+function findValue<T>(options: SegmentedControlOption<T>[], value: unknown) {
+  return options.find((option) => option.value === value)?.value ?? null;
 }
