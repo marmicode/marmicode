@@ -11,6 +11,7 @@ import {
   ResourceRepositoryFake,
 } from '@marmicode/resource/infra/testing';
 import { provideSiteConfig } from '@marmicode/shared/core';
+import { Subject } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { LibraryPage } from './library-page.ng';
 
@@ -228,11 +229,24 @@ describe(LibraryPage.name, () => {
   });
 
   it('writes the search to the URL once a canceled navigation is over', async () => {
-    const { getSearch, getUrl, navigate, search } = await mountLibraryPage();
+    const {
+      cancelForbiddenNavigation,
+      getPendingUrl,
+      getSearch,
+      getUrl,
+      navigate,
+      search,
+    } = await mountLibraryPage();
 
-    const navigation = navigate(SLOW_FORBIDDEN_URL);
-    await search('specs');
-    await navigation;
+    /* Both only settle once the navigation is over. */
+    const navigation = navigate(FORBIDDEN_URL);
+    const typing = search('specs');
+
+    await wait(LONGER_THAN_SEARCH_DEBOUNCE);
+    expect(getPendingUrl()).toBe(FORBIDDEN_URL);
+
+    cancelForbiddenNavigation();
+    await Promise.all([navigation, typing]);
 
     await expect.poll(getUrl).toBe('/library?q=specs');
     expect(getSearch()).toBe('specs');
@@ -427,26 +441,23 @@ const RESOURCES = [
 /* Longer than the pause in typing that the page waits for. */
 const LONGER_THAN_SEARCH_DEBOUNCE = 400;
 
-/* Navigating there is canceled, but only after the search debounce. */
-const SLOW_FORBIDDEN_URL = '/slow-forbidden';
+/* Navigating there is pending until `cancelForbiddenNavigation()`. */
+const FORBIDDEN_URL = '/forbidden';
 
 async function mountLibraryPage({
   url = '/library',
   resources = RESOURCES,
 }: { url?: string; resources?: Resource[] } = {}) {
+  const forbiddenGuardResult$ = new Subject<boolean>();
+
   TestBed.configureTestingModule({
     providers: [
       provideRouter(
         [
           { path: 'library', component: LibraryPage },
           {
-            path: SLOW_FORBIDDEN_URL.slice(1),
-            canActivate: [
-              async () => {
-                await wait(LONGER_THAN_SEARCH_DEBOUNCE);
-                return false;
-              },
-            ],
+            path: FORBIDDEN_URL.slice(1),
+            canActivate: [() => forbiddenGuardResult$],
             children: [],
           },
         ],
@@ -483,6 +494,7 @@ async function mountLibraryPage({
       ?.click();
 
   return {
+    cancelForbiddenNavigation: () => forbiddenGuardResult$.next(false),
     /* Clicks a filter or a button by its accessible text. */
     async click(name: string) {
       clickButton(name);
@@ -531,6 +543,9 @@ async function mountLibraryPage({
       Array.from(host.querySelectorAll('mc-topic-filter button')).map(
         (button) => getAccessibleText(button),
       ),
+    /* Where the navigation in progress is heading to. */
+    getPendingUrl: () =>
+      TestBed.inject(Router).currentNavigation()?.extractedUrl.toString(),
     getUrl: () => TestBed.inject(Router).url,
     /* Browsers dispatch `change` when the edited field loses the focus. */
     async leaveSearch() {
