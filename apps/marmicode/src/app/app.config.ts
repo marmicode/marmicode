@@ -8,6 +8,7 @@ import localeFr from '@angular/common/locales/fr';
 import {
   ApplicationConfig,
   importProvidersFrom,
+  inject,
   provideAppInitializer,
 } from '@angular/core';
 import {
@@ -22,8 +23,11 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import {
+  isActive,
+  IsActiveMatchOptions,
   PreloadAllModules,
   provideRouter,
+  Router,
   withComponentInputBinding,
   withExperimentalAutoCleanupInjectors,
   withInMemoryScrolling,
@@ -33,6 +37,13 @@ import {
 import { provideSiteConfig } from '@marmicode/shared/core';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
+
+const SAME_PAGE: IsActiveMatchOptions = {
+  paths: 'exact',
+  matrixParams: 'exact',
+  queryParams: 'ignored',
+  fragment: 'ignored',
+};
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -52,7 +63,16 @@ export const appConfig: ApplicationConfig = {
       withPreloading(PreloadAllModules),
       withComponentInputBinding(),
       withExperimentalAutoCleanupInjectors(),
-      withViewTransitions(),
+      withViewTransitions({
+        onViewTransitionCreated: ({ transition }) => {
+          const router = inject(Router);
+          const targetUrl = router.currentNavigation()?.finalUrl;
+          /* Don't animate when only the query params change, e.g. when filtering the library. */
+          if (targetUrl && isActive(targetUrl, router, SAME_PAGE)()) {
+            transition.skipTransition();
+          }
+        },
+      }),
       withInMemoryScrolling({
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'enabled',
