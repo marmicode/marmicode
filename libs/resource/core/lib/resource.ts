@@ -1,6 +1,8 @@
 import { ResourceTopic } from './resource-topic';
 import { ResourceType } from './resource-type';
 
+export type ResourceLanguage = 'en' | 'fr';
+
 /**
  * A blog post, talk, video, song or show, as listed in the library.
  */
@@ -22,6 +24,6 @@ export interface Resource {
   /**
    * English when missing.
    */
-  language?: 'fr';
+  language?: Exclude<ResourceLanguage, 'en'>;
   topics: ResourceTopic[];
 }

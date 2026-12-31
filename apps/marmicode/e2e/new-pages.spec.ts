@@ -39,6 +39,14 @@ test.describe('new pages', () => {
       await expect.soft(glove.oldNav(), url).toHaveCount(0);
     }
   });
+
+  test('library is filtered by the query params', async ({ glove }) => {
+    await glove.goto('/library?type=talk&language=en&q=nx');
+
+    await expect(glove.pressedFilter('Talks')).toBeVisible();
+    await expect(glove.pressedFilter('English')).toBeVisible();
+    await expect(glove.librarySearch()).toHaveValue('nx');
+  });
 });
 
 class NewPagesGlove {
@@ -54,6 +62,14 @@ class NewPagesGlove {
 
   heading(name: string) {
     return this._page.getByRole('heading', { level: 1, name, exact: true });
+  }
+
+  pressedFilter(name: string) {
+    return this._page.getByRole('button', { name, exact: true, pressed: true });
+  }
+
+  librarySearch() {
+    return this._page.getByRole('searchbox', { name: 'Search the library' });
   }
 
   /* The floating nav. */

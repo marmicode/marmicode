@@ -1,5 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+} from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Resource, ResourceType } from '@marmicode/resource/core';
 import {
@@ -120,17 +124,90 @@ describe(LibraryPage.name, () => {
     expect(getPressedFilters()).toEqual(['All', 'Reactivity', 'All languages']);
   });
 
-  it('filters by the topic of the URL', async () => {
-    const { getRowTitles } = await mountLibraryPage({
-      url: '/library?topic=ai',
-    });
+  it('keeps the other filters when clicking the tag of a row', async () => {
+    const { clickTopicTag, getPressedFilters, getUrl } = await mountLibraryPage(
+      { url: '/library?type=article&language=en&q=signals' },
+    );
 
-    expect(getRowTitles()).toEqual([JUL_2025_SHOW.title]);
+    await clickTopicTag({ row: APR_2023_ARTICLE.title, topic: 'Reactivity' });
+
+    expect(getPressedFilters()).toEqual(['Articles', 'Reactivity', 'English']);
+    expect(getUrl()).toBe(
+      '/library?type=article&language=en&q=signals&topic=reactivity#resources',
+    );
   });
 
-  it('ignores an unknown topic in the URL', async () => {
+  it.each([
+    { url: '/library?type=music', titles: () => [MAY_2025_SONG.title] },
+    { url: '/library?topic=ai', titles: () => [JUL_2025_SHOW.title] },
+    {
+      url: '/library?language=fr',
+      titles: () => [OCT_2023_FRENCH_TALK.title],
+    },
+    { url: '/library?q=suspensify', titles: () => [APR_2023_ARTICLE.title] },
+    {
+      url: '/library?type=talk&topic=testing&language=en&q=specs',
+      titles: () => [MAR_2026_TALK.title],
+    },
+  ])('filters by the query params of $url', async ({ url, titles }) => {
+    const { getRowTitles } = await mountLibraryPage({ url });
+
+    expect(getRowTitles()).toEqual(titles());
+  });
+
+  it('shows the filters of the URL', async () => {
+    const { getPressedFilters, getSearch } = await mountLibraryPage({
+      url: '/library?type=talk&topic=testing&language=en&q=specs',
+    });
+
+    expect(getPressedFilters()).toEqual(['Talks', 'Testing', 'English']);
+    expect(getSearch()).toBe('specs');
+  });
+
+  it('writes the filters to the URL', async () => {
+    const { click, getUrl, search } = await mountLibraryPage();
+
+    await click('Talks');
+    await click('Testing');
+    await click('English');
+    expect(getUrl()).toBe('/library?type=talk&topic=testing&language=en');
+
+    await search('specs');
+    expect(getUrl()).toBe(
+      '/library?type=talk&topic=testing&language=en&q=specs',
+    );
+
+    await click('All');
+    await click('All topics');
+    await click('All languages');
+    expect(getUrl()).toBe('/library?q=specs');
+  });
+
+  it('keeps the search when clicking a filter', async () => {
+    const { click, getSearch, getUrl, search } = await mountLibraryPage();
+
+    await search('specs');
+    await click('Talks');
+
+    expect(getSearch()).toBe('specs');
+    expect(getUrl()).toBe('/library?q=specs&type=talk');
+  });
+
+  it('follows the URL after searching', async () => {
+    const { getRowTitles, getSearch, getUrl, navigate, search } =
+      await mountLibraryPage();
+
+    await search('signals');
+    expect(getUrl()).toBe('/library?q=signals');
+    await navigate('/library');
+
+    expect(getSearch()).toBe('');
+    expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
+  });
+
+  it('ignores unknown filters in the URL', async () => {
     const { getPressedFilters, getRowTitles } = await mountLibraryPage({
-      url: '/library?topic=unknown',
+      url: '/library?type=unknown&topic=unknown&language=unknown',
     });
 
     expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
@@ -144,6 +221,13 @@ describe(LibraryPage.name, () => {
     expect(getRowTitles()).toEqual([OCT_2023_FRENCH_TALK.title]);
     expect(getHeading()).toBe('1 result');
 
+    await click('English');
+    expect(getRowTitles()).toEqual(
+      RESOURCES.filter((resource) => resource !== OCT_2023_FRENCH_TALK).map(
+        ({ title }) => title,
+      ),
+    );
+
     await click('All languages');
     expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
   });
@@ -155,6 +239,7 @@ describe(LibraryPage.name, () => {
       getRowTitles,
       getSearch,
       getText,
+      getUrl,
       search,
     } = await mountLibraryPage();
 
@@ -169,6 +254,7 @@ describe(LibraryPage.name, () => {
     expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
     expect(getSearch()).toBe('');
     expect(getPressedFilters()).toEqual(['All', 'All topics', 'All languages']);
+    expect(getUrl()).toBe('/library');
   });
 
   it('cookbook banner links to the cookbook', async () => {
@@ -360,7 +446,7 @@ async function mountLibraryPage({
     },
     /* The list heading: "Everything", or the live result count. */
     getHeading: () => getTextContent(host.querySelector('[role="status"]')),
-    /* The pressed kind and topic filters. */
+    /* The pressed kind, topic and language filters. */
     getPressedFilters: () =>
       Array.from(host.querySelectorAll('button[aria-pressed="true"]')).map(
         (button) => getAccessibleText(button),
@@ -374,6 +460,11 @@ async function mountLibraryPage({
       Array.from(host.querySelectorAll('mc-topic-filter button')).map(
         (button) => getAccessibleText(button),
       ),
+    getUrl: () => TestBed.inject(Router).url,
+    async navigate(url: string) {
+      await harness.navigateByUrl(url);
+      await harness.fixture.whenStable();
+    },
     async search(text: string) {
       const input = host.querySelector<HTMLInputElement>(
         'input[type="search"]',

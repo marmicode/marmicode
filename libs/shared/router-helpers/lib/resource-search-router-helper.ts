@@ -1,3 +1,14 @@
+/**
+ * Query params of the library, `null` to remove one.
+ */
+export interface LibraryQueryParams {
+  type?: string | null;
+  topic?: string | null;
+  language?: string | null;
+  /* Search. */
+  q?: string | null;
+}
+
 export const resourceSearchRouterHelper = {
   LIBRARY_PATH: 'library',
   /* The library used to live under `/learn/:skillSlug`: it redirects to the library now. */
@@ -7,9 +18,8 @@ export const resourceSearchRouterHelper = {
   library() {
     return ['/', this.LIBRARY_PATH];
   },
-  /** Query params of the library, filtered by topic (or not, with `null`). */
-  topicQueryParams(topic: string | null) {
-    return { topic };
+  libraryQueryParams(params: LibraryQueryParams) {
+    return params;
   },
   libraryUrl() {
     return `/${this.LIBRARY_PATH}`;

@@ -1,4 +1,4 @@
-export type { Resource } from './lib/resource';
+export type { Resource, ResourceLanguage } from './lib/resource';
 export { getResourceLink } from './lib/resource-link';
 export {
   RESOURCE_TOPICS,

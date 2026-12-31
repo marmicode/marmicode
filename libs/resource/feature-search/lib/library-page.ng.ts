@@ -4,13 +4,14 @@ import {
   computed,
   inject,
   input,
-  signal,
+  linkedSignal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import {
   isResourceTopic,
   ResourceKind,
+  ResourceLanguage,
   ResourceTopic,
 } from '@marmicode/resource/core';
 import { ResourceRepository } from '@marmicode/resource/infra';
@@ -26,6 +27,7 @@ import {
 } from '@marmicode/shared/ui';
 import {
   externalLinks,
+  LibraryQueryParams,
   resourceSearchRouterHelper,
 } from '@marmicode/shared/router-helpers';
 import { TransferStateHelper } from '@marmicode/shared/utils';
@@ -35,7 +37,8 @@ import { TopicFilter } from './topic-filter.ng';
 /**
  * Dark library: every resource, one per row,
  * filtered by kind, topic, language and search.
- * The topic is in the URL, as the tags of each row link to it.
+ * The filters live in the URL, so that a filtered library can be shared
+ * and the tags of each row can link to it.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -91,25 +94,27 @@ import { TopicFilter } from './topic-filter.ng';
             placeholder="Search the library"
             type="search"
             [value]="query()"
-            (input)="query.set($any($event.target).value)"
+            (input)="setQuery($any($event.target).value)"
           />
         </label>
         <mc-segmented-control
           ariaLabel="Filter by type"
           [options]="kindOptions"
-          [(value)]="kindFilter"
+          [value]="kindFilter()"
+          (valueChange)="setFilters({ type: $event })"
         />
       </div>
 
       <div class="wrap topics">
         <mc-topic-filter
           [value]="topicFilter()"
-          (valueChange)="setTopicFilter($event)"
+          (valueChange)="setFilters({ topic: $event })"
         />
         <mc-segmented-control
           ariaLabel="Filter by language"
           [options]="languageOptions"
-          [(value)]="languageFilter"
+          [value]="languageFilter()"
+          (valueChange)="setFilters({ language: $event })"
         />
       </div>
 
@@ -256,8 +261,14 @@ import { TopicFilter } from './topic-filter.ng';
   `,
 })
 export class LibraryPage {
-  /** Bound to the `topic` query param: anything but a known topic is ignored. */
+  /* Bound to the query params: unknown values are ignored. */
+  readonly type = input<string>();
   readonly topic = input<string>();
+  readonly language = input<string>();
+  readonly q = input('', {
+    /* A repeated query param is an array. */
+    transform: (value: unknown) => (typeof value === 'string' ? value : ''),
+  });
 
   protected readonly externalLinks = externalLinks;
   protected readonly pageInfo = createBasicPageInfo({
@@ -266,7 +277,6 @@ export class LibraryPage {
     path: resourceSearchRouterHelper.libraryUrl(),
   });
 
-  protected readonly kindFilter = signal<ResourceKind | null>(null);
   protected readonly kindOptions: SegmentedControlOption<ResourceKind | null>[] =
     [
       { value: null, label: 'All' },
@@ -276,16 +286,24 @@ export class LibraryPage {
       { value: 'music', label: 'Music' },
       { value: 'show', label: 'Podcasts & shows' },
     ];
+  protected readonly kindFilter = computed(() =>
+    findValue(this.kindOptions, this.type()),
+  );
   protected readonly topicFilter = computed<ResourceTopic | null>(() => {
     const topic = this.topic();
     return isResourceTopic(topic) ? topic : null;
   });
-  protected readonly languageFilter = signal<'fr' | null>(null);
-  protected readonly languageOptions: SegmentedControlOption<'fr' | null>[] = [
-    { value: null, label: 'All languages' },
-    { value: 'fr', label: 'French', emoji: '🇫🇷' },
-  ];
-  protected readonly query = signal('');
+  protected readonly languageOptions: SegmentedControlOption<ResourceLanguage | null>[] =
+    [
+      { value: null, label: 'All languages' },
+      { value: 'en', label: 'English', emoji: '🇬🇧' },
+      { value: 'fr', label: 'French', emoji: '🇫🇷' },
+    ];
+  protected readonly languageFilter = computed(() =>
+    findValue(this.languageOptions, this.language()),
+  );
+  /** Follows the URL, and changes right away while typing. */
+  protected readonly query = linkedSignal(() => this.q());
 
   protected readonly resourcesFragment =
     resourceSearchRouterHelper.RESOURCES_FRAGMENT;
@@ -327,7 +345,10 @@ export class LibraryPage {
     const query = this.query().trim().toLowerCase();
     return this._loadedResources()
       .filter((resource) => topic == null || resource.topics.includes(topic))
-      .filter((resource) => language == null || resource.language === language)
+      .filter(
+        (resource) =>
+          language == null || (resource.language ?? 'en') === language,
+      )
       .map((resource) => ({
         id: resource.slug,
         data: toResourceRowData(resource),
@@ -355,18 +376,30 @@ export class LibraryPage {
     return `${count} ${count === 1 ? 'result' : 'results'}`;
   });
 
-  protected setTopicFilter(topic: ResourceTopic | null) {
+  protected setQuery(query: string) {
+    this.query.set(query);
+    this.setFilters({ q: query || null }, { replaceUrl: true });
+  }
+
+  /** Updates the given filters in the URL, and keeps the other ones. */
+  protected setFilters(
+    filters: LibraryQueryParams,
+    { replaceUrl = false }: { replaceUrl?: boolean } = {},
+  ) {
     this._router.navigate(resourceSearchRouterHelper.library(), {
-      queryParams: resourceSearchRouterHelper.topicQueryParams(topic),
+      queryParams: resourceSearchRouterHelper.libraryQueryParams(filters),
+      queryParamsHandling: 'merge',
+      replaceUrl,
       /* The filters are already in sight. */
       scroll: 'manual',
     });
   }
 
   protected resetFilters() {
-    this.kindFilter.set(null);
-    this.setTopicFilter(null);
-    this.languageFilter.set(null);
-    this.query.set('');
+    this.setFilters({ type: null, topic: null, language: null, q: null });
   }
+}
+
+function findValue<T>(options: SegmentedControlOption<T>[], value: unknown) {
+  return options.find((option) => option.value === value)?.value ?? null;
 }
