@@ -125,16 +125,15 @@ describe(LibraryPage.name, () => {
   });
 
   it('keeps the other filters when clicking the tag of a row', async () => {
-    const { clickTopicTag, getPressedFilters, getSearch, getUrl, search } =
-      await mountLibraryPage({ url: '/library?type=article&language=en' });
+    const { clickTopicTag, getPressedFilters, getUrl } = await mountLibraryPage(
+      { url: '/library?type=article&language=en&q=signals' },
+    );
 
-    await search('signals');
     await clickTopicTag({ row: APR_2023_ARTICLE.title, topic: 'Reactivity' });
 
     expect(getPressedFilters()).toEqual(['Articles', 'Reactivity', 'English']);
-    expect(getSearch()).toBe('signals');
     expect(getUrl()).toBe(
-      '/library?type=article&language=en&topic=reactivity#resources',
+      '/library?type=article&language=en&q=signals&topic=reactivity#resources',
     );
   });
 
@@ -145,8 +144,9 @@ describe(LibraryPage.name, () => {
       url: '/library?language=fr',
       titles: () => [OCT_2023_FRENCH_TALK.title],
     },
+    { url: '/library?q=suspensify', titles: () => [APR_2023_ARTICLE.title] },
     {
-      url: '/library?type=talk&topic=testing&language=en',
+      url: '/library?type=talk&topic=testing&language=en&q=specs',
       titles: () => [MAR_2026_TALK.title],
     },
   ])('filters by the query params of $url', async ({ url, titles }) => {
@@ -156,36 +156,53 @@ describe(LibraryPage.name, () => {
   });
 
   it('shows the filters of the URL', async () => {
-    const { getPressedFilters } = await mountLibraryPage({
-      url: '/library?type=talk&topic=testing&language=en',
+    const { getPressedFilters, getSearch } = await mountLibraryPage({
+      url: '/library?type=talk&topic=testing&language=en&q=specs',
     });
 
     expect(getPressedFilters()).toEqual(['Talks', 'Testing', 'English']);
+    expect(getSearch()).toBe('specs');
   });
 
   it('writes the filters to the URL', async () => {
-    const { click, getUrl } = await mountLibraryPage();
+    const { click, getUrl, search } = await mountLibraryPage();
 
     await click('Talks');
     await click('Testing');
     await click('English');
     expect(getUrl()).toBe('/library?type=talk&topic=testing&language=en');
 
+    await search('specs');
+    expect(getUrl()).toBe(
+      '/library?type=talk&topic=testing&language=en&q=specs',
+    );
+
     await click('All');
     await click('All topics');
     await click('All languages');
-    expect(getUrl()).toBe('/library');
+    expect(getUrl()).toBe('/library?q=specs');
   });
 
   it('keeps the search when clicking a filter', async () => {
     const { click, getSearch, getUrl, search } = await mountLibraryPage();
 
     await search('specs');
-    expect(getUrl()).toBe('/library');
     await click('Talks');
 
     expect(getSearch()).toBe('specs');
-    expect(getUrl()).toBe('/library?type=talk');
+    expect(getUrl()).toBe('/library?q=specs&type=talk');
+  });
+
+  it('follows the URL after searching', async () => {
+    const { getRowTitles, getSearch, getUrl, navigate, search } =
+      await mountLibraryPage();
+
+    await search('signals');
+    expect(getUrl()).toBe('/library?q=signals');
+    await navigate('/library');
+
+    expect(getSearch()).toBe('');
+    expect(getRowTitles()).toEqual(RESOURCES.map(({ title }) => title));
   });
 
   it('ignores unknown filters in the URL', async () => {
@@ -444,6 +461,10 @@ async function mountLibraryPage({
         (button) => getAccessibleText(button),
       ),
     getUrl: () => TestBed.inject(Router).url,
+    async navigate(url: string) {
+      await harness.navigateByUrl(url);
+      await harness.fixture.whenStable();
+    },
     async search(text: string) {
       const input = host.querySelector<HTMLInputElement>(
         'input[type="search"]',

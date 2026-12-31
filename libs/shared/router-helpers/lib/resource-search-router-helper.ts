@@ -5,6 +5,8 @@ export interface LibraryQueryParams {
   type?: string | null;
   topic?: string | null;
   language?: string | null;
+  /* Search. */
+  q?: string | null;
 }
 
 export const resourceSearchRouterHelper = {
