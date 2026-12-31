@@ -7,7 +7,7 @@ summary: |-
 releasedAt: 2022-05-20T20:00+02:00
 duration: 12
 picture: ./angular-inject-and-injection-functions.webp
-topics: [angular, rxjs, architecture]
+topics: [angular, reactivity, architecture]
 ---
 *Last Update: 2022-06-02*
 

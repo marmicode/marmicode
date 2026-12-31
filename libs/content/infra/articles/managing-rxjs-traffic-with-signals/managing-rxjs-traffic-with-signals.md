@@ -7,7 +7,7 @@ summary: |-
 releasedAt: 2023-04-28T12:00+02:00
 duration: 9
 picture: ./managing-rxjs-traffic-with-signals.jpg
-topics: [angular, signals, rxjs]
+topics: [angular, reactivity]
 ---
 # Will Signals replace RxJS?
 

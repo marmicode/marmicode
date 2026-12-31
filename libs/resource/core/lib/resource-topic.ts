@@ -1,19 +1,25 @@
 export type ResourceTopic =
-  | 'testing'
+  | 'ai'
   | 'angular'
-  | 'signals'
-  | 'rxjs'
   | 'architecture'
-  | 'practices';
+  | 'nx'
+  | 'practices'
+  | 'reactivity'
+  | 'testing';
 
 /**
- * In display order: the topic filter and the tags on each row use it.
+ * By alphabetical order of labels: the topic filter and the tags on each row use this order.
  */
 export const RESOURCE_TOPICS: Array<{ value: ResourceTopic; label: string }> = [
-  { value: 'testing', label: 'Testing' },
+  { value: 'ai', label: 'AI' },
   { value: 'angular', label: 'Angular' },
-  { value: 'signals', label: 'Signals' },
-  { value: 'rxjs', label: 'RxJS' },
   { value: 'architecture', label: 'Architecture' },
+  { value: 'nx', label: 'Nx' },
+  { value: 'reactivity', label: 'Reactivity' },
   { value: 'practices', label: 'Team practices' },
+  { value: 'testing', label: 'Testing' },
 ];
+
+export function isResourceTopic(value: unknown): value is ResourceTopic {
+  return RESOURCE_TOPICS.some((topic) => topic.value === value);
+}

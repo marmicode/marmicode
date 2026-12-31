@@ -8,7 +8,7 @@ summary: |-
 releasedAt: 2023-04-07T09:00+02:00
 duration: 8
 picture: ./angular-signals-and-custom-render-strategies.jpg
-topics: [angular, signals]
+topics: [angular, reactivity]
 ---
 **TL;DR**: Angular Signals *might* make it easier to track all the expressions in a view *(Component or EmbeddedView)* and schedule custom render strategies in a very surgical way. Thus, enabling some exciting optimizations.
 

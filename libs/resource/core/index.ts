@@ -1,6 +1,10 @@
 export type { Resource } from './lib/resource';
 export { getResourceLink } from './lib/resource-link';
-export { RESOURCE_TOPICS, ResourceTopic } from './lib/resource-topic';
+export {
+  RESOURCE_TOPICS,
+  ResourceTopic,
+  isResourceTopic,
+} from './lib/resource-topic';
 export {
   ResourceKind,
   ResourceType,

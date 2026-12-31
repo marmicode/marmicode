@@ -2,7 +2,7 @@ import { ResourceTopic } from './resource-topic';
 import { ResourceType } from './resource-type';
 
 /**
- * A blog post or an external video, as listed in the library.
+ * A blog post, talk, video, song or show, as listed in the library.
  */
 export interface Resource {
   slug: string;
@@ -19,5 +19,9 @@ export interface Resource {
    * Where an external resource lives.
    */
   url?: string;
+  /**
+   * English when missing.
+   */
+  language?: 'fr';
   topics: ResourceTopic[];
 }

@@ -17,9 +17,9 @@ export function toResourceRowData(resource: Resource): ResourceRowData {
     duration: resource.duration,
     pictureUri: resource.pictureUri,
     viewTransitionName: getResourceViewTransitionName(resource),
-    topicLabels: RESOURCE_TOPICS.filter(({ value }) =>
+    topics: RESOURCE_TOPICS.filter(({ value }) =>
       resource.topics.includes(value),
-    ).map(({ label }) => label),
+    ),
     link: getResourceLink(resource),
   };
 }

@@ -8,7 +8,7 @@ summary: |-
 releasedAt: 2020-02-21T00:00+01:00
 duration: 6
 picture: ./end-to-end-http-request-cancelation-with-rxjs-and-nestjs.webp
-topics: [rxjs]
+topics: [reactivity]
 ---
 Life is too short. When searching for something, we can’t afford to type a whole word or sentence in a search field, or filling all the fields then hitting our old keyboard’s half-broken enter key to finally be able to see the first results... or nothing at all because our search criteria were too restrictive.
 

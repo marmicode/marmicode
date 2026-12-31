@@ -11,7 +11,7 @@ summary: |-
 releasedAt: 2020-11-17T00:00+01:00
 duration: 5
 picture: ./spice-up-your-caching-with-convoyr.webp
-topics: [rxjs]
+topics: [reactivity]
 ---
 # Where it All Started
 
