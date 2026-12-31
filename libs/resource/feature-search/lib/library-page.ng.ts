@@ -365,14 +365,7 @@ export class LibraryPage {
       .filter(
         ({ data }) =>
           query === '' ||
-          [
-            data.title,
-            data.summary,
-            ...data.topics.flatMap(({ label, keywords = [] }) => [
-              label,
-              ...keywords,
-            ]),
-          ]
+          [data.title, data.summary, ...data.topics.map(({ label }) => label)]
             .join(' ')
             .toLowerCase()
             .includes(query),
